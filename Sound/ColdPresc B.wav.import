@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dvttivh1moold"
+path="res://.godot/imported/ColdPresc B.wav-38a23946baa640a949cc0c35bcc76397.sample"
+
+[deps]
+
+source_file="res://Sound/ColdPresc B.wav"
+dest_files=["res://.godot/imported/ColdPresc B.wav-38a23946baa640a949cc0c35bcc76397.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

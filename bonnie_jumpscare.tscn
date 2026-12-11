@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bnji6fvjkgwuf"]
+
+[ext_resource type="Texture2D" uid="uid://b5i8jaohrgylu" path="res://Art/Office/Jumpscares/Bonnie/0.png" id="1_x2g8g"]
+[ext_resource type="Texture2D" uid="uid://bus8rkvgun6ed" path="res://Art/Office/Jumpscares/Bonnie/1.png" id="2_1btvn"]
+[ext_resource type="Texture2D" uid="uid://bujdkjtjrtwni" path="res://Art/Office/Jumpscares/Bonnie/2.png" id="3_ought"]
+[ext_resource type="Texture2D" uid="uid://vd3756w2vcrd" path="res://Art/Office/Jumpscares/Bonnie/3.png" id="4_gvq62"]
+[ext_resource type="Texture2D" uid="uid://de470ipjshka0" path="res://Art/Office/Jumpscares/Bonnie/4.png" id="5_gmbk3"]
+[ext_resource type="Texture2D" uid="uid://b6sgoxskvfdyg" path="res://Art/Office/Jumpscares/Bonnie/5.png" id="6_lc875"]
+[ext_resource type="Texture2D" uid="uid://dif24evh5hopm" path="res://Art/Office/Jumpscares/Bonnie/6.png" id="7_hfcc4"]
+[ext_resource type="Texture2D" uid="uid://d86cyactbxg8" path="res://Art/Office/Jumpscares/Bonnie/7.png" id="8_jdmjo"]
+[ext_resource type="Texture2D" uid="uid://c4r8jffefeclf" path="res://Art/Office/Jumpscares/Bonnie/8.png" id="9_sbunm"]
+[ext_resource type="Texture2D" uid="uid://bfiw67ncn0sjh" path="res://Art/Office/Jumpscares/Bonnie/9.png" id="10_gmthf"]
+[ext_resource type="Texture2D" uid="uid://cepicicuknywl" path="res://Art/Office/Jumpscares/Bonnie/10.png" id="11_g438v"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_x2g8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1btvn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ought")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gvq62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gmbk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lc875")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hfcc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jdmjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_sbunm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gmthf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g438v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 45.0
+}]
+
+[node name="BonnieJumpscare" type="Node2D" unique_id=1937642916]
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1295207978]
+visible = false
+position = Vector2(-160, 0)
+sprite_frames = SubResource("SpriteFrames_34qc1")
+frame_progress = 0.2671579
+centered = false

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ce3xsq8t3s31v"
+path="res://.godot/imported/running fast3.wav-56ff6eb52c5f6de787069cc308f8cf78.sample"
+
+[deps]
+
+source_file="res://Sound/running fast3.wav"
+dest_files=["res://.godot/imported/running fast3.wav-56ff6eb52c5f6de787069cc308f8cf78.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

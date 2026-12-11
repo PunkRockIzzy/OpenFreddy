@@ -1,0 +1,541 @@
+[gd_scene format=3 uid="uid://bpm4ppn0uiul"]
+
+[ext_resource type="Texture2D" uid="uid://d56wh2iee308" path="res://Art/Camera View/1A Show Stage/AllRegular.png" id="1_5axfo"]
+[ext_resource type="Script" uid="uid://cym8r5oi52q4t" path="res://camera_view.gd" id="1_5bfdc"]
+[ext_resource type="Texture2D" uid="uid://msxqjaji7v0d" path="res://Art/Camera View/1A Show Stage/FreddyAndChica.png" id="3_tnisv"]
+[ext_resource type="Texture2D" uid="uid://1nhydlgqpl1v" path="res://Art/Camera View/1A Show Stage/FreddyAndBonnie.png" id="4_mp8vd"]
+[ext_resource type="Texture2D" uid="uid://bnln68j0vx23t" path="res://Art/Camera View/1A Show Stage/FreddyOnlyRegular.png" id="5_6wch8"]
+[ext_resource type="Texture2D" uid="uid://ch3qewj0t24l8" path="res://Art/Camera View/1A Show Stage/FreddyOnlyLooking.png" id="6_wuihr"]
+[ext_resource type="Texture2D" uid="uid://b6vvvy56tq2yg" path="res://Art/Camera View/1A Show Stage/None.png" id="7_rlods"]
+[ext_resource type="Texture2D" uid="uid://cqlgk5rqqabe6" path="res://Art/Camera View/1B Dining Area/None.png" id="8_tgwxq"]
+[ext_resource type="Shader" uid="uid://cikkp7di8i4of" path="res://blend_add.gdshader" id="8_tidrt"]
+[ext_resource type="Texture2D" uid="uid://7yd28x0pis68" path="res://Art/Camera View/1B Dining Area/Bonnie1.png" id="9_afx7l"]
+[ext_resource type="Texture2D" uid="uid://b4ds7cnqrysvp" path="res://Art/Static/0.png" id="9_dhega"]
+[ext_resource type="Texture2D" uid="uid://drfmhfs30irug" path="res://Art/Camera View/1C Pirate Cove/State0.png" id="9_jdfq0"]
+[ext_resource type="Texture2D" uid="uid://c8vraq8lc3g7s" path="res://Art/Static/1.png" id="10_7sfb2"]
+[ext_resource type="Texture2D" uid="uid://dltl4v12lwxwi" path="res://Art/Camera View/1B Dining Area/Bonnie2.png" id="10_h7dip"]
+[ext_resource type="Texture2D" uid="uid://c07ru58t5rfjj" path="res://Art/Camera View/2A West Hall/LightOff.png" id="10_sphlk"]
+[ext_resource type="Texture2D" uid="uid://rei2dsw6d5d3" path="res://Art/Static/2.png" id="11_4j684"]
+[ext_resource type="Texture2D" uid="uid://bld0wgdaqwlo7" path="res://Art/Camera View/2A West Hall/LightOn.png" id="11_64nh3"]
+[ext_resource type="Texture2D" uid="uid://dfm6lh6rpy4of" path="res://Art/Camera View/1B Dining Area/Chica1.png" id="11_o2eoh"]
+[ext_resource type="Texture2D" uid="uid://esdky4obm346" path="res://Art/Camera View/1C Pirate Cove/State1.png" id="12_7puas"]
+[ext_resource type="Texture2D" uid="uid://0j2eu2vppfuf" path="res://Art/Camera View/2B West Hall Corner/NoneRegular.png" id="12_dhh4l"]
+[ext_resource type="Texture2D" uid="uid://d4frn4xf2lvk8" path="res://Art/Static/3.png" id="12_k1akk"]
+[ext_resource type="Texture2D" uid="uid://doljje6coycp0" path="res://Art/Camera View/1B Dining Area/Chica2.png" id="12_kc30t"]
+[ext_resource type="Texture2D" uid="uid://ow270haiacqu" path="res://Art/Camera View/1B Dining Area/Freddy.png" id="13_bddg3"]
+[ext_resource type="Texture2D" uid="uid://361y07l7rgb1" path="res://Art/Static/4.png" id="13_e53c4"]
+[ext_resource type="Texture2D" uid="uid://0ryswkn5oh1w" path="res://Art/Camera View/3 Supply Closet/None.png" id="13_tki8u"]
+[ext_resource type="Texture2D" uid="uid://cphfv5yqrd580" path="res://Art/Camera View/1C Pirate Cove/State2.png" id="13_udavq"]
+[ext_resource type="Texture2D" uid="uid://kafbaq2aayqp" path="res://Art/Camera View/1C Pirate Cove/State3.png" id="14_k0a8s"]
+[ext_resource type="Texture2D" uid="uid://b06bxidjdv8sn" path="res://Art/Camera View/4A East Hall/None.png" id="14_ldcv5"]
+[ext_resource type="Texture2D" uid="uid://ljcralhw1457" path="res://Art/Camera View/2A West Hall/Bonnie.png" id="14_oqfus"]
+[ext_resource type="Texture2D" uid="uid://bcosmcdlh2eor" path="res://Art/Static/5.png" id="14_vdwa6"]
+[ext_resource type="Texture2D" uid="uid://80wab1gsko1i" path="res://Art/Camera View/4B East Hall Corner/NoneRegular.png" id="15_26s1j"]
+[ext_resource type="Texture2D" uid="uid://cy52kba4ddgqs" path="res://Art/Camera View/1C Pirate Cove/State3_ITSME.png" id="15_cin87"]
+[ext_resource type="Texture2D" uid="uid://bude3njik0epm" path="res://Art/Static/6.png" id="15_rm8l8"]
+[ext_resource type="Texture2D" uid="uid://d07vvqj3uihbi" path="res://Art/Camera View/5 Backstage/NoneRegular.png" id="16_2y5ts"]
+[ext_resource type="Texture2D" uid="uid://dta8tlmugxqwd" path="res://Art/Static/7.png" id="16_d4c4d"]
+[ext_resource type="Texture2D" uid="uid://dcn3tl3dk5if4" path="res://Art/Camera View/2B West Hall Corner/Bonnie1.png" id="16_fbfh1"]
+[ext_resource type="Texture2D" uid="uid://bwunr3c862g3m" path="res://Art/Camera View/7 Restrooms/None.png" id="17_w4rwp"]
+[ext_resource type="Texture2D" uid="uid://sclrqs2fhynt" path="res://Art/Camera View/3 Supply Closet/Bonnie.png" id="18_kduo4"]
+[ext_resource type="PackedScene" uid="uid://bst0gw6p3736k" path="res://perspective_shader.tscn" id="18_w4rwp"]
+[ext_resource type="Texture2D" uid="uid://n0uaroyw8coa" path="res://Art/Camera View/2A West Hall/Foxy Run/0.png" id="19_pvokd"]
+[ext_resource type="Texture2D" uid="uid://blo0jbj4a54hu" path="res://Art/Camera View/2A West Hall/Foxy Run/1.png" id="20_djw4p"]
+[ext_resource type="Texture2D" uid="uid://bdobcc43c55x6" path="res://Art/Camera View/4A East Hall/Chica1.png" id="21_77cj8"]
+[ext_resource type="Texture2D" uid="uid://dm6a4wi88nc1x" path="res://Art/Camera View/2A West Hall/Foxy Run/2.png" id="21_tc17l"]
+[ext_resource type="Texture2D" uid="uid://bvnlihc8hmw31" path="res://Art/Camera View/5 Backstage/BonnieRegular.png" id="22_3tm7w"]
+[ext_resource type="Texture2D" uid="uid://cn2aoevcar1hl" path="res://Art/Camera View/2A West Hall/Foxy Run/3.png" id="22_rlods"]
+[ext_resource type="Texture2D" uid="uid://c7towpb0nlucq" path="res://Art/Camera View/2A West Hall/Foxy Run/4.png" id="23_6ihik"]
+[ext_resource type="Texture2D" uid="uid://ckorhtoxqjam6" path="res://Art/Camera View/4B East Hall Corner/Chica1.png" id="23_77cj8"]
+[ext_resource type="Texture2D" uid="uid://b08eeicxqn128" path="res://Art/Camera View/5 Backstage/BonnieCreepy.png" id="23_kduo4"]
+[ext_resource type="Texture2D" uid="uid://qw7fb0ik6may" path="res://Art/Camera View/2A West Hall/Foxy Run/5.png" id="24_bbo8p"]
+[ext_resource type="Texture2D" uid="uid://m8060qofiahs" path="res://Art/Camera View/2A West Hall/Foxy Run/6.png" id="25_wqypy"]
+[ext_resource type="Texture2D" uid="uid://du58msqhjf1pv" path="res://Art/Camera View/2A West Hall/Foxy Run/7.png" id="26_caotu"]
+[ext_resource type="Texture2D" uid="uid://ovp45ypit8xn" path="res://Art/Camera View/2A West Hall/Foxy Run/8.png" id="27_0bp6a"]
+[ext_resource type="Texture2D" uid="uid://c32nfvympho7v" path="res://Art/Camera View/7 Restrooms/Chica1.png" id="27_0letf"]
+[ext_resource type="Texture2D" uid="uid://kd38i2r1cvjf" path="res://Art/Camera View/Blip Flash/0.png" id="28_w4rwp"]
+[ext_resource type="Texture2D" uid="uid://dhmljd5aovbeh" path="res://Art/Camera View/2A West Hall/Foxy Run/9.png" id="28_xscgc"]
+[ext_resource type="Texture2D" uid="uid://fdakw2s4uo5b" path="res://Art/Camera View/2A West Hall/Foxy Run/10.png" id="29_jop7i"]
+[ext_resource type="Texture2D" uid="uid://cdxclyko1yjdp" path="res://Art/Camera View/Blip Flash/1.png" id="29_k3isl"]
+[ext_resource type="Texture2D" uid="uid://mktybs8s3csp" path="res://Art/Camera View/Blip Flash/2.png" id="30_1u83u"]
+[ext_resource type="Texture2D" uid="uid://cnl1w2bu8v7s8" path="res://Art/Camera View/2A West Hall/Foxy Run/11.png" id="30_rkb5j"]
+[ext_resource type="Texture2D" uid="uid://clnerqrohn3td" path="res://Art/Camera View/Blip Flash/3.png" id="31_fw0dl"]
+[ext_resource type="Texture2D" uid="uid://s5x4x7pb4reg" path="res://Art/Camera View/2A West Hall/Foxy Run/12.png" id="31_kc30t"]
+[ext_resource type="Texture2D" uid="uid://jqwgtkttpn24" path="res://Art/Camera View/2A West Hall/Foxy Run/13.png" id="32_bddg3"]
+[ext_resource type="Texture2D" uid="uid://cfp3x4qp6ib4k" path="res://Art/Camera View/Blip Flash/4.png" id="32_s6wc3"]
+[ext_resource type="Texture2D" uid="uid://c0hye447vca67" path="res://Art/Camera View/Blip Flash/5.png" id="33_afx7l"]
+[ext_resource type="Texture2D" uid="uid://dx0w7fkdw372b" path="res://Art/Camera View/2A West Hall/Foxy Run/14.png" id="33_mx8sh"]
+[ext_resource type="Texture2D" uid="uid://jtlsnfbcdir" path="res://Art/Camera View/2A West Hall/Foxy Run/15.png" id="34_1hfog"]
+[ext_resource type="Texture2D" uid="uid://ungs2v0m044o" path="res://Art/Camera View/Blip Flash/6.png" id="34_h7dip"]
+[ext_resource type="Texture2D" uid="uid://chx22v160usma" path="res://Art/Camera View/2A West Hall/Foxy Run/16.png" id="35_cjiu1"]
+[ext_resource type="Texture2D" uid="uid://c5w28bblc54ox" path="res://Art/Camera View/Blip Flash/7.png" id="35_i8a81"]
+[ext_resource type="Texture2D" uid="uid://8od6i0e42y4u" path="res://Art/Camera View/2A West Hall/Foxy Run/17.png" id="36_cvava"]
+[ext_resource type="Texture2D" uid="uid://cfjlgakd18cvv" path="res://Art/Camera View/Blip Flash/8.png" id="36_dp2po"]
+[ext_resource type="Texture2D" uid="uid://cj4equt12tbg3" path="res://Art/Camera View/UI/RecLight.png" id="37_k3isl"]
+[ext_resource type="Texture2D" uid="uid://0imelwn4hwp3" path="res://Art/Camera View/2A West Hall/Foxy Run/18.png" id="37_voehw"]
+[ext_resource type="Texture2D" uid="uid://kxwcc5v0b54b" path="res://Art/Camera View/UI/AudioOnly.png" id="38_fw0dl"]
+[ext_resource type="AudioStream" uid="uid://d0r1xerv3dnh6" path="res://Sound/blip3.wav" id="38_k3isl"]
+[ext_resource type="Texture2D" uid="uid://bnygh7nc4nujr" path="res://Art/Camera View/2A West Hall/Foxy Run/19.png" id="38_nndsh"]
+[ext_resource type="Texture2D" uid="uid://bd7c7ov7lltrw" path="res://Art/Camera View/2A West Hall/Foxy Run/20.png" id="39_0wpbn"]
+[ext_resource type="AudioStream" uid="uid://vf27ui2h0nyc" path="res://Sound/MiniDV_Tape_Eject_1.wav" id="39_1u83u"]
+[ext_resource type="Texture2D" uid="uid://opa68ovm8w5m" path="res://Art/Camera View/2A West Hall/Foxy Run/21.png" id="40_wkukf"]
+[ext_resource type="Texture2D" uid="uid://bjs7isiakehwj" path="res://Art/Camera View/2A West Hall/Foxy Run/22.png" id="41_gcyhm"]
+[ext_resource type="Texture2D" uid="uid://cqmqu34en2k6l" path="res://Art/Camera View/2A West Hall/Foxy Run/23.png" id="42_2m0jm"]
+[ext_resource type="Texture2D" uid="uid://dl15vkfopxahk" path="res://Art/Camera View/2A West Hall/Foxy Run/24.png" id="43_tcjm4"]
+[ext_resource type="Texture2D" uid="uid://curinqaufl7cq" path="res://Art/Camera View/2A West Hall/Foxy Run/25.png" id="44_kqqwo"]
+[ext_resource type="Texture2D" uid="uid://cx1r8htd3n2b3" path="res://Art/Camera View/2A West Hall/Foxy Run/26.png" id="45_7ewqy"]
+[ext_resource type="Texture2D" uid="uid://c4at7obwa7e51" path="res://Art/Camera View/2A West Hall/Foxy Run/27.png" id="46_c0mpk"]
+[ext_resource type="AudioStream" uid="uid://budnvq77dew85" path="res://Sound/COMPUTER_DIGITAL_L2076505.wav" id="47_fbfh1"]
+[ext_resource type="Texture2D" uid="uid://dqdm7m0gytm1x" path="res://Art/Camera View/2A West Hall/Foxy Run/28.png" id="47_wgcrd"]
+[ext_resource type="Texture2D" uid="uid://citgty2xxtxs1" path="res://Art/Camera View/2A West Hall/Foxy Run/29.png" id="48_ob44k"]
+[ext_resource type="Texture2D" uid="uid://c81vdqfq3fiqn" path="res://Art/Camera View/2A West Hall/Foxy Run/30.png" id="49_50wlq"]
+[ext_resource type="Texture2D" uid="uid://cchng4hvwu0mg" path="res://Art/Camera View/2A West Hall/Foxy Run/31.png" id="50_6q8uv"]
+[ext_resource type="Texture2D" uid="uid://be51eyvv2gidr" path="res://Art/Camera View/2A West Hall/Foxy Run/32.png" id="51_8vyhi"]
+[ext_resource type="Texture2D" uid="uid://d385442nkj7vb" path="res://Art/Camera View/4A East Hall/Chica2.png" id="61_mx8sh"]
+[ext_resource type="Texture2D" uid="uid://br32alxfho0cq" path="res://Art/Camera View/4A East Hall/Freddy.png" id="62_1hfog"]
+[ext_resource type="Texture2D" uid="uid://cbux2ibe4gcb4" path="res://Art/Camera View/5 Backstage/NoneCreepy.png" id="62_6ihik"]
+[ext_resource type="Texture2D" uid="uid://du12k5uvcu3se" path="res://Art/Camera View/4B East Hall Corner/Chica2.png" id="65_cjiu1"]
+[ext_resource type="Texture2D" uid="uid://cadp3e5f42hgs" path="res://Art/Camera View/4B East Hall Corner/Chica3.png" id="66_cvava"]
+[ext_resource type="Texture2D" uid="uid://bmhp1b1e7rf6i" path="res://Art/Camera View/4B East Hall Corner/Freddy.png" id="67_voehw"]
+[ext_resource type="Texture2D" uid="uid://cb510wffn0wsj" path="res://Art/Camera View/7 Restrooms/Chica2.png" id="74_nndsh"]
+[ext_resource type="Texture2D" uid="uid://dks4kuvh580xw" path="res://Art/Camera View/7 Restrooms/Freddy.png" id="75_0wpbn"]
+[ext_resource type="AudioStream" uid="uid://bbuci5d4w5rpq" path="res://Sound/run.wav" id="89_djw4p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5axfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tnisv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mp8vd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6wch8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wuihr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rlods")
+}],
+"loop": 0,
+"name": &"1a",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tgwxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_afx7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_h7dip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_o2eoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kc30t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bddg3")
+}],
+"loop": 0,
+"name": &"1b",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_jdfq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_7puas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_udavq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_k0a8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_cin87")
+}],
+"loop": 0,
+"name": &"1c",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_sphlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_64nh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_oqfus")
+}],
+"loop": 0,
+"name": &"2a",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_dhh4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_fbfh1")
+}],
+"loop": 0,
+"name": &"2b",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_tki8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_kduo4")
+}],
+"loop": 0,
+"name": &"3",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_ldcv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_77cj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_mx8sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_1hfog")
+}],
+"loop": 0,
+"name": &"4a",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_26s1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_77cj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_cjiu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_cvava")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_voehw")
+}],
+"loop": 0,
+"name": &"4b",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_2y5ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_6ihik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3tm7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_kduo4")
+}],
+"loop": 0,
+"name": &"5",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_w4rwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_0letf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_nndsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_0wpbn")
+}],
+"loop": 0,
+"name": &"7",
+"speed": 0.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu2dt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_pvokd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_djw4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tc17l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rlods")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_6ihik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bbo8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_wqypy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_caotu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_0bp6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_xscgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_jop7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_rkb5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_kc30t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_bddg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_mx8sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_1hfog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_cjiu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_cvava")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_voehw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_nndsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_0wpbn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_wkukf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_gcyhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_2m0jm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_tcjm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_kqqwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_7ewqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_c0mpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_wgcrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_ob44k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_50wlq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_6q8uv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_8vyhi")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fus06"]
+shader = ExtResource("8_tidrt")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egps5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_dhega")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7sfb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4j684")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_k1akk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_e53c4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_vdwa6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rm8l8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d4c4d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 60.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fus06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_w4rwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_k3isl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_1u83u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_fw0dl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_s6wc3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_afx7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_h7dip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i8a81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_dp2po")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 45.0
+}]
+
+[node name="CameraView" type="Node2D" unique_id=1849743992]
+script = ExtResource("1_5bfdc")
+
+[node name="FeedSprite" type="AnimatedSprite2D" parent="." unique_id=379633754]
+sprite_frames = SubResource("SpriteFrames_34qc1")
+animation = &"1a"
+autoplay = "1a"
+
+[node name="FoxyRunAnim" type="AnimatedSprite2D" parent="." unique_id=555531654]
+visible = false
+sprite_frames = SubResource("SpriteFrames_eu2dt")
+frame = 32
+frame_progress = 1.0
+
+[node name="PerspectiveShader" parent="." unique_id=941239928 instance=ExtResource("18_w4rwp")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=402567256]
+enabled = false
+
+[node name="Static" type="AnimatedSprite2D" parent="Camera" unique_id=330288400]
+self_modulate = Color(1, 1, 1, 0.4862745)
+material = SubResource("ShaderMaterial_fus06")
+sprite_frames = SubResource("SpriteFrames_egps5")
+autoplay = "default"
+
+[node name="BlipFlash" type="AnimatedSprite2D" parent="Camera" unique_id=1973572495]
+visible = false
+self_modulate = Color(1, 1, 1, 0.8235294)
+sprite_frames = SubResource("SpriteFrames_fus06")
+frame = 8
+frame_progress = 1.0
+
+[node name="RecLight" type="Sprite2D" parent="Camera" unique_id=856209406]
+position = Vector2(-560, -296)
+texture = ExtResource("37_k3isl")
+
+[node name="AudioOnly" type="Sprite2D" parent="Camera" unique_id=136649396]
+visible = false
+position = Vector2(0, -288)
+texture = ExtResource("38_fw0dl")
+
+[node name="CameraPanInterval" type="Timer" parent="." unique_id=1873896680]
+wait_time = 3.0
+
+[node name="RecLightBlinkInterval" type="Timer" parent="." unique_id=210596137]
+autostart = true
+
+[node name="AudioOnlyBlinkInterval" type="Timer" parent="." unique_id=1324901781]
+
+[node name="StaticAlphaInterval" type="Timer" parent="." unique_id=415302280]
+wait_time = 0.3
+autostart = true
+
+[node name="CutFeedTimer" type="Timer" parent="." unique_id=958941938]
+wait_time = 5.0
+one_shot = true
+
+[node name="Sound" type="Node" parent="." unique_id=74076520]
+
+[node name="Blip" type="AudioStreamPlayer" parent="Sound" unique_id=470562018]
+stream = ExtResource("38_k3isl")
+
+[node name="CameraWhir" type="AudioStreamPlayer" parent="Sound" unique_id=1366780637]
+stream = ExtResource("39_1u83u")
+autoplay = true
+
+[node name="CutFeed" type="AudioStreamPlayer" parent="Sound" unique_id=1779355063]
+stream = ExtResource("47_fbfh1")
+
+[node name="FoxyRun" type="AudioStreamPlayer" parent="Sound" unique_id=1689904615]
+stream = ExtResource("89_djw4p")
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="animation_finished" from="FeedSprite" to="." method="_on_feed_sprite_animation_finished"]
+[connection signal="animation_finished" from="FoxyRunAnim" to="." method="_on_foxy_run_anim_animation_finished"]
+[connection signal="animation_finished" from="Camera/BlipFlash" to="." method="_on_blip_flash_animation_finished"]
+[connection signal="timeout" from="CameraPanInterval" to="." method="_on_camera_pan_interval_timeout"]
+[connection signal="timeout" from="RecLightBlinkInterval" to="." method="_on_rec_light_blink_interval_timeout"]
+[connection signal="timeout" from="AudioOnlyBlinkInterval" to="." method="_on_audio_only_blink_interval_timeout"]
+[connection signal="timeout" from="StaticAlphaInterval" to="." method="_on_static_alpha_interval_timeout"]
+[connection signal="timeout" from="CutFeedTimer" to="." method="_on_cut_feed_timer_timeout"]

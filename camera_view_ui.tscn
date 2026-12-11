@@ -1,0 +1,416 @@
+[gd_scene format=3 uid="uid://b76wwibdt78in"]
+
+[ext_resource type="Texture2D" uid="uid://dyf6m5sa1g7ej" path="res://Art/Camera View/UI/Map1.png" id="1_a6uwi"]
+[ext_resource type="Script" uid="uid://by1ogrshksiei" path="res://camera_view_ui.gd" id="1_r14rx"]
+[ext_resource type="Texture2D" uid="uid://j4uu3n122xmw" path="res://Art/Camera View/UI/Map2.png" id="2_dhbkx"]
+[ext_resource type="ButtonGroup" uid="uid://bvw45ykb707o6" path="res://map_buttons.tres" id="2_mfi1p"]
+[ext_resource type="Texture2D" uid="uid://fob18fqh5r3s" path="res://Art/Camera View/UI/Room Labels/DiningArea.png" id="3_aw7gb"]
+[ext_resource type="Texture2D" uid="uid://d3okvx54iuivq" path="res://Art/Camera View/UI/MapButtonInactive.png" id="3_f0x87"]
+[ext_resource type="Texture2D" uid="uid://bd70u8bhpo3is" path="res://Art/Camera View/UI/Room Labels/ShowStage.png" id="3_hgdao"]
+[ext_resource type="Texture2D" uid="uid://doae3y11fq6a" path="res://Art/Camera View/UI/Room Labels/PirateCove.png" id="4_cmd3m"]
+[ext_resource type="Texture2D" uid="uid://o5ik30abwbi5" path="res://Art/Camera View/UI/MapButtonActive.png" id="4_ob56p"]
+[ext_resource type="Texture2D" uid="uid://c1qxr3nc0xc7k" path="res://Art/Camera View/UI/1ALabel.png" id="4_ujs77"]
+[ext_resource type="Texture2D" uid="uid://b7i1ijdnq7n0g" path="res://Art/Camera View/UI/Room Labels/WestHall.png" id="5_mnidt"]
+[ext_resource type="Texture2D" uid="uid://fd47codgc4aq" path="res://Art/Camera View/UI/1BLabel.png" id="5_r14rx"]
+[ext_resource type="Texture2D" uid="uid://bnqa48fw3wlyr" path="res://Art/Camera View/UI/1CLabel.png" id="6_814fl"]
+[ext_resource type="Texture2D" uid="uid://bfm6nqfpo6dkh" path="res://Art/Camera View/UI/Room Labels/WestHallCorner.png" id="6_x68tl"]
+[ext_resource type="Texture2D" uid="uid://u24hokegbsox" path="res://Art/Camera View/UI/2ALabel.png" id="7_hgdao"]
+[ext_resource type="Texture2D" uid="uid://cho6ccnnnmi6o" path="res://Art/Camera View/UI/Room Labels/SupplyCloset.png" id="7_t0q6j"]
+[ext_resource type="Texture2D" uid="uid://wxt7m75jy8ym" path="res://Art/Camera View/UI/2BLabel.png" id="8_mfnoj"]
+[ext_resource type="Texture2D" uid="uid://dg43t4n0dembe" path="res://Art/Camera View/UI/Room Labels/EastHall.png" id="8_mqtqo"]
+[ext_resource type="Texture2D" uid="uid://bmygenvaceqnf" path="res://Art/Camera View/UI/Room Labels/EastHallCorner.png" id="9_7wcpn"]
+[ext_resource type="Texture2D" uid="uid://cgviey267jtlj" path="res://Art/Camera View/UI/3Label.png" id="9_r2f7m"]
+[ext_resource type="Texture2D" uid="uid://btbwrrphuu0ej" path="res://Art/Camera View/UI/4ALabel.png" id="10_6ml6r"]
+[ext_resource type="Texture2D" uid="uid://c8ksv4yeei8r6" path="res://Art/Camera View/UI/Room Labels/Backstage.png" id="10_sdt4k"]
+[ext_resource type="Texture2D" uid="uid://cte8gjtb1x21j" path="res://Art/Camera View/UI/4BLabel.png" id="11_as436"]
+[ext_resource type="Texture2D" uid="uid://4plhuk7n87l8" path="res://Art/Camera View/UI/Room Labels/Kitchen.png" id="11_jrcpc"]
+[ext_resource type="Texture2D" uid="uid://dmejfaw6isvms" path="res://Art/Camera View/UI/5Label.png" id="12_5tcch"]
+[ext_resource type="Texture2D" uid="uid://c6w18tlsx5r15" path="res://Art/Camera View/UI/Room Labels/Restrooms.png" id="12_cmd3m"]
+[ext_resource type="Texture2D" uid="uid://bacc1mur25is2" path="res://Art/Camera View/UI/6Label.png" id="13_1ap7e"]
+[ext_resource type="Texture2D" uid="uid://wliahpcejxdo" path="res://Art/Camera View/UI/7Label.png" id="14_paqj2"]
+[ext_resource type="Texture2D" uid="uid://cymijdtlnedh2" path="res://Art/Camera View/UI/Frame.png" id="18_814fl"]
+
+[sub_resource type="Animation" id="Animation_2x1lj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_a6uwi")]
+}
+
+[sub_resource type="Animation" id="Animation_yuysw"]
+resource_name = "new_animation"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("1_a6uwi"), ExtResource("2_dhbkx")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_slwqy"]
+_data = {
+&"RESET": SubResource("Animation_2x1lj"),
+&"new_animation": SubResource("Animation_yuysw")
+}
+
+[node name="CameraViewUI" type="Control" unique_id=1427770115]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_r14rx")
+map_label_textures = Dictionary[int, Texture2D]({
+0: ExtResource("3_hgdao"),
+1: ExtResource("3_aw7gb"),
+2: ExtResource("4_cmd3m"),
+3: ExtResource("5_mnidt"),
+4: ExtResource("6_x68tl"),
+5: ExtResource("7_t0q6j"),
+6: ExtResource("8_mqtqo"),
+7: ExtResource("9_7wcpn"),
+8: ExtResource("10_sdt4k"),
+9: ExtResource("11_jrcpc"),
+10: ExtResource("12_cmd3m")
+})
+metadata/_edit_lock_ = true
+
+[node name="Map" type="TextureRect" parent="." unique_id=1198909416]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -417.0
+offset_top = -418.0
+offset_right = -17.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("1_a6uwi")
+
+[node name="Label" type="TextureRect" parent="Map" unique_id=1771743874]
+layout_mode = 0
+offset_top = -24.0
+offset_right = 217.0
+offset_bottom = 16.0
+texture = ExtResource("3_hgdao")
+stretch_mode = 3
+
+[node name="Button1A" type="TextureButton" parent="Map" unique_id=2120614103]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 20.0
+offset_right = 158.0
+offset_bottom = 60.0
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button1A" unique_id=34299669]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("4_ujs77")
+stretch_mode = 3
+
+[node name="Button1B" type="TextureButton" parent="Map" unique_id=630252732]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 76.0
+offset_right = 143.0
+offset_bottom = 116.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button1B" unique_id=1613869964]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("5_r14rx")
+stretch_mode = 3
+
+[node name="Button1C" type="TextureButton" parent="Map" unique_id=867966603]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 148.0
+offset_right = 111.0
+offset_bottom = 188.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button1C" unique_id=1946098684]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("6_814fl")
+stretch_mode = 3
+
+[node name="Button2A" type="TextureButton" parent="Map" unique_id=1858606149]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 271.0
+offset_right = 163.0
+offset_bottom = 311.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button2A" unique_id=1421847621]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("7_hgdao")
+stretch_mode = 3
+
+[node name="Button2B" type="TextureButton" parent="Map" unique_id=1970411732]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 316.0
+offset_right = 163.0
+offset_bottom = 356.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button2B" unique_id=579006375]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("8_mfnoj")
+stretch_mode = 3
+
+[node name="Button3" type="TextureButton" parent="Map" unique_id=1349385962]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 251.0
+offset_right = 75.0
+offset_bottom = 291.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button3" unique_id=976672643]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("9_r2f7m")
+stretch_mode = 3
+
+[node name="Button4A" type="TextureButton" parent="Map" unique_id=724041217]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 269.0
+offset_right = 272.0
+offset_bottom = 309.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button4A" unique_id=1197628671]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("10_6ml6r")
+stretch_mode = 3
+
+[node name="Button4B" type="TextureButton" parent="Map" unique_id=1003987253]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 314.0
+offset_right = 272.0
+offset_bottom = 354.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button4B" unique_id=1234840808]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("11_as436")
+stretch_mode = 3
+
+[node name="Button5" type="TextureButton" parent="Map" unique_id=1141540551]
+layout_mode = 0
+offset_left = -22.0
+offset_top = 103.0
+offset_right = 38.0
+offset_bottom = 143.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button5" unique_id=1432160822]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("12_5tcch")
+stretch_mode = 3
+
+[node name="Button6" type="TextureButton" parent="Map" unique_id=1932600960]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 237.0
+offset_right = 372.0
+offset_bottom = 277.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button6" unique_id=854557286]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("13_1ap7e")
+stretch_mode = 3
+
+[node name="Button7" type="TextureButton" parent="Map" unique_id=1997576207]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 106.0
+offset_right = 379.0
+offset_bottom = 146.0
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("2_mfi1p")
+texture_normal = ExtResource("3_f0x87")
+texture_pressed = ExtResource("4_ob56p")
+
+[node name="TextureRect" type="TextureRect" parent="Map/Button7" unique_id=1171810794]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -12.5
+offset_right = 40.0
+offset_bottom = 12.5
+grow_vertical = 2
+texture = ExtResource("14_paqj2")
+stretch_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map" unique_id=380886077]
+libraries/ = SubResource("AnimationLibrary_slwqy")
+autoplay = &"new_animation"
+
+[node name="Frame" type="TextureRect" parent="." unique_id=1095412638]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("18_814fl")
+metadata/_edit_lock_ = true
+
+[connection signal="pressed" from="Map/Button1A" to="." method="_on_button_1a_pressed"]
+[connection signal="pressed" from="Map/Button1B" to="." method="_on_button_1b_pressed"]
+[connection signal="pressed" from="Map/Button1C" to="." method="_on_button_1c_pressed"]
+[connection signal="pressed" from="Map/Button2A" to="." method="_on_button_2a_pressed"]
+[connection signal="pressed" from="Map/Button2B" to="." method="_on_button_2b_pressed"]
+[connection signal="pressed" from="Map/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Map/Button4A" to="." method="_on_button_4a_pressed"]
+[connection signal="pressed" from="Map/Button4B" to="." method="_on_button_4b_pressed"]
+[connection signal="pressed" from="Map/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="Map/Button6" to="." method="_on_button_6_pressed"]
+[connection signal="pressed" from="Map/Button7" to="." method="_on_button_7_pressed"]

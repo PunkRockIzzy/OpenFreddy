@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dcldwf04kgk1x"]
+
+[ext_resource type="Texture2D" uid="uid://dr2c1k2t8pgic" path="res://Art/Office/Jumpscares/Chica/0.png" id="1_j6rw2"]
+[ext_resource type="Texture2D" uid="uid://bgi4jd8le1fbf" path="res://Art/Office/Jumpscares/Chica/1.png" id="2_n8mqu"]
+[ext_resource type="Texture2D" uid="uid://cmmrl3sh2qqw8" path="res://Art/Office/Jumpscares/Chica/2.png" id="3_b5r1u"]
+[ext_resource type="Texture2D" uid="uid://bw86tfundeti0" path="res://Art/Office/Jumpscares/Chica/3.png" id="4_6nqol"]
+[ext_resource type="Texture2D" uid="uid://ceyfo72ibbcw5" path="res://Art/Office/Jumpscares/Chica/4.png" id="5_4ew0t"]
+[ext_resource type="Texture2D" uid="uid://d0pot2s5mo4a0" path="res://Art/Office/Jumpscares/Chica/5.png" id="6_hsktk"]
+[ext_resource type="Texture2D" uid="uid://jq45pcrw5rx2" path="res://Art/Office/Jumpscares/Chica/6.png" id="7_2oqwo"]
+[ext_resource type="Texture2D" uid="uid://onma2eqf6sii" path="res://Art/Office/Jumpscares/Chica/7.png" id="8_ffp35"]
+[ext_resource type="Texture2D" uid="uid://clf0ec57kfe6g" path="res://Art/Office/Jumpscares/Chica/8.png" id="9_px8l5"]
+[ext_resource type="Texture2D" uid="uid://cfxkkxq6kfvtv" path="res://Art/Office/Jumpscares/Chica/9.png" id="10_jw5c0"]
+[ext_resource type="Texture2D" uid="uid://cyg2upukwdfqh" path="res://Art/Office/Jumpscares/Chica/10.png" id="11_jeusy"]
+[ext_resource type="Texture2D" uid="uid://cmpyuhsyxl67x" path="res://Art/Office/Jumpscares/Chica/11.png" id="12_xoa5n"]
+[ext_resource type="Texture2D" uid="uid://n2d2txhlnab0" path="res://Art/Office/Jumpscares/Chica/12.png" id="13_58w36"]
+[ext_resource type="Texture2D" uid="uid://pk7h0lot5fk4" path="res://Art/Office/Jumpscares/Chica/13.png" id="14_lpont"]
+[ext_resource type="Texture2D" uid="uid://idfavldw34nv" path="res://Art/Office/Jumpscares/Chica/14.png" id="15_pyhka"]
+[ext_resource type="Texture2D" uid="uid://cp1ttel58trxq" path="res://Art/Office/Jumpscares/Chica/15.png" id="16_i6kd7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j6rw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_n8mqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b5r1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6nqol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4ew0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hsktk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2oqwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ffp35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_px8l5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jw5c0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jeusy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_xoa5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_58w36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_lpont")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pyhka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_i6kd7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 45.0
+}]
+
+[node name="ChicaJumpscare" type="Node2D" unique_id=422093935]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=804260647]
+visible = false
+position = Vector2(-160, 0)
+sprite_frames = SubResource("SpriteFrames_34qc1")
+centered = false

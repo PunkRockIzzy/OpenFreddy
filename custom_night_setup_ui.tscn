@@ -1,0 +1,531 @@
+[gd_scene format=3 uid="uid://b7867upolyl8v"]
+
+[ext_resource type="Script" uid="uid://y11h18n4fd36" path="res://custom_night_setup_ui.gd" id="1_bgvwy"]
+[ext_resource type="Texture2D" uid="uid://b8k46st3h8kct" path="res://Art/Custom Night/Digits/0.png" id="2_wnand"]
+[ext_resource type="Texture2D" uid="uid://bn8tlyerigpc5" path="res://Art/Custom Night/Freddy.png" id="2_xcunp"]
+[ext_resource type="Texture2D" uid="uid://ddk7n48ymibvk" path="res://Art/Custom Night/Digits/1.png" id="3_nu1or"]
+[ext_resource type="Texture2D" uid="uid://dg0kdx1f7ql47" path="res://Art/Custom Night/Bonnie.png" id="3_rb3uv"]
+[ext_resource type="Texture2D" uid="uid://c7xe3h5qyakxg" path="res://Art/Custom Night/Chica.png" id="4_4n2gt"]
+[ext_resource type="Texture2D" uid="uid://bxrhl658a26ax" path="res://Art/Custom Night/Digits/2.png" id="4_n0bp4"]
+[ext_resource type="Texture2D" uid="uid://coj6gq7t6xcw7" path="res://Art/Custom Night/Digits/3.png" id="5_6gyi5"]
+[ext_resource type="Texture2D" uid="uid://bqt4l7qaubrtw" path="res://Art/Custom Night/Foxy.png" id="5_x3xge"]
+[ext_resource type="Texture2D" uid="uid://jgdwvv3ruqgg" path="res://Art/Custom Night/Digits/4.png" id="6_4tip4"]
+[ext_resource type="Texture2D" uid="uid://b7i8brf0uaqo5" path="res://Art/Custom Night/Digits/5.png" id="7_vyt6s"]
+[ext_resource type="Texture2D" uid="uid://cr0s8mn6he5c" path="res://Art/Custom Night/Digits/6.png" id="8_ospvu"]
+[ext_resource type="Texture2D" uid="uid://pmdddfalbm25" path="res://Art/Custom Night/Digits/7.png" id="9_h2sd5"]
+[ext_resource type="Texture2D" uid="uid://wvltv1mn2hkr" path="res://Art/Custom Night/Digits/8.png" id="10_rgllg"]
+[ext_resource type="Texture2D" uid="uid://dlgrjss726ick" path="res://Art/Custom Night/Digits/9.png" id="11_e6y1q"]
+[ext_resource type="LabelSettings" uid="uid://dn3b75khxw42d" path="res://label_settings_consolas_large.tres" id="12_6iq40"]
+[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="12_nu1or"]
+[ext_resource type="StyleBox" uid="uid://duugq1yx3ds02" path="res://style_box_custom_night_ai_button.tres" id="15_6iq40"]
+[ext_resource type="LabelSettings" uid="uid://cxcak3t4kf7u0" path="res://label_settings_consolas_medium.tres" id="16_wy30v"]
+[ext_resource type="LabelSettings" uid="uid://bevwue8eay40m" path="res://label_settings_ai_level_counter.tres" id="17_6iq40"]
+[ext_resource type="FontFile" uid="uid://bf58k5fh3uh8g" path="res://Font/consolas_bold.ttf" id="18_wy30v"]
+[ext_resource type="StyleBox" uid="uid://cwa38dbimrak1" path="res://style_box_custom_night_ready_button.tres" id="22_wy30v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgvwy"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+border_width_top = 6
+border_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[sub_resource type="Animation" id="Animation_58vs6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rcxnw"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d2big"]
+_data = {
+&"RESET": SubResource("Animation_58vs6"),
+&"fade_in": SubResource("Animation_rcxnw")
+}
+
+[node name="CustomNightSetupUI" type="Control" unique_id=1148471157]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bgvwy")
+digit_textures = Array[Texture2D]([ExtResource("2_wnand"), ExtResource("3_nu1or"), ExtResource("4_n0bp4"), ExtResource("5_6gyi5"), ExtResource("6_4tip4"), ExtResource("7_vyt6s"), ExtResource("8_ospvu"), ExtResource("9_h2sd5"), ExtResource("10_rgllg"), ExtResource("11_e6y1q")])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=447726646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Header" type="Label" parent="." unique_id=1726374760]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 56.0
+offset_right = 192.0
+offset_bottom = 100.0
+grow_horizontal = 2
+text = "Customize Night"
+label_settings = ExtResource("12_6iq40")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2063415415]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -406.0
+offset_top = -164.0
+offset_right = 406.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 80
+
+[node name="Freddy" type="TextureRect" parent="HBoxContainer" unique_id=2007089150]
+layout_mode = 2
+texture = ExtResource("2_xcunp")
+
+[node name="FreddyText" type="Label" parent="HBoxContainer/Freddy" unique_id=1436638805]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -168.0
+offset_right = 75.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Freddy"
+label_settings = ExtResource("12_6iq40")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Freddy" unique_id=230517160]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -71.0
+offset_top = 63.0
+offset_right = 71.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="DecreaseButton" type="Button" parent="HBoxContainer/Freddy/HBoxContainer" unique_id=1971241604]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = "<"
+
+[node name="AILevelCounter" type="Label" parent="HBoxContainer/Freddy/HBoxContainer" unique_id=2027300643]
+custom_minimum_size = Vector2(70, 65)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+text = "00"
+label_settings = ExtResource("17_6iq40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseButton" type="Button" parent="HBoxContainer/Freddy/HBoxContainer" unique_id=538387153]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = ">"
+
+[node name="AILevelText" type="Label" parent="HBoxContainer/Freddy" unique_id=416763457]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = 31.0
+offset_right = 88.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "A.I. Level"
+label_settings = ExtResource("16_wy30v")
+
+[node name="Bonnie" type="TextureRect" parent="HBoxContainer" unique_id=697619987]
+layout_mode = 2
+texture = ExtResource("3_rb3uv")
+
+[node name="BonnieText" type="Label" parent="HBoxContainer/Bonnie" unique_id=1990717915]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -168.0
+offset_right = 81.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Bonnie"
+label_settings = ExtResource("12_6iq40")
+
+[node name="AILevelText" type="Label" parent="HBoxContainer/Bonnie" unique_id=1698783717]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = 31.0
+offset_right = 88.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "A.I. Level"
+label_settings = ExtResource("16_wy30v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Bonnie" unique_id=704785903]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = 63.0
+offset_right = 99.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="DecreaseButton" type="Button" parent="HBoxContainer/Bonnie/HBoxContainer" unique_id=1169042537]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = "<"
+
+[node name="AILevelCounter" type="Label" parent="HBoxContainer/Bonnie/HBoxContainer" unique_id=1762689533]
+custom_minimum_size = Vector2(70, 65)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+text = "00"
+label_settings = ExtResource("17_6iq40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseButton" type="Button" parent="HBoxContainer/Bonnie/HBoxContainer" unique_id=2135106473]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = ">"
+
+[node name="Chica" type="TextureRect" parent="HBoxContainer" unique_id=1467357181]
+layout_mode = 2
+texture = ExtResource("4_4n2gt")
+
+[node name="ChicaText" type="Label" parent="HBoxContainer/Chica" unique_id=826974396]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -168.0
+offset_right = 63.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Chica"
+label_settings = ExtResource("12_6iq40")
+
+[node name="AILevelText" type="Label" parent="HBoxContainer/Chica" unique_id=829844671]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = 31.0
+offset_right = 88.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "A.I. Level"
+label_settings = ExtResource("16_wy30v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Chica" unique_id=1911824011]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = 63.0
+offset_right = 99.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="DecreaseButton" type="Button" parent="HBoxContainer/Chica/HBoxContainer" unique_id=1710037264]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = "<"
+
+[node name="AILevelCounter" type="Label" parent="HBoxContainer/Chica/HBoxContainer" unique_id=801925115]
+custom_minimum_size = Vector2(70, 65)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+text = "00"
+label_settings = ExtResource("17_6iq40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseButton" type="Button" parent="HBoxContainer/Chica/HBoxContainer" unique_id=1863317893]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = ">"
+
+[node name="Foxy" type="TextureRect" parent="HBoxContainer" unique_id=394318615]
+layout_mode = 2
+texture = ExtResource("5_x3xge")
+
+[node name="FoxyText" type="Label" parent="HBoxContainer/Foxy" unique_id=752825461]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -168.0
+offset_right = 56.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Foxy"
+label_settings = ExtResource("12_6iq40")
+
+[node name="AILevelText" type="Label" parent="HBoxContainer/Foxy" unique_id=553641068]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = 31.0
+offset_right = 88.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "A.I. Level"
+label_settings = ExtResource("16_wy30v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Foxy" unique_id=1870600229]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = 63.0
+offset_right = 99.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="DecreaseButton" type="Button" parent="HBoxContainer/Foxy/HBoxContainer" unique_id=971589080]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = "<"
+
+[node name="AILevelCounter" type="Label" parent="HBoxContainer/Foxy/HBoxContainer" unique_id=809498290]
+custom_minimum_size = Vector2(70, 65)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+text = "00"
+label_settings = ExtResource("17_6iq40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseButton" type="Button" parent="HBoxContainer/Foxy/HBoxContainer" unique_id=1759195616]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_wy30v")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("15_6iq40")
+theme_override_styles/pressed = ExtResource("15_6iq40")
+theme_override_styles/hover = ExtResource("15_6iq40")
+theme_override_styles/disabled = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("15_6iq40")
+text = ">"
+
+[node name="ReadyButton" type="Button" parent="." unique_id=1193242120]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -221.0
+offset_top = -103.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_nu1or")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("22_wy30v")
+theme_override_styles/pressed = ExtResource("22_wy30v")
+theme_override_styles/hover = ExtResource("22_wy30v")
+theme_override_styles/disabled = ExtResource("22_wy30v")
+theme_override_styles/focus = ExtResource("22_wy30v")
+text = "READY"
+
+[node name="BackButton" type="Button" parent="." unique_id=956645478]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 58.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_nu1or")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bgvwy")
+text = "< BACK"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1318058807]
+libraries/ = SubResource("AnimationLibrary_d2big")
+autoplay = &"fade_in"
+
+[node name="DifficultyFooter" type="Label" parent="." unique_id=2145760308]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = -65.0
+offset_right = 830.0
+offset_bottom = -32.0
+grow_vertical = 0
+text = "(0-2)easy (3-6)med (7-12)hard (13-20)extreme"
+label_settings = ExtResource("16_wy30v")
+
+[connection signal="pressed" from="HBoxContainer/Freddy/HBoxContainer/DecreaseButton" to="." method="_on_freddy_decrease_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Freddy/HBoxContainer/IncreaseButton" to="." method="_on_freddy_increase_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Bonnie/HBoxContainer/DecreaseButton" to="." method="_on_bonnie_decrease_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Bonnie/HBoxContainer/IncreaseButton" to="." method="_on_bonnie_increase_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Chica/HBoxContainer/DecreaseButton" to="." method="_on_chica_decrease_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Chica/HBoxContainer/IncreaseButton" to="." method="_on_chica_increase_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Foxy/HBoxContainer/DecreaseButton" to="." method="_on_foxy_decrease_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Foxy/HBoxContainer/IncreaseButton" to="." method="_on_foxy_increase_button_pressed"]
+[connection signal="pressed" from="ReadyButton" to="." method="_on_ready_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

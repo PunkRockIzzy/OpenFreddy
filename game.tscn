@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://dr8cfbc4eyh6d"]
+
+[ext_resource type="PackedScene" uid="uid://2f0og1ji6ve7" path="res://office.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://tim3x3qucy8e" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="AudioStream" uid="uid://b6mqrg43yw16y" path="res://Sound/voiceover1c.wav" id="2_082n1"]
+[ext_resource type="PackedScene" uid="uid://bpm4ppn0uiul" path="res://camera_view.tscn" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://c7wm4axgkbgd6" path="res://game_hud.tscn" id="3_feb5d"]
+[ext_resource type="AudioStream" uid="uid://rog44t6ts145" path="res://Sound/voiceover2a.wav" id="3_xex6t"]
+[ext_resource type="AudioStream" uid="uid://doqtc87h8v2is" path="res://Sound/voiceover3.wav" id="4_aa0lp"]
+[ext_resource type="PackedScene" uid="uid://bnji6fvjkgwuf" path="res://bonnie_jumpscare.tscn" id="4_qhcbd"]
+[ext_resource type="PackedScene" uid="uid://b76wwibdt78in" path="res://camera_view_ui.tscn" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://bwkpa0xd5d1eq" path="res://Sound/voiceover4.wav" id="5_iu0sx"]
+[ext_resource type="AudioStream" uid="uid://bnud5qh78jxjk" path="res://Sound/voiceover5.wav" id="6_4v2jo"]
+[ext_resource type="Texture2D" uid="uid://cm4toq46td6ci" path="res://Art/Game/Monitor Flip/0.png" id="6_80cx4"]
+[ext_resource type="Texture2D" uid="uid://cawnxwfmla3ta" path="res://Art/Game/Monitor Flip/1.png" id="7_e8heu"]
+[ext_resource type="AudioStream" uid="uid://b6snda0gvqbae" path="res://Sound/Vocals_Breaths_S_35972006.wav" id="7_l1i01"]
+[ext_resource type="AudioStream" uid="uid://bvg3l3ussjfm8" path="res://Sound/Vocals_Breaths_S_35972008.wav" id="8_r62pu"]
+[ext_resource type="Texture2D" uid="uid://dg45kqa1llx0a" path="res://Art/Game/Monitor Flip/2.png" id="8_rvswv"]
+[ext_resource type="Texture2D" uid="uid://cnb3l5i57iier" path="res://Art/Game/Monitor Flip/3.png" id="9_boyg6"]
+[ext_resource type="AudioStream" uid="uid://dwgseyevl5sio" path="res://Sound/Vocals_Breaths_S_35972012.wav" id="9_klri6"]
+[ext_resource type="Texture2D" uid="uid://crfovcso22yn4" path="res://Art/Game/Monitor Flip/4.png" id="10_e36ub"]
+[ext_resource type="AudioStream" uid="uid://dqt7ardg7uqoc" path="res://Sound/Vocals_Breaths_S_35972014.wav" id="10_eu6ph"]
+[ext_resource type="AudioStream" uid="uid://b6vu2kjct6kf3" path="res://Sound/OVEN-DRAWE_GEN-HDF18122.wav" id="11_4v2jo"]
+[ext_resource type="Texture2D" uid="uid://b228i0xeg7dwf" path="res://Art/Game/Monitor Flip/5.png" id="11_hb5m1"]
+[ext_resource type="AudioStream" uid="uid://bpyb1tdid7iew" path="res://Sound/OVEN-DRA_1_GEN-HDF18119.wav" id="12_l1i01"]
+[ext_resource type="Texture2D" uid="uid://b33ablq2gdxri" path="res://Art/Game/Monitor Flip/6.png" id="12_x5p1p"]
+[ext_resource type="Texture2D" uid="uid://l170o5vahgnn" path="res://Art/Game/Monitor Flip/7.png" id="13_qhcbd"]
+[ext_resource type="AudioStream" uid="uid://228uc6pbp114" path="res://Sound/OVEN-DRA_2_GEN-HDF18120.wav" id="13_r62pu"]
+[ext_resource type="Texture2D" uid="uid://ctjgsistfuv77" path="res://Art/Game/Monitor Flip/8.png" id="14_f1jbl"]
+[ext_resource type="AudioStream" uid="uid://c1gutee7lpjkr" path="res://Sound/OVEN-DRA_7_GEN-HDF18121.wav" id="14_klri6"]
+[ext_resource type="AudioStream" uid="uid://cf5wlspt4h2r7" path="res://Sound/Laugh_Giggle_Girl_1d.wav" id="15_edr7y"]
+[ext_resource type="Texture2D" uid="uid://dpq1vfwfq7x84" path="res://Art/Game/Monitor Flip/9.png" id="15_vaj68"]
+[ext_resource type="AudioStream" uid="uid://ys5xheaxobxi" path="res://Sound/Laugh_Giggle_Girl_2d.wav" id="16_kq12w"]
+[ext_resource type="AudioStream" uid="uid://1j573s4wd3po" path="res://Sound/put down.wav" id="17_e8heu"]
+[ext_resource type="AudioStream" uid="uid://454bbdp2123" path="res://Sound/Buzz_Fan_Florescent2.wav" id="17_e36ub"]
+[ext_resource type="AudioStream" uid="uid://dbvsjjsmokcsm" path="res://Sound/Laugh_Giggle_Girl_8d.wav" id="17_t46w6"]
+[ext_resource type="AudioStream" uid="uid://bw7ab3asinaab" path="res://Sound/circus.wav" id="18_hb5m1"]
+[ext_resource type="AudioStream" uid="uid://dvttivh1moold" path="res://Sound/ColdPresc B.wav" id="18_rvswv"]
+[ext_resource type="PackedScene" uid="uid://dcldwf04kgk1x" path="res://chica_jumpscare.tscn" id="18_vaj68"]
+[ext_resource type="PackedScene" uid="uid://ckeqaq5s2iosg" path="res://foxy_jumpscare.tscn" id="19_l1i01"]
+[ext_resource type="PackedScene" uid="uid://bst0gw6p3736k" path="res://perspective_shader.tscn" id="21_87ddb"]
+[ext_resource type="AudioStream" uid="uid://dhpfaf5x13vnb" path="res://Sound/XSCREAM.wav" id="22_f1jbl"]
+[ext_resource type="AudioStream" uid="uid://dt86oybutvv3g" path="res://Sound/deep steps.wav" id="22_x5p1p"]
+[ext_resource type="PackedScene" uid="uid://b08yvsn4kjfxr" path="res://freddy_jumpscare.tscn" id="23_kq12w"]
+[ext_resource type="PackedScene" uid="uid://byupn4sbup4iu" path="res://freddy_power_out_jumpscare.tscn" id="24_0de7l"]
+[ext_resource type="AudioStream" uid="uid://bu8i21k3eowim" path="res://Sound/knock2.wav" id="40_r62pu"]
+[ext_resource type="AudioStream" uid="uid://d2mn14tk8s6je" path="res://Sound/music box.wav" id="41_kq12w"]
+[ext_resource type="AudioStream" uid="uid://bn17ot2msscjj" path="res://Sound/powerdown.wav" id="41_m28ev"]
+[ext_resource type="AudioStream" uid="uid://bhdndyqlmqe5p" path="res://Sound/ambience2.wav" id="42_lwlx3"]
+[ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
+[ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
+[ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="50_mljfx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_80cx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e8heu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rvswv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_boyg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e36ub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hb5m1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_x5p1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qhcbd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_f1jbl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vaj68")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Game" type="Node" unique_id=1095639658]
+script = ExtResource("1_feb5d")
+phone_calls = Array[AudioStreamWAV]([ExtResource("2_082n1"), ExtResource("3_xex6t"), ExtResource("4_aa0lp"), ExtResource("5_iu0sx"), ExtResource("6_4v2jo")])
+breath_sounds = Array[AudioStreamWAV]([ExtResource("7_l1i01"), ExtResource("8_r62pu"), ExtResource("9_klri6"), ExtResource("10_eu6ph")])
+kitchen_sounds = Array[AudioStreamWAV]([ExtResource("11_4v2jo"), ExtResource("12_l1i01"), ExtResource("13_r62pu"), ExtResource("14_klri6")])
+freddy_laughs = Array[AudioStreamWAV]([ExtResource("15_edr7y"), ExtResource("16_kq12w"), ExtResource("17_t46w6")])
+
+[node name="Office" parent="." unique_id=1674216743 instance=ExtResource("1_80nbo")]
+
+[node name="CameraView" parent="." unique_id=1849743992 instance=ExtResource("3_fc0e3")]
+visible = false
+
+[node name="FreddyJumpscare" parent="." unique_id=843376136 instance=ExtResource("23_kq12w")]
+
+[node name="Sprite" parent="FreddyJumpscare" index="0" unique_id=905561927]
+visible = false
+
+[node name="PerspectiveShader" parent="FreddyJumpscare" unique_id=941239928 instance=ExtResource("21_87ddb")]
+visible = false
+
+[node name="FoxyJumpscare" parent="." unique_id=1603251929 instance=ExtResource("19_l1i01")]
+
+[node name="Sprite" parent="FoxyJumpscare" index="0" unique_id=383510994]
+visible = false
+
+[node name="PerspectiveShader" parent="FoxyJumpscare" unique_id=416681715 instance=ExtResource("21_87ddb")]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1966908339]
+layer = 2
+
+[node name="BonnieJumpscare" parent="CanvasLayer" unique_id=1937642916 instance=ExtResource("4_qhcbd")]
+
+[node name="PerspectiveShader" parent="CanvasLayer/BonnieJumpscare" unique_id=1429412994 instance=ExtResource("21_87ddb")]
+visible = false
+
+[node name="ChicaJumpscare" parent="CanvasLayer" unique_id=422093935 instance=ExtResource("18_vaj68")]
+
+[node name="PerspectiveShader" parent="CanvasLayer/ChicaJumpscare" unique_id=649132326 instance=ExtResource("21_87ddb")]
+visible = false
+
+[node name="FreddyPowerOutJumpscare" parent="CanvasLayer" unique_id=990593990 instance=ExtResource("24_0de7l")]
+
+[node name="CameraViewUI" parent="CanvasLayer" unique_id=1427770115 instance=ExtResource("5_7jktm")]
+visible = false
+
+[node name="MonitorFlipAnim" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1560404871]
+visible = false
+sprite_frames = SubResource("SpriteFrames_7jktm")
+centered = false
+
+[node name="GameHUD" parent="CanvasLayer" unique_id=66994891 instance=ExtResource("3_feb5d")]
+
+[node name="BonnieMovementInterval" type="Timer" parent="." unique_id=2016307903]
+wait_time = 4.970000000000001
+autostart = true
+
+[node name="ChicaMovementInterval" type="Timer" parent="." unique_id=68044182]
+wait_time = 4.98
+autostart = true
+
+[node name="FoxyMovementInterval" type="Timer" parent="." unique_id=1481364702]
+wait_time = 5.010000000000001
+autostart = true
+
+[node name="FreddyMovementInterval" type="Timer" parent="." unique_id=1314091483]
+wait_time = 3.02
+autostart = true
+
+[node name="FoxyDeathTimer" type="Timer" parent="." unique_id=692542164]
+wait_time = 25.0
+one_shot = true
+
+[node name="PlayOrganInterval" type="Timer" parent="." unique_id=353046491]
+wait_time = 5.0
+autostart = true
+
+[node name="PowerDrainInterval" type="Timer" parent="." unique_id=475721564]
+autostart = true
+
+[node name="ExtraPowerDrainInterval" type="Timer" parent="." unique_id=1898314679]
+
+[node name="SecondsTimer" type="Timer" parent="." unique_id=1068402497]
+autostart = true
+
+[node name="JumpscareDelay" type="Timer" parent="." unique_id=1257344351]
+wait_time = 0.15
+one_shot = true
+
+[node name="JumpscareLength" type="Timer" parent="." unique_id=1547622415]
+wait_time = 0.9
+one_shot = true
+
+[node name="BreathSoundInterval" type="Timer" parent="." unique_id=1191277531]
+wait_time = 5.0
+
+[node name="KitchenSoundInterval" type="Timer" parent="." unique_id=1106179278]
+
+[node name="FoxyArrivalDelay" type="Timer" parent="." unique_id=1281764954]
+wait_time = 0.5
+one_shot = true
+
+[node name="PirateSongInterval" type="Timer" parent="." unique_id=156652749]
+wait_time = 4.0
+autostart = true
+
+[node name="FreddyJumpscareInterval" type="Timer" parent="." unique_id=105830313]
+
+[node name="FreddyPowerOutAppearTimer" type="Timer" parent="." unique_id=793261180]
+wait_time = 5.0
+
+[node name="FreddyPowerOutMusicBoxTimer" type="Timer" parent="." unique_id=958937591]
+wait_time = 5.0
+
+[node name="FreddyPowerOutJumpscareInterval" type="Timer" parent="." unique_id=2052979433]
+wait_time = 2.0
+
+[node name="Sound" type="Node" parent="." unique_id=1601337921]
+
+[node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
+stream = ExtResource("18_rvswv")
+volume_db = -9.123
+autoplay = true
+
+[node name="Fan" type="AudioStreamPlayer" parent="Sound" unique_id=1069496439]
+stream = ExtResource("17_e36ub")
+volume_db = -9.244
+autoplay = true
+
+[node name="MonitorFlip" type="AudioStreamPlayer" parent="Sound" unique_id=220166808]
+stream = ExtResource("17_e8heu")
+
+[node name="Jumpscare" type="AudioStreamPlayer" parent="Sound" unique_id=1003300835]
+stream = ExtResource("22_f1jbl")
+
+[node name="PhoneCall" type="AudioStreamPlayer" parent="Sound" unique_id=934015693]
+
+[node name="Breath" type="AudioStreamPlayer" parent="Sound" unique_id=1611387536]
+volume_db = -13.867
+
+[node name="PowerDown" type="AudioStreamPlayer" parent="Sound" unique_id=401407433]
+stream = ExtResource("41_m28ev")
+
+[node name="PowerOutAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=227070289]
+stream = ExtResource("42_lwlx3")
+
+[node name="EerieAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
+stream = ExtResource("44_87ddb")
+autoplay = true
+
+[node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
+position = Vector2(648, 0)
+
+[node name="FreddyMusicBox" type="AudioStreamPlayer2D" parent="Sound" unique_id=302252949]
+position = Vector2(624, 0)
+stream = ExtResource("41_kq12w")
+panning_strength = 2.0
+
+[node name="Kitchen" type="AudioStreamPlayer2D" parent="Sound" unique_id=255185878]
+position = Vector2(576, 0)
+panning_strength = 2.0
+
+[node name="Organ" type="AudioStreamPlayer2D" parent="Sound" unique_id=90333160]
+position = Vector2(-246, -437)
+stream = ExtResource("18_hb5m1")
+volume_db = -9.123
+
+[node name="BonnieFootsteps" type="AudioStreamPlayer2D" parent="Sound" unique_id=862688115]
+position = Vector2(-680, 0)
+stream = ExtResource("22_x5p1p")
+
+[node name="ChicaFootsteps" type="AudioStreamPlayer2D" parent="Sound" unique_id=731938710]
+position = Vector2(680, 0)
+stream = ExtResource("22_x5p1p")
+
+[node name="PirateSong" type="AudioStreamPlayer2D" parent="Sound" unique_id=1812774161]
+position = Vector2(-416, -328)
+stream = ExtResource("44_t46w6")
+panning_strength = 2.0
+
+[node name="FoxyKnock" type="AudioStreamPlayer2D" parent="Sound" unique_id=1764393780]
+position = Vector2(-640, 0)
+stream = ExtResource("40_r62pu")
+panning_strength = 2.0
+
+[node name="BonnieWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=84670829]
+position = Vector2(-624, 0)
+stream = ExtResource("50_mljfx")
+panning_strength = 2.0
+
+[node name="ChicaWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=1979123561]
+position = Vector2(600, 0)
+stream = ExtResource("50_mljfx")
+attenuation = 0.0
+panning_strength = 2.0
+
+[connection signal="freddy_power_out_appear" from="." to="Office" method="_on_game_freddy_power_out_appear"]
+[connection signal="freddy_power_out_musicbox_done" from="." to="Office" method="_on_game_freddy_power_out_musicbox_done"]
+[connection signal="power_ran_out" from="." to="." method="_on_power_ran_out"]
+[connection signal="power_ran_out" from="." to="Office" method="_on_game_power_ran_out"]
+[connection signal="scott_is_finished" from="." to="CanvasLayer/GameHUD" method="_on_game_scott_is_finished"]
+[connection signal="foxy_run_finished" from="CameraView" to="." method="_on_camera_view_foxy_run_finished"]
+[connection signal="visibility_changed" from="CameraView" to="." method="_on_camera_view_visibility_changed"]
+[connection signal="map_button_pressed" from="CanvasLayer/CameraViewUI" to="CameraView" method="_on_camera_view_ui_map_button_pressed"]
+[connection signal="animation_finished" from="CanvasLayer/MonitorFlipAnim" to="." method="_on_monitor_flip_anim_animation_finished"]
+[connection signal="flip_camera" from="CanvasLayer/GameHUD" to="." method="_on_game_hud_flip_camera"]
+[connection signal="shut_up_scott" from="CanvasLayer/GameHUD" to="." method="_on_game_hud_shut_up_scott"]
+[connection signal="timeout" from="BonnieMovementInterval" to="." method="_on_bonnie_movement_interval_timeout"]
+[connection signal="timeout" from="ChicaMovementInterval" to="." method="_on_chica_movement_interval_timeout"]
+[connection signal="timeout" from="FoxyMovementInterval" to="." method="_on_foxy_movement_interval_timeout"]
+[connection signal="timeout" from="FreddyMovementInterval" to="." method="_on_freddy_movement_interval_timeout"]
+[connection signal="timeout" from="FoxyDeathTimer" to="." method="_on_foxy_death_timer_timeout"]
+[connection signal="timeout" from="PlayOrganInterval" to="." method="_on_play_organ_interval_timeout"]
+[connection signal="timeout" from="PowerDrainInterval" to="." method="_on_power_drain_interval_timeout"]
+[connection signal="timeout" from="ExtraPowerDrainInterval" to="." method="_on_extra_power_drain_interval_timeout"]
+[connection signal="timeout" from="SecondsTimer" to="." method="_on_seconds_timer_timeout"]
+[connection signal="timeout" from="JumpscareLength" to="." method="_on_jumpscare_length_timeout"]
+[connection signal="timeout" from="BreathSoundInterval" to="." method="_on_breath_sound_interval_timeout"]
+[connection signal="timeout" from="KitchenSoundInterval" to="." method="_on_kitchen_sound_interval_timeout"]
+[connection signal="timeout" from="FoxyArrivalDelay" to="." method="_on_foxy_arrival_delay_timeout"]
+[connection signal="timeout" from="PirateSongInterval" to="." method="_on_pirate_song_interval_timeout"]
+[connection signal="timeout" from="FreddyJumpscareInterval" to="." method="_on_freddy_jumpscare_interval_timeout"]
+[connection signal="timeout" from="FreddyPowerOutAppearTimer" to="." method="_on_freddy_power_out_appear_timer_timeout"]
+[connection signal="timeout" from="FreddyPowerOutMusicBoxTimer" to="." method="_on_freddy_power_out_music_box_timer_timeout"]
+[connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
+[connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
+
+[editable path="FreddyJumpscare"]
+[editable path="FoxyJumpscare"]

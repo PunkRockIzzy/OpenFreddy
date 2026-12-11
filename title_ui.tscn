@@ -1,0 +1,419 @@
+[gd_scene format=3 uid="uid://c6jmj6pw6bnc2"]
+
+[ext_resource type="Script" uid="uid://bkj6t7l063b7m" path="res://title_ui.gd" id="1_68a2k"]
+[ext_resource type="FontFile" uid="uid://crnmvc55fgrjy" path="res://Font/five-nights-at-freddys.otf" id="3_68a2k"]
+[ext_resource type="StyleBox" uid="uid://bc6ektwskyrpi" path="res://style_box_panel.tres" id="4_68a2k"]
+[ext_resource type="LabelSettings" uid="uid://c8cejsk4jv5dv" path="res://label_settings_options.tres" id="4_admfa"]
+[ext_resource type="StyleBox" uid="uid://bsrjptaw0jgdb" path="res://style_box_slider.tres" id="5_68a2k"]
+[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="9_5cejk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_34qc1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wd8mx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5cejk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yktg2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rud4b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_egps5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fus06"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eu2dt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oh4op"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_awin5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_34qc1"]
+font = ExtResource("9_5cejk")
+font_size = 24
+
+[sub_resource type="FontVariation" id="FontVariation_251ub"]
+base_font = ExtResource("3_68a2k")
+variation_embolden = 0.25
+
+[sub_resource type="LabelSettings" id="LabelSettings_wd8mx"]
+font = SubResource("FontVariation_251ub")
+font_size = 36
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1lsvs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qhf0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4rcmm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13tom"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m042u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0per"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bp5jc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7oyry"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xwy86"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elsqg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g8lrv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aj5ep"]
+
+[node name="TitleUI" type="Control" unique_id=2085895881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_68a2k")
+
+[node name="MenuOptions" type="VBoxContainer" parent="." unique_id=1254631403]
+layout_mode = 1
+offset_left = 172.0
+offset_top = 380.0
+offset_right = 516.0
+offset_bottom = 616.0
+theme_override_constants/separation = 16
+metadata/_edit_group_ = true
+
+[node name="NewGameButton" type="Button" parent="MenuOptions" unique_id=777425224]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_34qc1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wd8mx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5cejk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yktg2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rud4b")
+text = "New Game"
+alignment = 0
+
+[node name="ContinueButton" type="Button" parent="MenuOptions" unique_id=390940659]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_egps5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_fus06")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eu2dt")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_oh4op")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_awin5")
+text = "Continue"
+alignment = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuOptions/ContinueButton" unique_id=1495060547]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -16.0
+offset_right = 74.0
+offset_bottom = 24.0
+grow_vertical = 0
+
+[node name="NightText" type="Label" parent="MenuOptions/ContinueButton/HBoxContainer" unique_id=1453083737]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 24
+text = "Night"
+label_settings = SubResource("LabelSettings_34qc1")
+
+[node name="NightNumber" type="Label" parent="MenuOptions/ContinueButton/HBoxContainer" unique_id=498597894]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "1"
+label_settings = SubResource("LabelSettings_wd8mx")
+
+[node name="NightSixButton" type="Button" parent="MenuOptions" unique_id=169927230]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1lsvs")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qhf0g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4rcmm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_13tom")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_m042u")
+text = "6th Night"
+alignment = 0
+
+[node name="CustomNightButton" type="Button" parent="MenuOptions" unique_id=767763065]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u0per")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bp5jc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7oyry")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xwy86")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_elsqg")
+text = "Custom Night"
+alignment = 0
+
+[node name="Cursor" type="Label" parent="." unique_id=1379038790]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -343.0
+offset_right = 162.0
+offset_bottom = -286.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+text = ">>"
+
+[node name="TitleText" type="Label" parent="." unique_id=1178166223]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 95.0
+offset_right = 401.0
+offset_bottom = 316.0
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 48
+text = "Five
+Nights
+at
+Freddy's"
+
+[node name="OpenFreddyVersionText" type="Label" parent="." unique_id=833516836]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -37.0
+offset_right = 192.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 20
+text = "OpenFreddy v1.0"
+vertical_alignment = 1
+
+[node name="CopyrightText" type="Label" parent="." unique_id=807042125]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -456.0
+offset_top = -85.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 20
+text = "Original game, art: ©︎ 2014 Scott Cawthon
+OpenFreddy: ©︎ 2026 IzzyPunkRock
+Licensed under GNU GPL v3.0"
+horizontal_alignment = 2
+
+[node name="SettingsToggleButton" type="Button" parent="." unique_id=72129453]
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("9_5cejk")
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+text = "Settings"
+
+[node name="Settings" type="PanelContainer" parent="." unique_id=2133749377]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -505.0
+offset_top = 72.0
+offset_right = -32.0
+offset_bottom = 155.0
+grow_horizontal = 0
+theme_override_styles/panel = ExtResource("4_68a2k")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings" unique_id=2003788287]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="MenuOptions" type="VBoxContainer" parent="Settings/MarginContainer" unique_id=980923599]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="VolumeSlider" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=454365013]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/VolumeSlider" unique_id=1852266254]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Volume"
+label_settings = ExtResource("4_admfa")
+
+[node name="Slider" type="HSlider" parent="Settings/MarginContainer/MenuOptions/VolumeSlider" unique_id=2003178817]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+theme_override_styles/slider = ExtResource("5_68a2k")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Counter" type="Label" parent="Settings/MarginContainer/MenuOptions/VolumeSlider" unique_id=1876035797]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100"
+label_settings = ExtResource("4_admfa")
+horizontal_alignment = 2
+
+[node name="FPSLimitSlider" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=997929641]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/FPSLimitSlider" unique_id=1854190599]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "FPS Limit"
+label_settings = ExtResource("4_admfa")
+
+[node name="Slider" type="HSlider" parent="Settings/MarginContainer/MenuOptions/FPSLimitSlider" unique_id=1865725153]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+theme_override_styles/slider = ExtResource("5_68a2k")
+min_value = 10.0
+max_value = 240.0
+value = 60.0
+rounded = true
+
+[node name="Counter" type="Label" parent="Settings/MarginContainer/MenuOptions/FPSLimitSlider" unique_id=1719241340]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "60"
+label_settings = ExtResource("4_admfa")
+horizontal_alignment = 2
+
+[node name="VSyncToggle" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=1378026788]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/VSyncToggle" unique_id=1460531756]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "V-Sync"
+label_settings = ExtResource("4_admfa")
+
+[node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/VSyncToggle" unique_id=1300659421]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g8lrv")
+
+[node name="CheckButton" type="CheckButton" parent="Settings/MarginContainer/MenuOptions/VSyncToggle" unique_id=1886500483]
+self_modulate = Color(0.7647059, 1, 1, 1)
+layout_mode = 2
+button_pressed = true
+
+[node name="VSeparator2" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/VSyncToggle" unique_id=1806463406]
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g8lrv")
+
+[node name="State" type="Label" parent="Settings/MarginContainer/MenuOptions/VSyncToggle" unique_id=321142018]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("4_admfa")
+horizontal_alignment = 2
+
+[node name="FullscreenToggle" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=687875437]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/FullscreenToggle" unique_id=1439488380]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Fullscreen"
+label_settings = ExtResource("4_admfa")
+
+[node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/FullscreenToggle" unique_id=1170594000]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g8lrv")
+
+[node name="CheckButton" type="CheckButton" parent="Settings/MarginContainer/MenuOptions/FullscreenToggle" unique_id=1376019256]
+self_modulate = Color(0.7647059, 1, 1, 1)
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/FullscreenToggle" unique_id=1431599474]
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g8lrv")
+
+[node name="State" type="Label" parent="Settings/MarginContainer/MenuOptions/FullscreenToggle" unique_id=1302270616]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("4_admfa")
+horizontal_alignment = 2
+
+[node name="TextureFilter" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=626211943]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/TextureFilter" unique_id=541526022]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Texture Filter"
+label_settings = ExtResource("4_admfa")
+
+[node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/TextureFilter" unique_id=626092758]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_aj5ep")
+
+[node name="OptionButton" type="OptionButton" parent="Settings/MarginContainer/MenuOptions/TextureFilter" unique_id=239159495]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Nearest"
+popup/item_0/id = 0
+popup/item_1/text = "Linear"
+popup/item_1/id = 1
+
+[connection signal="mouse_entered" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_entered"]
+[connection signal="mouse_exited" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_exited"]
+[connection signal="pressed" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="mouse_entered" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_entered"]
+[connection signal="mouse_exited" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_exited"]
+[connection signal="pressed" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="mouse_entered" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_entered"]
+[connection signal="mouse_exited" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_exited"]
+[connection signal="pressed" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_pressed"]
+[connection signal="mouse_entered" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_entered"]
+[connection signal="mouse_exited" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_exited"]
+[connection signal="pressed" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_pressed"]
+[connection signal="toggled" from="SettingsToggleButton" to="." method="_on_settings_toggle_button_toggled"]
+[connection signal="value_changed" from="Settings/MarginContainer/MenuOptions/VolumeSlider/Slider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="value_changed" from="Settings/MarginContainer/MenuOptions/FPSLimitSlider/Slider" to="." method="_on_max_fps_slider_value_changed"]
+[connection signal="toggled" from="Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton" to="." method="_on_vsync_check_button_toggled"]
+[connection signal="toggled" from="Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton" to="." method="_on_fullscreen_check_button_toggled"]
+[connection signal="item_selected" from="Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton" to="." method="_on_option_button_item_selected"]

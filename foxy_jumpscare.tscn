@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://ckeqaq5s2iosg"]
+
+[ext_resource type="Texture2D" uid="uid://b28pca0ft0vef" path="res://Art/Office/Jumpscares/Foxy/0.png" id="1_ast8o"]
+[ext_resource type="Texture2D" uid="uid://c5glg6d1lxpse" path="res://Art/Office/Jumpscares/Foxy/1.png" id="2_4lpb3"]
+[ext_resource type="Texture2D" uid="uid://ug1l8m5nx730" path="res://Art/Office/Jumpscares/Foxy/2.png" id="3_xw8cv"]
+[ext_resource type="Texture2D" uid="uid://cxoarq24hwo4y" path="res://Art/Office/Jumpscares/Foxy/3.png" id="4_wtiv0"]
+[ext_resource type="Texture2D" uid="uid://do74smu7km7a1" path="res://Art/Office/Jumpscares/Foxy/4.png" id="5_68sjq"]
+[ext_resource type="Texture2D" uid="uid://dvrgy5i3ic580" path="res://Art/Office/Jumpscares/Foxy/5.png" id="6_ibaqu"]
+[ext_resource type="Texture2D" uid="uid://buicr4f5arvgu" path="res://Art/Office/Jumpscares/Foxy/6.png" id="7_7u78i"]
+[ext_resource type="Texture2D" uid="uid://bqewrjmi6risa" path="res://Art/Office/Jumpscares/Foxy/7.png" id="8_3vx2j"]
+[ext_resource type="Texture2D" uid="uid://kk5rw2tuw837" path="res://Art/Office/Jumpscares/Foxy/8.png" id="9_4sclj"]
+[ext_resource type="Texture2D" uid="uid://dq2sqvgbyir3v" path="res://Art/Office/Jumpscares/Foxy/9.png" id="10_qrqck"]
+[ext_resource type="Texture2D" uid="uid://diluumebfsgb7" path="res://Art/Office/Jumpscares/Foxy/10.png" id="11_ebjay"]
+[ext_resource type="Texture2D" uid="uid://ohrykotdoyts" path="res://Art/Office/Jumpscares/Foxy/11.png" id="12_cv0w5"]
+[ext_resource type="Texture2D" uid="uid://d0cawe0dx3bal" path="res://Art/Office/Jumpscares/Foxy/12.png" id="13_865rf"]
+[ext_resource type="Texture2D" uid="uid://dpaxejk7sv2kd" path="res://Art/Office/Jumpscares/Foxy/13.png" id="14_jywsh"]
+[ext_resource type="Texture2D" uid="uid://bu2dn5jnb3pg1" path="res://Art/Office/Jumpscares/Foxy/14.png" id="15_o1cg1"]
+[ext_resource type="Texture2D" uid="uid://cameynmwmxpio" path="res://Art/Office/Jumpscares/Foxy/15.png" id="16_wpnk7"]
+[ext_resource type="Texture2D" uid="uid://cq773nbdpnv0y" path="res://Art/Office/Jumpscares/Foxy/16.png" id="17_06wxj"]
+[ext_resource type="Texture2D" uid="uid://bkhgmy4rdyde2" path="res://Art/Office/Jumpscares/Foxy/17.png" id="18_yjn0d"]
+[ext_resource type="Texture2D" uid="uid://bqbxi4tlxtn22" path="res://Art/Office/Jumpscares/Foxy/18.png" id="19_b7lo2"]
+[ext_resource type="Texture2D" uid="uid://w3we82h7uku8" path="res://Art/Office/Jumpscares/Foxy/19.png" id="20_ysu6l"]
+[ext_resource type="Texture2D" uid="uid://p6l02me5gnhi" path="res://Art/Office/Jumpscares/Foxy/20.png" id="21_it85i"]
+[ext_resource type="Texture2D" uid="uid://bs54y5vctd7s5" path="res://Art/Office/Jumpscares/Foxy/21.png" id="22_b7qgq"]
+[ext_resource type="Texture2D" uid="uid://dnnwf2xq7qmm3" path="res://Art/Office/Jumpscares/Foxy/22.png" id="23_02xmh"]
+[ext_resource type="Texture2D" uid="uid://blpoisb2cqll5" path="res://Art/Office/Jumpscares/Foxy/23.png" id="24_qs65f"]
+[ext_resource type="Texture2D" uid="uid://dfoss72ljklaq" path="res://Art/Office/Jumpscares/Foxy/24.png" id="25_0ro8u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ast8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4lpb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xw8cv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wtiv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_68sjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ibaqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7u78i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3vx2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4sclj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qrqck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ebjay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_cv0w5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_865rf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jywsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_o1cg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wpnk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_06wxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_yjn0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_b7lo2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ysu6l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_it85i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_b7qgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_02xmh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_qs65f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_0ro8u")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 35.0
+}]
+
+[node name="FoxyJumpscare" type="Node2D" unique_id=1603251929]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=383510994]
+sprite_frames = SubResource("SpriteFrames_34qc1")
+frame = 24
+frame_progress = 1.0

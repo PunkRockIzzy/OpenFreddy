@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c8cejsk4jv5dv"]
+
+[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="1_w65ul"]
+
+[resource]
+font = ExtResource("1_w65ul")
+font_size = 24

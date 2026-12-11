@@ -1,0 +1,591 @@
+[gd_scene format=3 uid="uid://2f0og1ji6ve7"]
+
+[ext_resource type="Texture2D" uid="uid://31mbgq4wqvnd" path="res://Art/Office/Room/Base.png" id="1_g3mwp"]
+[ext_resource type="Script" uid="uid://bqf2xkrs8o5ds" path="res://office.gd" id="1_u8nhc"]
+[ext_resource type="Texture2D" uid="uid://bkgb6pdl5xdfr" path="res://Art/Office/Buttons/Left/None.png" id="3_43ocd"]
+[ext_resource type="Texture2D" uid="uid://fywenu3578ru" path="res://Art/Office/Room/LeftLightOn.png" id="3_gxl1f"]
+[ext_resource type="Texture2D" uid="uid://dw41inw0xupyh" path="res://Art/Office/Room/RightLightOn.png" id="4_2uxut"]
+[ext_resource type="Texture2D" uid="uid://drbyrj3u1l822" path="res://Art/Office/Room/LeftLightBonnie.png" id="4_f2u8t"]
+[ext_resource type="Script" uid="uid://cscn0h4fmqlqk" path="res://office_buttons.gd" id="4_hsito"]
+[ext_resource type="Texture2D" uid="uid://yavd81gqgv56" path="res://Art/Office/Buttons/Left/Door.png" id="4_lcwox"]
+[ext_resource type="Texture2D" uid="uid://cdyi30umgiiir" path="res://Art/Office/Room/PowerOut.png" id="5_3igeq"]
+[ext_resource type="Texture2D" uid="uid://wmqa35c3nn56" path="res://Art/Office/Buttons/Left/Light.png" id="5_3xqf3"]
+[ext_resource type="PackedScene" uid="uid://bst0gw6p3736k" path="res://perspective_shader.tscn" id="5_hsito"]
+[ext_resource type="Texture2D" uid="uid://3xikwysivv0y" path="res://Art/Office/Buttons/Right/None.png" id="5_lcnwv"]
+[ext_resource type="Texture2D" uid="uid://c6uswujderaay" path="res://Art/Office/Fan/0.png" id="5_pb4gk"]
+[ext_resource type="Texture2D" uid="uid://uri7l2ehqcn3" path="res://Art/Office/Room/RightLightChica.png" id="6_0td1f"]
+[ext_resource type="Texture2D" uid="uid://bjb1ecbrgec8g" path="res://Art/Office/Buttons/Left/Both.png" id="6_70x1r"]
+[ext_resource type="Texture2D" uid="uid://djvbcngog7bws" path="res://Art/Office/Room/PowerOutFreddy.png" id="6_rwrx0"]
+[ext_resource type="Texture2D" uid="uid://cuap7pdm2gng5" path="res://Art/Office/Fan/1.png" id="6_slu5k"]
+[ext_resource type="Texture2D" uid="uid://cx2lnwju6j73a" path="res://Art/Office/Fan/2.png" id="7_mkmg8"]
+[ext_resource type="Texture2D" uid="uid://de8gp0k6a6yjc" path="res://Art/Office/Buttons/Right/Door.png" id="9_knsl5"]
+[ext_resource type="Texture2D" uid="uid://clx67qesdb6u0" path="res://Art/Office/Buttons/Right/Light.png" id="10_s0aar"]
+[ext_resource type="Texture2D" uid="uid://dw5os07bolxco" path="res://Art/Office/Buttons/Right/Both.png" id="11_gxl1f"]
+[ext_resource type="Texture2D" uid="uid://brj88rqst850w" path="res://Art/Office/Door/Left/0.png" id="15_6jtqa"]
+[ext_resource type="Texture2D" uid="uid://8exl4w863ass" path="res://Art/Office/Door/Left/1.png" id="16_nl0r1"]
+[ext_resource type="Texture2D" uid="uid://1y6v2i0tl5ub" path="res://Art/Office/Door/Left/2.png" id="17_26ul0"]
+[ext_resource type="Texture2D" uid="uid://c672cono4e7iy" path="res://Art/Office/Door/Left/3.png" id="18_5bs7n"]
+[ext_resource type="Texture2D" uid="uid://cmalconl5a0a4" path="res://Art/Office/Door/Left/4.png" id="19_cu40l"]
+[ext_resource type="Texture2D" uid="uid://cmu7gqxki4a3d" path="res://Art/Office/Door/Left/5.png" id="20_qt548"]
+[ext_resource type="Texture2D" uid="uid://bnxt7movoym6t" path="res://Art/Office/Door/Left/6.png" id="21_5c3wu"]
+[ext_resource type="Texture2D" uid="uid://clyrtrum0bdqb" path="res://Art/Office/Door/Left/7.png" id="22_g68bc"]
+[ext_resource type="Texture2D" uid="uid://7wv45nkqdi3w" path="res://Art/Office/Door/Left/8.png" id="23_jtogi"]
+[ext_resource type="Texture2D" uid="uid://cd4i4xn5r1my3" path="res://Art/Office/Door/Left/9.png" id="24_1g0dp"]
+[ext_resource type="Texture2D" uid="uid://1mltes67dxsx" path="res://Art/Office/Door/Left/10.png" id="25_4360s"]
+[ext_resource type="Texture2D" uid="uid://2bysg060ubvk" path="res://Art/Office/Door/Left/11.png" id="26_a0t2l"]
+[ext_resource type="Texture2D" uid="uid://hpg62tqrbx36" path="res://Art/Office/Door/Left/12.png" id="27_xemgy"]
+[ext_resource type="Texture2D" uid="uid://dkopartsuuvnb" path="res://Art/Office/Door/Left/13.png" id="28_g6veu"]
+[ext_resource type="Texture2D" uid="uid://ddk7nidkuhbkg" path="res://Art/Office/Door/Left/14.png" id="29_2prrh"]
+[ext_resource type="Texture2D" uid="uid://qn8aml6cu5vw" path="res://Art/Office/Door/Right/1.png" id="30_2prrh"]
+[ext_resource type="Texture2D" uid="uid://yxi6k0hgrdrf" path="res://Art/Office/Door/Left/15.png" id="30_qsbda"]
+[ext_resource type="Texture2D" uid="uid://cr6nfnc3enqlc" path="res://Art/Office/Door/Right/2.png" id="31_qsbda"]
+[ext_resource type="Texture2D" uid="uid://dmt4mibauhtw7" path="res://Art/Office/Door/Right/3.png" id="32_8ovme"]
+[ext_resource type="Texture2D" uid="uid://kh2tj707b8ub" path="res://Art/Office/Door/Right/4.png" id="33_vb8hc"]
+[ext_resource type="Texture2D" uid="uid://b8ynq6ie055fl" path="res://Art/Office/Door/Right/5.png" id="34_5xppq"]
+[ext_resource type="Texture2D" uid="uid://d3sru0xa35ov6" path="res://Art/Office/Door/Right/6.png" id="35_m3tm8"]
+[ext_resource type="Texture2D" uid="uid://1jny2mtp1kws" path="res://Art/Office/Door/Right/7.png" id="36_pb4gk"]
+[ext_resource type="Texture2D" uid="uid://bgrcow3bjj0lv" path="res://Art/Office/Door/Right/0.png" id="37_rwrx0"]
+[ext_resource type="Texture2D" uid="uid://o3a26qx7x0b8" path="res://Art/Office/Door/Right/8.png" id="37_slu5k"]
+[ext_resource type="Texture2D" uid="uid://bkk1wcckxw12s" path="res://Art/Office/Door/Right/9.png" id="38_mkmg8"]
+[ext_resource type="Texture2D" uid="uid://d0g3efomotkkd" path="res://Art/Office/Door/Right/10.png" id="39_f2u8t"]
+[ext_resource type="Texture2D" uid="uid://53tvvjg0omfl" path="res://Art/Office/Door/Right/11.png" id="40_0td1f"]
+[ext_resource type="Texture2D" uid="uid://drbgff5sa8ve8" path="res://Art/Office/Door/Right/12.png" id="41_6rmj5"]
+[ext_resource type="Texture2D" uid="uid://b4nq7tj85sqfx" path="res://Art/Office/Door/Right/13.png" id="42_3igeq"]
+[ext_resource type="Texture2D" uid="uid://cqc4w2n6nnugn" path="res://Art/Office/Door/Right/14.png" id="43_rwrx0"]
+[ext_resource type="Texture2D" uid="uid://15eax3va2xyb" path="res://Art/Office/Door/Right/15.png" id="44_c3g7g"]
+[ext_resource type="AudioStream" uid="uid://c1l3xlraq72vx" path="res://Sound/BallastHumMedium2.wav" id="47_qsbda"]
+[ext_resource type="AudioStream" uid="uid://trk1ku2wdj0j" path="res://Sound/SFXBible_12478.wav" id="48_8ovme"]
+[ext_resource type="AudioStream" uid="uid://bb5tiq7swos4m" path="res://Sound/PartyFavorraspyPart_AC01__3.wav" id="49_vb8hc"]
+[ext_resource type="AudioStream" uid="uid://c428fy80hfv6e" path="res://Sound/windowscare.wav" id="53_slu5k"]
+[ext_resource type="AudioStream" uid="uid://bbisg6uphd7k" path="res://Sound/error.wav" id="54_mkmg8"]
+[ext_resource type="AudioStream" uid="uid://d2mn14tk8s6je" path="res://Sound/music box.wav" id="59_rwrx0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g3mwp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gxl1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f2u8t")
+}],
+"loop": 0,
+"name": &"left_light",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3igeq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rwrx0")
+}],
+"loop": 0,
+"name": &"power_out",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2uxut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0td1f")
+}],
+"loop": 0,
+"name": &"right_light",
+"speed": 0.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu2dt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pb4gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_slu5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mkmg8")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="Animation" id="Animation_f2u8t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(49, 41)]
+}
+
+[sub_resource type="Animation" id="Animation_0td1f"]
+resource_name = "fan"
+length = 0.0999
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033289906, 0.06666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033289906),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(49, 41), Vector2(48.5, 41)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6rmj5"]
+_data = {
+&"RESET": SubResource("Animation_f2u8t"),
+&"fan": SubResource("Animation_0td1f")
+}
+
+[sub_resource type="Animation" id="Animation_c3g7g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sound/RightLightBuzz:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.163]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sound/LeftLightBuzz:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.111]
+}
+
+[sub_resource type="Animation" id="Animation_xeg8r"]
+resource_name = "blackout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.09, 0.13),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sound/LeftLightBuzz:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.040018298, 0.089973114, 0.12999141),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, -80.0, 0.0, -80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sound/RightLightBuzz:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.040018298, 0.089973114, 0.12999141),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, -80.0, 0.0, -80.0]
+}
+
+[sub_resource type="Animation" id="Animation_rwrx0"]
+resource_name = "freddy_flickering"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.18, 0.22, 0.26666668, 0.3, 0.57, 0.6, 0.6333334, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c3g7g"]
+_data = {
+&"RESET": SubResource("Animation_c3g7g"),
+&"blackout": SubResource("Animation_xeg8r"),
+&"freddy_flickering": SubResource("Animation_rwrx0")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egps5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_43ocd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lcwox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3xqf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_70x1r")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34qc1"]
+size = Vector2(47, 88)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4i814"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_lcnwv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_knsl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s0aar")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_gxl1f")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fus06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_6jtqa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nl0r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_26ul0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_5bs7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_cu40l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qt548")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_5c3wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_g68bc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jtogi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_1g0dp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_4360s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_a0t2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_xemgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_g6veu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_2prrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_qsbda")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bveom"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_rwrx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_2prrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_qsbda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_8ovme")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_vb8hc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_5xppq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_m3tm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_pb4gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_slu5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_mkmg8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_f2u8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_0td1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_6rmj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_3igeq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_rwrx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_c3g7g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Office" type="Node2D" unique_id=1674216743]
+script = ExtResource("1_u8nhc")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=861709266]
+sprite_frames = SubResource("SpriteFrames_34qc1")
+metadata/_edit_lock_ = true
+
+[node name="Fan" type="AnimatedSprite2D" parent="Sprite" unique_id=1064915919]
+position = Vector2(49, 41)
+sprite_frames = SubResource("SpriteFrames_eu2dt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite/Fan" unique_id=1000346560]
+libraries/ = SubResource("AnimationLibrary_6rmj5")
+autoplay = &"fan"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=2116503455]
+libraries/ = SubResource("AnimationLibrary_c3g7g")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=439427842]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="Camera" unique_id=1770796868]
+
+[node name="LeftButtons" type="AnimatedSprite2D" parent="." unique_id=1278612473]
+position = Vector2(-758, 94)
+sprite_frames = SubResource("SpriteFrames_egps5")
+script = ExtResource("4_hsito")
+metadata/_edit_lock_ = true
+
+[node name="DoorButton" type="Area2D" parent="LeftButtons" unique_id=50119767]
+position = Vector2(5, -23)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/DoorButton" unique_id=1534824720]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_34qc1")
+
+[node name="LightButton" type="Area2D" parent="LeftButtons" unique_id=1756328979]
+position = Vector2(4, 89)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/LightButton" unique_id=1111817928]
+shape = SubResource("RectangleShape2D_34qc1")
+
+[node name="RightButtons" type="AnimatedSprite2D" parent="." unique_id=1260251357]
+position = Vector2(758, 94)
+sprite_frames = SubResource("SpriteFrames_4i814")
+script = ExtResource("4_hsito")
+metadata/_edit_lock_ = true
+
+[node name="DoorButton" type="Area2D" parent="RightButtons" unique_id=342142950]
+position = Vector2(-1, -23)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/DoorButton" unique_id=1862114996]
+position = Vector2(-2, -4)
+shape = SubResource("RectangleShape2D_34qc1")
+
+[node name="LightButton" type="Area2D" parent="RightButtons" unique_id=1688713516]
+position = Vector2(-3, 77)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/LightButton" unique_id=1459563147]
+shape = SubResource("RectangleShape2D_34qc1")
+
+[node name="LeftDoor" type="AnimatedSprite2D" parent="." unique_id=210121159]
+position = Vector2(-618, 0)
+sprite_frames = SubResource("SpriteFrames_fus06")
+
+[node name="RightDoor" type="AnimatedSprite2D" parent="." unique_id=1625917117]
+position = Vector2(601, 0)
+sprite_frames = SubResource("SpriteFrames_bveom")
+
+[node name="PerspectiveShader" parent="." unique_id=941239928 instance=ExtResource("5_hsito")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+
+[node name="BoopButton" type="TextureButton" parent="." unique_id=214421601]
+offset_left = -131.0
+offset_top = -133.0
+offset_right = -110.0
+offset_bottom = -113.0
+
+[node name="Sound" type="Node" parent="." unique_id=1653706471]
+
+[node name="LeftLightBuzz" type="AudioStreamPlayer2D" parent="Sound" unique_id=1492927121]
+position = Vector2(-640, 0)
+stream = ExtResource("47_qsbda")
+volume_db = 6.111
+attenuation = 0.0
+panning_strength = 2.0
+
+[node name="RightLightBuzz" type="AudioStreamPlayer2D" parent="Sound" unique_id=522503174]
+position = Vector2(608, 0)
+stream = ExtResource("47_qsbda")
+volume_db = 6.163
+attenuation = 0.0
+panning_strength = 2.0
+
+[node name="LeftDoor" type="AudioStreamPlayer2D" parent="Sound" unique_id=532015950]
+position = Vector2(-640, 0)
+stream = ExtResource("48_8ovme")
+panning_strength = 2.0
+
+[node name="RightDoor" type="AudioStreamPlayer2D" parent="Sound" unique_id=983340421]
+position = Vector2(608, 0)
+stream = ExtResource("48_8ovme")
+panning_strength = 2.0
+
+[node name="Boop" type="AudioStreamPlayer2D" parent="Sound" unique_id=1804355117]
+stream = ExtResource("49_vb8hc")
+
+[node name="FreddyMusicBox" type="AudioStreamPlayer2D" parent="Sound" unique_id=1850488121]
+position = Vector2(-640, 0)
+stream = ExtResource("59_rwrx0")
+panning_strength = 2.0
+
+[node name="Stinger" type="AudioStreamPlayer" parent="Sound" unique_id=496855676]
+stream = ExtResource("53_slu5k")
+
+[node name="Error" type="AudioStreamPlayer" parent="Sound" unique_id=875971281]
+stream = ExtResource("54_mkmg8")
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="door_pressed" from="LeftButtons" to="." method="_on_left_buttons_door_pressed"]
+[connection signal="light_pressed" from="LeftButtons" to="." method="_on_left_buttons_light_pressed"]
+[connection signal="mouse_entered" from="LeftButtons/DoorButton" to="LeftButtons" method="_on_door_button_mouse_entered"]
+[connection signal="mouse_exited" from="LeftButtons/DoorButton" to="LeftButtons" method="_on_door_button_mouse_exited"]
+[connection signal="mouse_entered" from="LeftButtons/LightButton" to="LeftButtons" method="_on_light_button_mouse_entered"]
+[connection signal="mouse_exited" from="LeftButtons/LightButton" to="LeftButtons" method="_on_light_button_mouse_exited"]
+[connection signal="door_pressed" from="RightButtons" to="." method="_on_right_buttons_door_pressed"]
+[connection signal="light_pressed" from="RightButtons" to="." method="_on_right_buttons_light_pressed"]
+[connection signal="mouse_entered" from="RightButtons/DoorButton" to="RightButtons" method="_on_door_button_mouse_entered"]
+[connection signal="mouse_exited" from="RightButtons/DoorButton" to="RightButtons" method="_on_door_button_mouse_exited"]
+[connection signal="mouse_entered" from="RightButtons/LightButton" to="RightButtons" method="_on_light_button_mouse_entered"]
+[connection signal="mouse_exited" from="RightButtons/LightButton" to="RightButtons" method="_on_light_button_mouse_exited"]
+[connection signal="pressed" from="BoopButton" to="." method="_on_boop_button_pressed"]

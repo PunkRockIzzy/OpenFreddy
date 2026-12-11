@@ -1,0 +1,174 @@
+extends Control
+
+const CURSOR_Y_OFFSET: float = 0.0
+
+@onready var new_game_button: Button = $MenuOptions/NewGameButton
+@onready var continue_button: Button = $MenuOptions/ContinueButton
+@onready var continue_night_container: HBoxContainer = $MenuOptions/ContinueButton/HBoxContainer
+@onready var continue_night_number: Label = $MenuOptions/ContinueButton/HBoxContainer/NightNumber
+@onready var night_six_button: Button = $MenuOptions/NightSixButton
+@onready var custom_night_button: Button = $MenuOptions/CustomNightButton
+@onready var cursor: Label = $Cursor
+
+@onready var settings_panel_container: PanelContainer = $Settings
+
+var master_bus_index: int:
+	get:
+		return AudioServer.get_bus_index("Master")
+
+signal hovered_changed
+signal new_game_pressed
+signal continue_pressed
+signal night_six_pressed
+signal custom_night_pressed
+
+
+func _ready() -> void:
+	if Global.highest_night >= 5:
+		night_six_button.show()
+		
+	if Global.highest_night >= 6:
+		custom_night_button.show()
+	
+	#new_game_button.focus_entered.connect(_on_new_game_button_mouse_entered)
+	#continue_button.focus_entered.connect(_on_continue_button_mouse_entered)
+	#night_six_button.focus_entered.connect(_on_night_six_button_mouse_entered)
+	#custom_night_button.focus_entered.connect(_on_custom_night_button_mouse_entered)
+	#
+	#new_game_button.focus_exited.connect(_on_new_game_button_mouse_exited)
+	#continue_button.focus_exited.connect(_on_continue_button_mouse_exited)
+	#night_six_button.focus_exited.connect(_on_night_six_button_mouse_exited)
+	#custom_night_button.focus_exited.connect(_on_custom_night_button_mouse_exited)
+	#
+	#new_game_button.grab_focus()
+
+
+func _process(_delta: float) -> void:
+	$SettingsToggleButton.button_pressed = settings_panel_container.visible
+	
+	if not settings_panel_container.visible:
+		return
+	
+	$Settings/MarginContainer/MenuOptions/VolumeSlider/Slider.value = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
+	$Settings/MarginContainer/MenuOptions/VolumeSlider/Counter.text = \
+	str(int(roundf(AudioServer.get_bus_volume_linear(master_bus_index) * 100.0)))
+	
+	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Slider.value = float(Engine.max_fps)
+	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Counter.text = str(Engine.max_fps)
+	
+	$Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton.button_pressed = DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED:
+		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "Off"
+	else:
+		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "On"
+	
+	var window = get_window()
+	
+	if window.mode == Window.MODE_FULLSCREEN:
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = true
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "On"
+	else:
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = false
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "Off"
+	
+	$Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton.selected = window.canvas_item_default_texture_filter
+
+
+func _on_new_game_button_mouse_entered() -> void:
+	cursor.show()
+	cursor.global_position.y = new_game_button.global_position.y + CURSOR_Y_OFFSET
+	hovered_changed.emit()
+
+
+func _on_new_game_button_mouse_exited() -> void:
+	cursor.hide()
+
+
+func _on_new_game_button_pressed() -> void:
+	new_game_pressed.emit()
+
+
+func _on_continue_button_mouse_entered() -> void:
+	cursor.show()
+	cursor.global_position.y = continue_button.global_position.y + CURSOR_Y_OFFSET
+	
+	continue_night_container.show()
+	continue_night_number.text = str(mini(Global.night_number, 5))
+	hovered_changed.emit()
+
+
+func _on_continue_button_mouse_exited() -> void:
+	cursor.hide()
+	
+	continue_night_container.hide()
+
+
+func _on_continue_button_pressed() -> void:
+	continue_pressed.emit()
+
+
+func _on_night_six_button_mouse_entered() -> void:
+	cursor.show()
+	cursor.global_position.y = night_six_button.global_position.y + CURSOR_Y_OFFSET
+	hovered_changed.emit()
+
+
+func _on_night_six_button_mouse_exited() -> void:
+	cursor.hide()
+
+
+func _on_night_six_button_pressed() -> void:
+	night_six_pressed.emit()
+
+
+func _on_custom_night_button_mouse_entered() -> void:
+	cursor.show()
+	cursor.global_position.y = custom_night_button.global_position.y + CURSOR_Y_OFFSET
+	hovered_changed.emit()
+
+
+func _on_custom_night_button_mouse_exited() -> void:
+	cursor.hide()
+
+
+func _on_custom_night_button_pressed() -> void:
+	custom_night_pressed.emit()
+
+
+func _on_volume_slider_value_changed(value: float) -> void:
+	if value <= 0.0:
+		AudioServer.set_bus_mute(master_bus_index, true)
+		AudioServer.set_bus_volume_linear(master_bus_index, value)
+	else:
+		AudioServer.set_bus_mute(master_bus_index, false)
+		AudioServer.set_bus_volume_linear(master_bus_index, value)
+
+
+func _on_settings_toggle_button_toggled(toggled_on: bool) -> void:
+	settings_panel_container.visible = toggled_on
+
+
+func _on_vsync_check_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	else:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+
+func _on_max_fps_slider_value_changed(value: float) -> void:
+	Engine.max_fps = int(roundf(value))
+
+
+func _on_fullscreen_check_button_toggled(toggled_on: bool) -> void:
+	var window = get_window()
+	
+	if toggled_on:
+		window.mode = Window.MODE_FULLSCREEN
+	else:
+		window.mode = Window.MODE_WINDOWED
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	var window = get_window()
+	
+	window.canvas_item_default_texture_filter = index

@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://bwvfsnf073tdw"]
+
+[ext_resource type="Script" uid="uid://bs4jok7xlwppm" path="res://game_over.gd" id="1_y26ei"]
+[ext_resource type="Texture2D" uid="uid://cmnpn7k4hx00k" path="res://Art/Game Over/Backdrop.png" id="2_7eg23"]
+[ext_resource type="Texture2D" uid="uid://h28d06uue1i2" path="res://Art/Game Over/Text.png" id="3_0o5rp"]
+[ext_resource type="Texture2D" uid="uid://b4ds7cnqrysvp" path="res://Art/Static/0.png" id="4_didoo"]
+[ext_resource type="Texture2D" uid="uid://c8vraq8lc3g7s" path="res://Art/Static/1.png" id="5_psfuu"]
+[ext_resource type="Texture2D" uid="uid://rei2dsw6d5d3" path="res://Art/Static/2.png" id="6_pi44w"]
+[ext_resource type="Texture2D" uid="uid://d4frn4xf2lvk8" path="res://Art/Static/3.png" id="7_x5j47"]
+[ext_resource type="Texture2D" uid="uid://361y07l7rgb1" path="res://Art/Static/4.png" id="8_lek4k"]
+[ext_resource type="Texture2D" uid="uid://bcosmcdlh2eor" path="res://Art/Static/5.png" id="9_28kla"]
+[ext_resource type="Texture2D" uid="uid://bude3njik0epm" path="res://Art/Static/6.png" id="10_vqq83"]
+[ext_resource type="Texture2D" uid="uid://dta8tlmugxqwd" path="res://Art/Static/7.png" id="11_hto0y"]
+[ext_resource type="Texture2D" uid="uid://dwgqb7jj80c5b" path="res://Art/Night Intro/Blip Flash/0.png" id="12_knfem"]
+[ext_resource type="Texture2D" uid="uid://18dca3tn2fdh" path="res://Art/Night Intro/Blip Flash/1.png" id="13_47g5g"]
+[ext_resource type="Texture2D" uid="uid://bot35nk8wcnhi" path="res://Art/Night Intro/Blip Flash/2.png" id="14_3hfur"]
+[ext_resource type="Texture2D" uid="uid://c7xqdsdty8l07" path="res://Art/Night Intro/Blip Flash/3.png" id="15_te55c"]
+[ext_resource type="Texture2D" uid="uid://i3vcmsujlxld" path="res://Art/Night Intro/Blip Flash/4.png" id="16_w5dc7"]
+[ext_resource type="Texture2D" uid="uid://cmjlsum0uwq24" path="res://Art/Night Intro/Blip Flash/5.png" id="17_38l8k"]
+[ext_resource type="Texture2D" uid="uid://dfxnt8do1kk64" path="res://Art/Night Intro/Blip Flash/6.png" id="18_5bvnw"]
+[ext_resource type="Texture2D" uid="uid://ykpj2nj82f15" path="res://Art/Night Intro/Blip Flash/7.png" id="19_iyovn"]
+[ext_resource type="Texture2D" uid="uid://t6j5feq6g3wh" path="res://Art/Night Intro/Blip Flash/8.png" id="20_5bp4i"]
+[ext_resource type="Texture2D" uid="uid://cvudxinyiwuco" path="res://Art/Night Intro/Blip Flash/9.png" id="21_ag8sd"]
+[ext_resource type="Texture2D" uid="uid://b30ftcwrl6ne7" path="res://Art/Night Intro/Blip Flash/10.png" id="22_r4get"]
+[ext_resource type="AudioStream" uid="uid://b1hueh8sx7o3v" path="res://Sound/static.wav" id="23_402ii"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y26ei"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_didoo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_psfuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pi44w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x5j47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lek4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_28kla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vqq83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hto0y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 60.0
+}]
+
+[sub_resource type="Animation" id="Animation_nky5m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xiac1"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3bivp"]
+_data = {
+&"RESET": SubResource("Animation_nky5m"),
+&"fade_out": SubResource("Animation_xiac1")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x2g8g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_knfem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_47g5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_3hfur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_te55c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_w5dc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_38l8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_5bvnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_iyovn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_5bp4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ag8sd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_r4get")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 60.0
+}]
+
+[node name="GameOver" type="Node" unique_id=1080665069]
+script = ExtResource("1_y26ei")
+
+[node name="Screen" type="Sprite2D" parent="." unique_id=1592475335]
+texture = ExtResource("2_7eg23")
+centered = false
+
+[node name="Text" type="Sprite2D" parent="." unique_id=136810240]
+position = Vector2(1140, 674)
+texture = ExtResource("3_0o5rp")
+
+[node name="Static" type="AnimatedSprite2D" parent="." unique_id=1517592984]
+sprite_frames = SubResource("SpriteFrames_y26ei")
+autoplay = "default"
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Static" unique_id=825669053]
+libraries/ = SubResource("AnimationLibrary_3bivp")
+
+[node name="BlipFlash" type="AnimatedSprite2D" parent="." unique_id=1069739422]
+sprite_frames = SubResource("SpriteFrames_x2g8g")
+autoplay = "default"
+frame = 10
+frame_progress = 1.0
+centered = false
+
+[node name="StaticSound" type="AudioStreamPlayer" parent="." unique_id=1281131132]
+stream = ExtResource("23_402ii")
+autoplay = true
+
+[node name="HoldTime" type="Timer" parent="." unique_id=142967340]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="animation_finished" from="Static/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="BlipFlash" to="." method="_on_blip_flash_animation_finished"]
+[connection signal="finished" from="StaticSound" to="." method="_on_static_sound_finished"]
+[connection signal="timeout" from="HoldTime" to="." method="_on_hold_time_timeout"]

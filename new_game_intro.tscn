@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bdru0ufggl0lv"]
+
+[ext_resource type="Script" uid="uid://0sstw74t5ig4" path="res://new_game_intro.gd" id="1_6q3gm"]
+[ext_resource type="Texture2D" uid="uid://qwtskanrf7g8" path="res://Art/New Game Intro/Ad.png" id="2_gmnjo"]
+
+[sub_resource type="Animation" id="Animation_sjkrn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_u5fi1"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_j0cyp"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4nojt"]
+_data = {
+&"RESET": SubResource("Animation_sjkrn"),
+&"fade_in": SubResource("Animation_u5fi1"),
+&"fade_out": SubResource("Animation_j0cyp")
+}
+
+[node name="NewGameIntro" type="Node" unique_id=864464897]
+script = ExtResource("1_6q3gm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=542051229]
+texture = ExtResource("2_gmnjo")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1491600452]
+libraries/ = SubResource("AnimationLibrary_4nojt")
+
+[node name="HoldTimer" type="Timer" parent="." unique_id=867524442]
+wait_time = 5.0
+one_shot = true
+
+[node name="BlockMouse" type="Control" parent="." unique_id=405031943]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="HoldTimer" to="." method="_on_hold_timer_timeout"]

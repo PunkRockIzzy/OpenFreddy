@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bst0gw6p3736k"]
+
+[ext_resource type="Shader" uid="uid://dgk1hteobjdve" path="res://perspective.gdshader" id="1_qc6g2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qc6g2"]
+shader = ExtResource("1_qc6g2")
+shader_parameter/zoom = 0.15
+shader_parameter/sharpness = 2.0
+shader_parameter/direction = Vector2(0, 1)
+shader_parameter/wrapping_mode = 0
+
+[node name="PerspectiveShader" type="Control" unique_id=941239928]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=155396712]
+material = SubResource("ShaderMaterial_qc6g2")
+layout_mode = 0
+offset_left = -160.0
+offset_right = 1440.0
+offset_bottom = 720.0
+mouse_filter = 2

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://byupn4sbup4iu"]
+
+[ext_resource type="Texture2D" uid="uid://cxy0wappia4wt" path="res://Art/Office/Jumpscares/Power Out Freddy/0.png" id="1_r8kuv"]
+[ext_resource type="Texture2D" uid="uid://dtonyp65piwvt" path="res://Art/Office/Jumpscares/Power Out Freddy/1.png" id="2_imtin"]
+[ext_resource type="Texture2D" uid="uid://b07kp3i5qwhjj" path="res://Art/Office/Jumpscares/Power Out Freddy/2.png" id="3_22r3l"]
+[ext_resource type="Texture2D" uid="uid://bbf770tx8k61e" path="res://Art/Office/Jumpscares/Power Out Freddy/3.png" id="4_p8lhu"]
+[ext_resource type="Texture2D" uid="uid://c8gs3et8gxmpx" path="res://Art/Office/Jumpscares/Power Out Freddy/4.png" id="5_hsh2n"]
+[ext_resource type="Texture2D" uid="uid://ca2cwk4vr0ivh" path="res://Art/Office/Jumpscares/Power Out Freddy/5.png" id="6_q014e"]
+[ext_resource type="Texture2D" uid="uid://brrinodrw6s12" path="res://Art/Office/Jumpscares/Power Out Freddy/6.png" id="7_ag4vk"]
+[ext_resource type="Texture2D" uid="uid://bd1l2j3wt2fl0" path="res://Art/Office/Jumpscares/Power Out Freddy/7.png" id="8_j24tr"]
+[ext_resource type="Texture2D" uid="uid://co8hen54ofc14" path="res://Art/Office/Jumpscares/Power Out Freddy/8.png" id="9_ay5tb"]
+[ext_resource type="Texture2D" uid="uid://chkcn42g5wlcb" path="res://Art/Office/Jumpscares/Power Out Freddy/9.png" id="10_ohjqv"]
+[ext_resource type="Texture2D" uid="uid://207uqc5bcssf" path="res://Art/Office/Jumpscares/Power Out Freddy/10.png" id="11_xmrpe"]
+[ext_resource type="Texture2D" uid="uid://c06g5jfie36w5" path="res://Art/Office/Jumpscares/Power Out Freddy/11.png" id="12_o54al"]
+[ext_resource type="Texture2D" uid="uid://cl8bmxo0sumed" path="res://Art/Office/Jumpscares/Power Out Freddy/12.png" id="13_jyl1j"]
+[ext_resource type="Texture2D" uid="uid://cb2c1v2mkshxy" path="res://Art/Office/Jumpscares/Power Out Freddy/13.png" id="14_10uqs"]
+[ext_resource type="Texture2D" uid="uid://bw2wwh7u02oco" path="res://Art/Office/Jumpscares/Power Out Freddy/14.png" id="15_b1jx4"]
+[ext_resource type="Texture2D" uid="uid://4tmsxyk37e11" path="res://Art/Office/Jumpscares/Power Out Freddy/15.png" id="16_a1ccn"]
+[ext_resource type="Texture2D" uid="uid://b3le34cdvq65f" path="res://Art/Office/Jumpscares/Power Out Freddy/16.png" id="17_sf2fb"]
+[ext_resource type="Texture2D" uid="uid://x2rgovyhs5dm" path="res://Art/Office/Jumpscares/Power Out Freddy/17.png" id="18_bhfyx"]
+[ext_resource type="Texture2D" uid="uid://cijoogdtjbkmc" path="res://Art/Office/Jumpscares/Power Out Freddy/18.png" id="19_fsgu3"]
+[ext_resource type="Texture2D" uid="uid://cu4ulvrte5q6v" path="res://Art/Office/Jumpscares/Power Out Freddy/19.png" id="20_d3lsb"]
+[ext_resource type="Texture2D" uid="uid://babytdfgk35wf" path="res://Art/Office/Jumpscares/Power Out Freddy/20.png" id="21_e5bdb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_r8kuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_imtin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_22r3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p8lhu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hsh2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_q014e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ag4vk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j24tr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ay5tb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ohjqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xmrpe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_o54al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jyl1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_10uqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_b1jx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_a1ccn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_sf2fb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_bhfyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fsgu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_d3lsb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_e5bdb")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 35.0
+}]
+
+[node name="FreddyPowerOutJumpscare" type="Node2D" unique_id=990593990]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1739301222]
+visible = false
+sprite_frames = SubResource("SpriteFrames_34qc1")
+frame = 20
+frame_progress = 1.0
+centered = false

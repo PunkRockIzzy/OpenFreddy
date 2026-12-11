@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://bsrjptaw0jgdb"]
+
+[resource]
+border_width_top = 4
+border_width_bottom = 4
+border_color = Color(0.22995126, 0.48098016, 0.46222478, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
