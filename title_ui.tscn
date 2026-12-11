@@ -4,6 +4,8 @@
 [ext_resource type="FontFile" uid="uid://crnmvc55fgrjy" path="res://Font/five-nights-at-freddys.otf" id="3_68a2k"]
 [ext_resource type="StyleBox" uid="uid://bc6ektwskyrpi" path="res://style_box_panel.tres" id="4_68a2k"]
 [ext_resource type="LabelSettings" uid="uid://c8cejsk4jv5dv" path="res://label_settings_options.tres" id="4_admfa"]
+[ext_resource type="LabelSettings" uid="uid://ba02ebgftdpjg" path="res://label_settings_title.tres" id="4_wd8mx"]
+[ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="5_5cejk"]
 [ext_resource type="StyleBox" uid="uid://bsrjptaw0jgdb" path="res://style_box_slider.tres" id="5_68a2k"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="9_5cejk"]
 
@@ -74,10 +76,14 @@ script = ExtResource("1_68a2k")
 
 [node name="MenuOptions" type="VBoxContainer" parent="." unique_id=1254631403]
 layout_mode = 1
-offset_left = 172.0
-offset_top = 380.0
-offset_right = 516.0
-offset_bottom = 616.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = -340.0
+offset_right = 504.0
+offset_bottom = -96.0
+grow_vertical = 0
 theme_override_constants/separation = 16
 metadata/_edit_group_ = true
 
@@ -175,53 +181,78 @@ theme_override_fonts/font = ExtResource("9_5cejk")
 theme_override_font_sizes/font_size = 48
 text = ">>"
 
-[node name="TitleText" type="Label" parent="." unique_id=1178166223]
+[node name="TitleText" type="VBoxContainer" parent="." unique_id=461893114]
 layout_mode = 0
-offset_left = 172.0
-offset_top = 95.0
-offset_right = 401.0
-offset_bottom = 316.0
-theme_override_fonts/font = ExtResource("9_5cejk")
-theme_override_font_sizes/font_size = 48
-text = "Five
-Nights
-at
-Freddy's"
+offset_left = 160.0
+offset_top = 96.0
+offset_right = 371.0
+offset_bottom = 304.0
+metadata/_edit_group_ = true
 
-[node name="OpenFreddyVersionText" type="Label" parent="." unique_id=833516836]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -37.0
-offset_right = 192.0
-offset_bottom = -16.0
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("9_5cejk")
-theme_override_font_sizes/font_size = 20
-text = "OpenFreddy v1.0"
-vertical_alignment = 1
+[node name="Label" type="Label" parent="TitleText" unique_id=1046831501]
+layout_mode = 2
+text = "Five"
+label_settings = ExtResource("4_wd8mx")
 
-[node name="CopyrightText" type="Label" parent="." unique_id=807042125]
+[node name="Label2" type="Label" parent="TitleText" unique_id=387786864]
+layout_mode = 2
+text = "Nights"
+label_settings = ExtResource("4_wd8mx")
+
+[node name="Label3" type="Label" parent="TitleText" unique_id=72525231]
+layout_mode = 2
+text = "at"
+label_settings = ExtResource("4_wd8mx")
+
+[node name="Label4" type="Label" parent="TitleText" unique_id=1704336251]
+layout_mode = 2
+text = "Freddy's"
+label_settings = ExtResource("4_wd8mx")
+
+[node name="CopyrightText" type="VBoxContainer" parent="." unique_id=2095693795]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -456.0
-offset_top = -85.0
+offset_left = -445.0
+offset_top = -87.0
 offset_right = -16.0
 offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("9_5cejk")
-theme_override_font_sizes/font_size = 20
-text = "Original game, art: ©︎ 2014 Scott Cawthon
-OpenFreddy: ©︎ 2026 IzzyPunkRock
-Licensed under GNU GPL v3.0"
+
+[node name="Label" type="Label" parent="CopyrightText" unique_id=1396285452]
+layout_mode = 2
+text = "Original game, art: ©︎2014 Scott Cawthon"
+label_settings = ExtResource("5_5cejk")
 horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="CopyrightText" unique_id=1363694981]
+layout_mode = 2
+text = "OpenFreddy: ©︎2026 IzzyPunkRock"
+label_settings = ExtResource("5_5cejk")
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="CopyrightText" unique_id=1907344818]
+layout_mode = 2
+text = "Licensed under GNU GPL v3.0"
+label_settings = ExtResource("5_5cejk")
+horizontal_alignment = 2
+
+[node name="VersionText" type="Label" parent="." unique_id=471394955]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -39.0
+offset_right = 181.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "OpenFreddy v1.0"
+label_settings = ExtResource("5_5cejk")
 
 [node name="SettingsToggleButton" type="Button" parent="." unique_id=72129453]
 custom_maximum_size = Vector2(120, -1)
