@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cwyexa0sjyfqb" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dnrrkj5bgilc1" path="res://title.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://fiqcndjqx8dy" path="res://warning.tscn" id="2_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://dr8cfbc4eyh6d" path="res://game.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bdru0ufggl0lv" path="res://new_game_intro.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://5t25fja4maa4" path="res://night_intro.tscn" id="5_7mycd"]
@@ -15,6 +16,7 @@
 
 [node name="Main" type="Node" unique_id=1796739439]
 script = ExtResource("1_ig7tw")
+warning_scene = ExtResource("2_ycdy4")
 title_scene = ExtResource("2_0xm2m")
 game_scene = ExtResource("3_h2yge")
 new_game_intro_scene = ExtResource("4_1bvp3")

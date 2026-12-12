@@ -1,20 +1,10 @@
 [gd_scene format=3 uid="uid://b7867upolyl8v"]
 
 [ext_resource type="Script" uid="uid://y11h18n4fd36" path="res://custom_night_setup_ui.gd" id="1_bgvwy"]
-[ext_resource type="Texture2D" uid="uid://b8k46st3h8kct" path="res://Art/Custom Night/Digits/0.png" id="2_wnand"]
 [ext_resource type="Texture2D" uid="uid://bn8tlyerigpc5" path="res://Art/Custom Night/Freddy.png" id="2_xcunp"]
-[ext_resource type="Texture2D" uid="uid://ddk7n48ymibvk" path="res://Art/Custom Night/Digits/1.png" id="3_nu1or"]
 [ext_resource type="Texture2D" uid="uid://dg0kdx1f7ql47" path="res://Art/Custom Night/Bonnie.png" id="3_rb3uv"]
 [ext_resource type="Texture2D" uid="uid://c7xe3h5qyakxg" path="res://Art/Custom Night/Chica.png" id="4_4n2gt"]
-[ext_resource type="Texture2D" uid="uid://bxrhl658a26ax" path="res://Art/Custom Night/Digits/2.png" id="4_n0bp4"]
-[ext_resource type="Texture2D" uid="uid://coj6gq7t6xcw7" path="res://Art/Custom Night/Digits/3.png" id="5_6gyi5"]
 [ext_resource type="Texture2D" uid="uid://bqt4l7qaubrtw" path="res://Art/Custom Night/Foxy.png" id="5_x3xge"]
-[ext_resource type="Texture2D" uid="uid://jgdwvv3ruqgg" path="res://Art/Custom Night/Digits/4.png" id="6_4tip4"]
-[ext_resource type="Texture2D" uid="uid://b7i8brf0uaqo5" path="res://Art/Custom Night/Digits/5.png" id="7_vyt6s"]
-[ext_resource type="Texture2D" uid="uid://cr0s8mn6he5c" path="res://Art/Custom Night/Digits/6.png" id="8_ospvu"]
-[ext_resource type="Texture2D" uid="uid://pmdddfalbm25" path="res://Art/Custom Night/Digits/7.png" id="9_h2sd5"]
-[ext_resource type="Texture2D" uid="uid://wvltv1mn2hkr" path="res://Art/Custom Night/Digits/8.png" id="10_rgllg"]
-[ext_resource type="Texture2D" uid="uid://dlgrjss726ick" path="res://Art/Custom Night/Digits/9.png" id="11_e6y1q"]
 [ext_resource type="LabelSettings" uid="uid://dn3b75khxw42d" path="res://label_settings_consolas_large.tres" id="12_6iq40"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="12_nu1or"]
 [ext_resource type="StyleBox" uid="uid://duugq1yx3ds02" path="res://style_box_custom_night_ai_button.tres" id="15_6iq40"]
@@ -75,7 +65,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bgvwy")
-digit_textures = Array[Texture2D]([ExtResource("2_wnand"), ExtResource("3_nu1or"), ExtResource("4_n0bp4"), ExtResource("5_6gyi5"), ExtResource("6_4tip4"), ExtResource("7_vyt6s"), ExtResource("8_ospvu"), ExtResource("9_h2sd5"), ExtResource("10_rgllg"), ExtResource("11_e6y1q")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=447726646]
 layout_mode = 1

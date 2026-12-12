@@ -1,5 +1,6 @@
 extends Node
 
+@export var warning_scene: PackedScene
 @export var title_scene: PackedScene
 @export var game_scene: PackedScene
 @export var new_game_intro_scene: PackedScene
@@ -21,7 +22,7 @@ var active_scene: Node = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	save_data.load_game()
-	init_title_scene()
+	init_warning_scene()
 
 
 func _input(event: InputEvent) -> void:
@@ -59,6 +60,14 @@ func capture_screen() -> void:
 	viewport_image.resize(int(viewport_rect.size.x), int(viewport_rect.size.y))
 	
 	viewport_texture.texture = ImageTexture.create_from_image(viewport_image)
+
+
+func init_warning_scene() -> void:
+	set_active_scene_from_packed(warning_scene)
+
+	active_scene.finished.connect(_on_warning_scene_finished)
+	
+	add_child(active_scene)
 
 
 func init_title_scene() -> void:
@@ -175,6 +184,10 @@ func init_the_end_3_scene() -> void:
 	active_scene.finished.connect(_on_the_end_3_finished)
 
 	add_child(active_scene)
+
+
+func _on_warning_scene_finished() -> void:
+	init_title_scene()
 
 
 func _on_title_new_game_pressed() -> void:

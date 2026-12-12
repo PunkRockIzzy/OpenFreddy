@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://fiqcndjqx8dy"]
+
+[ext_resource type="Script" uid="uid://bynebxj63ufjc" path="res://warning.gd" id="1_jupec"]
+[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="2_jupec"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4n2gt"]
+font = ExtResource("2_jupec")
+font_size = 20
+
+[sub_resource type="Animation" id="Animation_8hufe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0b8um"]
+resource_name = "new_animation"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q1tw2"]
+_data = {
+&"RESET": SubResource("Animation_8hufe"),
+&"new_animation": SubResource("Animation_0b8um")
+}
+
+[node name="Warning" type="Control" unique_id=1675962049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jupec")
+
+[node name="Label" type="Label" parent="." unique_id=2133889175]
+custom_minimum_size = Vector2(465, 124)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.5
+offset_top = -62.0
+offset_right = 232.5
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WARNING!
+
+This game contains flashing lights, loud noises, and lots of jumpscares!"
+label_settings = SubResource("LabelSettings_4n2gt")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=682789540]
+libraries/ = SubResource("AnimationLibrary_q1tw2")
+autoplay = &"new_animation"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
