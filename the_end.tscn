@@ -1,3 +1,80 @@
 [gd_scene format=3 uid="uid://fqcj6xvit1vm"]
 
-[node name="TheEnd" type="Node" unique_id=686125551]
+[ext_resource type="Script" uid="uid://dlxsdq7br72ig" path="res://the_end.gd" id="1_6rnfd"]
+[ext_resource type="Texture2D" uid="uid://uahtnrb4orfy" path="res://Art/The End/Backdrop.png" id="1_keutu"]
+[ext_resource type="AudioStream" uid="uid://d2mn14tk8s6je" path="res://Sound/music box.wav" id="2_6rnfd"]
+
+[sub_resource type="Animation" id="Animation_keutu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6rnfd"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7hgbx"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_08u7m"]
+_data = {
+&"RESET": SubResource("Animation_keutu"),
+&"fade_in": SubResource("Animation_6rnfd"),
+&"fade_out": SubResource("Animation_7hgbx")
+}
+
+[node name="TheEnd" type="Node2D" unique_id=1972958145]
+script = ExtResource("1_6rnfd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1171248286]
+texture = ExtResource("1_keutu")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1041213990]
+libraries/ = SubResource("AnimationLibrary_08u7m")
+autoplay = &"fade_in"
+
+[node name="HoldTime" type="Timer" parent="." unique_id=683132969]
+wait_time = 15.0
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=302139015]
+stream = ExtResource("2_6rnfd")
+autoplay = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="HoldTime" to="." method="_on_hold_time_timeout"]

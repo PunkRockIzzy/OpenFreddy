@@ -26,9 +26,14 @@ signal custom_night_pressed
 func _ready() -> void:
 	if Global.highest_night >= 5:
 		night_six_button.show()
+		$Stars/NightFive.show()
 		
 	if Global.highest_night >= 6:
 		custom_night_button.show()
+		$Stars/NightSix.show()
+	
+	if Global.beat_max_mode:
+		$Stars/MaxMode.show()
 	
 	#new_game_button.focus_entered.connect(_on_new_game_button_mouse_entered)
 	#continue_button.focus_entered.connect(_on_continue_button_mouse_entered)

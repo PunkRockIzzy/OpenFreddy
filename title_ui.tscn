@@ -7,6 +7,7 @@
 [ext_resource type="LabelSettings" uid="uid://ba02ebgftdpjg" path="res://label_settings_title.tres" id="4_wd8mx"]
 [ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="5_5cejk"]
 [ext_resource type="StyleBox" uid="uid://bsrjptaw0jgdb" path="res://style_box_slider.tres" id="5_68a2k"]
+[ext_resource type="LabelSettings" uid="uid://bo2mvtfjw8ehf" path="res://label_settings_title_star.tres" id="5_yktg2"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="9_5cejk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_34qc1"]
@@ -209,6 +210,36 @@ layout_mode = 2
 text = "Freddy's"
 label_settings = ExtResource("4_wd8mx")
 
+[node name="Stars" type="HBoxContainer" parent="." unique_id=1305160958]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 152.0
+offset_top = -81.5
+offset_right = 364.0
+offset_bottom = 15.5
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="NightFive" type="Label" parent="Stars" unique_id=1113047384]
+visible = false
+layout_mode = 2
+text = "★"
+label_settings = ExtResource("5_yktg2")
+
+[node name="NightSix" type="Label" parent="Stars" unique_id=249088739]
+visible = false
+layout_mode = 2
+text = "★"
+label_settings = ExtResource("5_yktg2")
+
+[node name="MaxMode" type="Label" parent="Stars" unique_id=848202205]
+visible = false
+layout_mode = 2
+text = "★"
+label_settings = ExtResource("5_yktg2")
+
 [node name="CopyrightText" type="VBoxContainer" parent="." unique_id=2095693795]
 layout_mode = 1
 anchors_preset = 3
@@ -223,19 +254,19 @@ offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="Label" type="Label" parent="CopyrightText" unique_id=1396285452]
+[node name="Label" type="Label" parent="CopyrightText" unique_id=1149732109]
 layout_mode = 2
 text = "Original game, art: ©︎2014 Scott Cawthon"
 label_settings = ExtResource("5_5cejk")
 horizontal_alignment = 2
 
-[node name="Label2" type="Label" parent="CopyrightText" unique_id=1363694981]
+[node name="Label2" type="Label" parent="CopyrightText" unique_id=240817779]
 layout_mode = 2
 text = "OpenFreddy: ©︎2026 IzzyPunkRock"
 label_settings = ExtResource("5_5cejk")
 horizontal_alignment = 2
 
-[node name="Label3" type="Label" parent="CopyrightText" unique_id=1907344818]
+[node name="Label3" type="Label" parent="CopyrightText" unique_id=244617055]
 layout_mode = 2
 text = "Licensed under GNU GPL v3.0"
 label_settings = ExtResource("5_5cejk")

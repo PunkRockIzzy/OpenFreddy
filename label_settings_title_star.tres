@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bo2mvtfjw8ehf"]
+
+[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="1_7dupo"]
+
+[resource]
+font = ExtResource("1_7dupo")
+font_size = 72

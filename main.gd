@@ -7,6 +7,9 @@ extends Node
 @export var night_outro_scene: PackedScene
 @export var game_over_scene: PackedScene
 @export var custom_night_setup_scene: PackedScene
+@export var the_end_scene: PackedScene
+@export var the_end_2_scene: PackedScene
+@export var the_end_3_scene: PackedScene
 
 @onready var save_data: Node = $SaveData
 
@@ -96,6 +99,12 @@ func init_game_scene() -> void:
 
 
 func init_night_outro_scene() -> void:
+	if Global.freddy.ai_level == 20 \
+	and Global.foxy.ai_level == 20 \
+	and Global.bonnie.ai_level == 20 \
+	and Global.chica.ai_level == 20:
+		Global.beat_max_mode = true
+
 	save_data.save_game()
 	
 	capture_screen()
@@ -143,6 +152,39 @@ func init_custom_night_setup_scene() -> void:
 	add_child(active_scene)
 
 
+func init_the_end_scene() -> void:
+	if active_scene != null:
+		active_scene.queue_free()
+	
+	active_scene = the_end_scene.instantiate()
+	active_scene.faded_in.connect(_on_the_end_faded_in)
+	active_scene.finished.connect(_on_the_end_finished)
+
+	add_child(active_scene)
+
+
+func init_the_end_2_scene() -> void:
+	if active_scene != null:
+		active_scene.queue_free()
+	
+	active_scene = the_end_2_scene.instantiate()
+	active_scene.faded_in.connect(_on_the_end_2_faded_in)
+	active_scene.finished.connect(_on_the_end_2_finished)
+
+	add_child(active_scene)
+
+
+func init_the_end_3_scene() -> void:
+	if active_scene != null:
+		active_scene.queue_free()
+
+	active_scene = the_end_3_scene.instantiate()
+	active_scene.faded_in.connect(_on_the_end_3_faded_in)
+	active_scene.finished.connect(_on_the_end_3_finished)
+
+	add_child(active_scene)
+
+
 func _on_title_new_game_pressed() -> void:
 	Global.night_number = 1
 	init_new_game_intro_scene()
@@ -178,9 +220,6 @@ func _on_game_night_completed() -> void:
 	if Global.night_number > Global.highest_night:
 		Global.highest_night = Global.night_number
 	
-	if Global.night_number < 7:
-		Global.night_number += 1
-	
 	init_night_outro_scene()
 
 
@@ -189,11 +228,17 @@ func _on_night_outro_faded_in() -> void:
 
 
 func _on_night_outro_finished() -> void:
-	if Global.night_number <= 5:
-		init_night_intro_scene()
-	else:
-		Global.night_number = 5
-		init_title_scene()
+	match Global.night_number:
+		1, 2, 3, 4:
+			init_night_intro_scene()
+		5:
+			init_the_end_scene()
+		6:
+			init_the_end_2_scene()
+		7:
+			init_the_end_3_scene()
+	
+	Global.night_number += 1
 
 
 func _on_game_over() -> void:
@@ -214,4 +259,28 @@ func _on_custom_night_setup_start_game() -> void:
 
 
 func _on_custom_night_setup_return_to_title() -> void:
+	init_title_scene()
+
+
+func _on_the_end_faded_in() -> void:
+	pass
+
+
+func _on_the_end_finished() -> void:
+	init_title_scene()
+
+
+func _on_the_end_2_faded_in() -> void:
+	pass
+
+
+func _on_the_end_2_finished() -> void:
+	init_title_scene()
+
+
+func _on_the_end_3_faded_in() -> void:
+	pass
+
+
+func _on_the_end_3_finished() -> void:
 	init_title_scene()
