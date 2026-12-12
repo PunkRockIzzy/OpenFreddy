@@ -335,31 +335,42 @@ func _on_foxy_movement_interval_timeout() -> void:
 
 
 func _on_freddy_movement_interval_timeout() -> void:
+	# stalled by looking at him on camera
 	if Global.freddy.camera_stall_time > 0:
 		return
 	
+	# Bonnie and Chica remain on stage, cannot move
+	#
+	# There's no real gameplay reason, there's just
+	# no visual for Freddy being absent while the
+	# others remain on stage
 	if Global.bonnie.current_location == Global.Location.SHOW_STAGE \
 	or Global.chica.current_location == Global.Location.SHOW_STAGE:
 		return
 	
+	# Freddy got in, no point in checking movement
 	if Global.freddy.current_location == Global.Location.OFFICE:
 		return
 	
-	if Global.freddy.current_location == Global.Location.EAST_HALL_CORNER:
-		if camera_view.current_feed != Global.Location.EAST_HALL_CORNER:
-			if not office.right_door_active:
-				if Global.freddy.movement_check():
-					Global.freddy.change_location(Global.Location.OFFICE)
-					return
-				else:
-					Global.freddy.change_location(Global.Location.EAST_HALL)
-			else:
-				return
-		else:
-			return
+	# Failed movement opportunity
+	if not Global.freddy.movement_check():
+		return
 	
-	if Global.freddy.movement_check():
+	# Hasn't yet made it to outside right door
+	if Global.freddy.current_location != Global.Location.EAST_HALL_CORNER:
 		Global.freddy.attempt_movement()
+		return
+	
+	# Outside right door, player is watching 4B
+	if camera_view.current_feed == Global.Location.EAST_HALL_CORNER:
+		return
+	
+	# Player blocks movement into office
+	if office.right_door_active:
+		Global.freddy.change_location(Global.Location.EAST_HALL)
+	# Player lets Freddy in
+	else:
+		Global.freddy.change_location(Global.Location.OFFICE)
 
 
 func _on_bonnie_location_changed(new_location: Global.Location, old_location: Global.Location):
