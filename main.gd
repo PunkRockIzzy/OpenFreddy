@@ -40,6 +40,17 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
+func set_active_scene_from_packed(scene: PackedScene) -> void:
+	set_active_scene_from_node(scene.instantiate())
+
+
+func set_active_scene_from_node(scene: Node) -> void:
+	if active_scene != null:
+		active_scene.queue_free()
+	
+	active_scene = scene
+
+
 func capture_screen() -> void:
 	var viewport: Viewport = get_viewport()
 	var viewport_image: Image = viewport.get_texture().get_image()
@@ -51,10 +62,8 @@ func capture_screen() -> void:
 
 
 func init_title_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = title_scene.instantiate()
+	set_active_scene_from_packed(title_scene)
+
 	active_scene.new_game_pressed.connect(_on_title_new_game_pressed)
 	active_scene.continue_pressed.connect(_on_title_continue_pressed)
 	active_scene.night_six_pressed.connect(_on_title_night_six_pressed)
@@ -73,26 +82,21 @@ func init_new_game_intro_scene() -> void:
 	new_scene.faded_in.connect(_on_new_game_intro_faded_in)
 	new_scene.finished.connect(_on_new_game_intro_finished)
 	
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = new_scene
+	set_active_scene_from_node(new_scene)
+
 	add_child(active_scene)
 
 func init_night_intro_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = night_intro_scene.instantiate()
+	set_active_scene_from_packed(night_intro_scene)
+
 	active_scene.finished.connect(_on_night_intro_finished)
+
 	add_child(active_scene)
 
 
 func init_game_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = game_scene.instantiate()
+	set_active_scene_from_packed(game_scene)
+
 	active_scene.night_completed.connect(_on_game_night_completed)
 	active_scene.game_over.connect(_on_game_over)
 	add_child(active_scene)
@@ -115,18 +119,14 @@ func init_night_outro_scene() -> void:
 	new_scene.faded_in.connect(_on_night_outro_faded_in)
 	new_scene.finished.connect(_on_night_outro_finished)
 	
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = new_scene
+	set_active_scene_from_node(new_scene)
+
 	add_child(active_scene)
 
 
 func init_game_over_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = game_over_scene.instantiate()
+	set_active_scene_from_packed(game_over_scene)
+
 	active_scene.finished.connect(_on_game_over_scene_finished)
 	add_child(active_scene)
 	
@@ -145,18 +145,14 @@ func init_custom_night_setup_scene() -> void:
 	new_scene.start_game.connect(_on_custom_night_setup_start_game)
 	new_scene.return_to_title.connect(_on_custom_night_setup_return_to_title)
 	
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = new_scene
+	set_active_scene_from_node(new_scene)
+
 	add_child(active_scene)
 
 
 func init_the_end_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = the_end_scene.instantiate()
+	set_active_scene_from_packed(the_end_scene)
+
 	active_scene.faded_in.connect(_on_the_end_faded_in)
 	active_scene.finished.connect(_on_the_end_finished)
 
@@ -164,10 +160,8 @@ func init_the_end_scene() -> void:
 
 
 func init_the_end_2_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
-	
-	active_scene = the_end_2_scene.instantiate()
+	set_active_scene_from_packed(the_end_2_scene)
+
 	active_scene.faded_in.connect(_on_the_end_2_faded_in)
 	active_scene.finished.connect(_on_the_end_2_finished)
 
@@ -175,10 +169,8 @@ func init_the_end_2_scene() -> void:
 
 
 func init_the_end_3_scene() -> void:
-	if active_scene != null:
-		active_scene.queue_free()
+	set_active_scene_from_packed(the_end_3_scene)
 
-	active_scene = the_end_3_scene.instantiate()
 	active_scene.faded_in.connect(_on_the_end_3_faded_in)
 	active_scene.finished.connect(_on_the_end_3_finished)
 
