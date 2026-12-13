@@ -98,12 +98,12 @@ func _process(delta: float) -> void:
 			$Sound/PirateSong.volume_linear = 1.0
 			$Sound/PirateSong.panning_strength = 0.0
 		else:
-			$Sound/PirateSong.volume_linear = 0.5
+			$Sound/PirateSong.volume_linear = 0.15
 			$Sound/PirateSong.panning_strength = 2.0
 		
-		kitchen_snd.volume_linear = 0.3
+		kitchen_snd.volume_linear = 0.2
 		kitchen_snd.panning_strength = 2.0
-		freddy_music_box_snd.volume_linear = 0.3
+		freddy_music_box_snd.volume_linear = 0.2
 		freddy_music_box_snd.panning_strength = 2.0
 	
 	var bonnie_danger: bool = Global.bonnie.current_location in [Global.Location.WEST_HALL, Global.Location.WEST_HALL_CORNER, Global.Location.SUPPLY_CLOSET]

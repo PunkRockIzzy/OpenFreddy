@@ -254,7 +254,7 @@ panning_strength = 2.0
 [node name="Organ" type="AudioStreamPlayer2D" parent="Sound" unique_id=90333160]
 position = Vector2(-246, -437)
 stream = ExtResource("18_hb5m1")
-volume_db = -9.123
+volume_db = -13.0
 
 [node name="BonnieFootsteps" type="AudioStreamPlayer2D" parent="Sound" unique_id=862688115]
 position = Vector2(-680, 0)
