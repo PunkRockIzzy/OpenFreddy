@@ -270,7 +270,7 @@ stream = ExtResource("41_m28ev")
 [node name="PowerOutAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=227070289]
 stream = ExtResource("42_lwlx3")
 
-[node name="EerieAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
+[node name="DangerAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
 stream = ExtResource("44_87ddb")
 autoplay = true
 

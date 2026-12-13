@@ -53,7 +53,7 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var freddy_music_box_snd: AudioStreamPlayer2D = $Sound/FreddyMusicBox
 @onready var power_down_snd: AudioStreamPlayer = $Sound/PowerDown
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
-@onready var eerie_ambience_snd: AudioStreamPlayer = $Sound/EerieAmbience
+@onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
 @onready var bonnie_whisper_snd: AudioStreamPlayer2D = $Sound/BonnieWhispers
 @onready var chica_whisper_snd: AudioStreamPlayer2D = $Sound/ChicaWhispers
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
@@ -113,23 +113,31 @@ func _process(delta: float) -> void:
 		freddy_music_box_snd.volume_linear = 0.2
 		freddy_music_box_snd.panning_strength = 2.0
 	
-	var bonnie_danger: bool = Global.bonnie.current_location in [Global.Location.WEST_HALL, Global.Location.WEST_HALL_CORNER, Global.Location.SUPPLY_CLOSET]
-	var chica_danger: bool = Global.chica.current_location in [Global.Location.EAST_HALL, Global.Location.EAST_HALL_CORNER, Global.Location.KITCHEN]
+	var bonnie_danger: bool = Global.bonnie.current_location in [
+		Global.Location.WEST_HALL,
+		Global.Location.WEST_HALL_CORNER,
+		Global.Location.SUPPLY_CLOSET
+	]
+	var chica_danger: bool = Global.chica.current_location in [
+		Global.Location.EAST_HALL,
+		Global.Location.EAST_HALL_CORNER,
+		Global.Location.KITCHEN
+	]
 	var foxy_danger: bool = Global.foxy.current_state >= Foxy.State.PEEKING
 	
 	if office.freddy_inside:
-		eerie_ambience_snd.volume_linear = 1.0
+		danger_ambience_snd.volume_linear = 1.0
 	elif foxy_danger:
 		if bonnie_danger and chica_danger:
-			eerie_ambience_snd.volume_linear = 0.75
+			danger_ambience_snd.volume_linear = 0.75
 		elif bonnie_danger or chica_danger:
-			eerie_ambience_snd.volume_linear = 0.5
+			danger_ambience_snd.volume_linear = 0.5
 		else:
-			eerie_ambience_snd.volume_linear = 0.3
+			danger_ambience_snd.volume_linear = 0.3
 	elif bonnie_danger or chica_danger:
-		eerie_ambience_snd.volume_linear = 0.3
+		danger_ambience_snd.volume_linear = 0.3
 	else:
-		eerie_ambience_snd.volume_linear = 0.0
+		danger_ambience_snd.volume_linear = 0.0
 	
 	if Global.night_number > 3:
 		if Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER:
@@ -258,7 +266,7 @@ func init_game() -> void:
 	
 	extra_power_drain_interval.start()
 	
-	eerie_ambience_snd.volume_linear = 0.0
+	danger_ambience_snd.volume_linear = 0.0
 
 
 func update_power_usage() -> void:
