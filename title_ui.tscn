@@ -306,6 +306,7 @@ toggle_mode = true
 text = "Settings"
 
 [node name="Settings" type="PanelContainer" parent="." unique_id=2133749377]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

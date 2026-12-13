@@ -35,18 +35,6 @@ func _ready() -> void:
 	
 	if Global.beat_max_mode:
 		$Stars/MaxMode.show()
-	
-	#new_game_button.focus_entered.connect(_on_new_game_button_mouse_entered)
-	#continue_button.focus_entered.connect(_on_continue_button_mouse_entered)
-	#night_six_button.focus_entered.connect(_on_night_six_button_mouse_entered)
-	#custom_night_button.focus_entered.connect(_on_custom_night_button_mouse_entered)
-	#
-	#new_game_button.focus_exited.connect(_on_new_game_button_mouse_exited)
-	#continue_button.focus_exited.connect(_on_continue_button_mouse_exited)
-	#night_six_button.focus_exited.connect(_on_night_six_button_mouse_exited)
-	#custom_night_button.focus_exited.connect(_on_custom_night_button_mouse_exited)
-	#
-	#new_game_button.grab_focus()
 
 
 func _process(_delta: float) -> void:
