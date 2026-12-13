@@ -17,3 +17,4 @@ mono_crash.*.json
 
 /Art/**/*.png
 /Sound/**/*.wav
+/Build
