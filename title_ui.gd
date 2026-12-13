@@ -40,6 +40,17 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	$SettingsToggleButton.button_pressed = settings_panel_container.visible
 	
+	if Input.is_action_pressed("Dev Cheat Activate 1") \
+	and Input.is_action_pressed("Dev Cheat Activate 2"):
+		if Input.is_action_just_pressed("Dev Cheat Unlock Night Six"):
+			Global.highest_night = 5
+			night_six_button.show()
+			$Stars/NightFive.show()
+		elif Input.is_action_just_pressed("Dev Cheat Unlock Custom Night"):
+			Global.highest_night = 6
+			custom_night_button.show()
+			$Stars/NightSix.show()
+	
 	if not settings_panel_container.visible:
 		return
 	
