@@ -679,5 +679,7 @@ func _on_freddy_power_out_jumpscare_interval_timeout() -> void:
 
 
 func _on_pirate_song_interval_timeout() -> void:
-	if randi_range(1, 30) == 1 and Global.foxy.current_state == Foxy.State.HIDING:
+	if randi_range(1, 30) == 1 \
+	and Global.foxy.current_state == Foxy.State.HIDING \
+	and not pirate_song_snd.playing:
 		pirate_song_snd.play()
