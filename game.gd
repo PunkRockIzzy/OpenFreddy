@@ -267,6 +267,7 @@ func init_game() -> void:
 	extra_power_drain_interval.start()
 	
 	danger_ambience_snd.volume_linear = 0.0
+	hallucination_snd.volume_linear = 0.0
 
 
 func update_power_usage() -> void:
