@@ -43,12 +43,17 @@
 [ext_resource type="AudioStream" uid="uid://dt86oybutvv3g" path="res://Sound/deep steps.wav" id="22_x5p1p"]
 [ext_resource type="PackedScene" uid="uid://b08yvsn4kjfxr" path="res://freddy_jumpscare.tscn" id="23_kq12w"]
 [ext_resource type="PackedScene" uid="uid://byupn4sbup4iu" path="res://freddy_power_out_jumpscare.tscn" id="24_0de7l"]
+[ext_resource type="Texture2D" uid="uid://f3ltnsc8xxmx" path="res://Art/Game/Hallucination/0.png" id="38_gh0px"]
+[ext_resource type="Texture2D" uid="uid://bet2r2fj5k6e5" path="res://Art/Game/Hallucination/1.png" id="39_v33yl"]
+[ext_resource type="Texture2D" uid="uid://b6cn0d3htn6ua" path="res://Art/Game/Hallucination/2.png" id="40_2tki7"]
 [ext_resource type="AudioStream" uid="uid://bu8i21k3eowim" path="res://Sound/knock2.wav" id="40_r62pu"]
+[ext_resource type="Texture2D" uid="uid://bjrvi3nhi70gr" path="res://Art/Game/Hallucination/3.png" id="41_ib7ph"]
 [ext_resource type="AudioStream" uid="uid://d2mn14tk8s6je" path="res://Sound/music box.wav" id="41_kq12w"]
 [ext_resource type="AudioStream" uid="uid://bn17ot2msscjj" path="res://Sound/powerdown.wav" id="41_m28ev"]
 [ext_resource type="AudioStream" uid="uid://bhdndyqlmqe5p" path="res://Sound/ambience2.wav" id="42_lwlx3"]
 [ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
 [ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
+[ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
 [ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="50_mljfx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
@@ -87,6 +92,26 @@ animations = [{
 "loop": 0,
 "name": &"default",
 "speed": 30.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vuohh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_gh0px")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_v33yl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_2tki7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_ib7ph")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
 }]
 
 [node name="Game" type="Node" unique_id=1095639658]
@@ -141,6 +166,13 @@ sprite_frames = SubResource("SpriteFrames_7jktm")
 centered = false
 
 [node name="GameHUD" parent="CanvasLayer" unique_id=66994891 instance=ExtResource("3_feb5d")]
+
+[node name="Hallucination" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=651533898]
+visible = false
+z_index = 10
+sprite_frames = SubResource("SpriteFrames_vuohh")
+autoplay = "default"
+centered = false
 
 [node name="BonnieMovementInterval" type="Timer" parent="." unique_id=2016307903]
 wait_time = 4.970000000000001
@@ -206,6 +238,9 @@ wait_time = 5.0
 [node name="FreddyPowerOutJumpscareInterval" type="Timer" parent="." unique_id=2052979433]
 wait_time = 2.0
 
+[node name="HallucinationCheckInterval" type="Timer" parent="." unique_id=2049969031]
+autostart = true
+
 [node name="Sound" type="Node" parent="." unique_id=1601337921]
 
 [node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
@@ -237,6 +272,10 @@ stream = ExtResource("42_lwlx3")
 
 [node name="EerieAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
 stream = ExtResource("44_87ddb")
+autoplay = true
+
+[node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
+stream = ExtResource("49_v33yl")
 autoplay = true
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
@@ -314,6 +353,7 @@ panning_strength = 2.0
 [connection signal="timeout" from="FreddyPowerOutAppearTimer" to="." method="_on_freddy_power_out_appear_timer_timeout"]
 [connection signal="timeout" from="FreddyPowerOutMusicBoxTimer" to="." method="_on_freddy_power_out_music_box_timer_timeout"]
 [connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
+[connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
 
 [editable path="FreddyJumpscare"]

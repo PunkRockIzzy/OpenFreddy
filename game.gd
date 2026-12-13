@@ -1,6 +1,7 @@
 extends Node
 
 const FAN_VOLUME_OFFSET: float = 10.0
+const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FPS
 
 @export var phone_calls: Array[AudioStreamWAV]
 @export var breath_sounds: Array[AudioStreamWAV]
@@ -34,6 +35,7 @@ const FAN_VOLUME_OFFSET: float = 10.0
 @onready var freddy_power_out_appear_timer: Timer = $FreddyPowerOutAppearTimer
 @onready var freddy_power_out_musicbox_timer: Timer = $FreddyPowerOutMusicBoxTimer
 @onready var freddy_power_out_jumpscare_interval: Timer = $FreddyPowerOutJumpscareInterval
+@onready var hallucination: AnimatedSprite2D = $CanvasLayer/Hallucination
 
 @onready var cold_presence_snd: AudioStreamPlayer = $Sound/ColdPresence
 @onready var fan_snd: AudioStreamPlayer = $Sound/Fan
@@ -54,6 +56,7 @@ const FAN_VOLUME_OFFSET: float = 10.0
 @onready var eerie_ambience_snd: AudioStreamPlayer = $Sound/EerieAmbience
 @onready var bonnie_whisper_snd: AudioStreamPlayer2D = $Sound/BonnieWhispers
 @onready var chica_whisper_snd: AudioStreamPlayer2D = $Sound/ChicaWhispers
+@onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -65,6 +68,10 @@ var foxy_stopped_count: int = 0
 var power_down: bool = false
 var freddy_power_out_appear_count: int = 0
 var freddy_power_out_musicbox_count: int = 0
+
+var hallucination_active: bool = false
+var hallucination_random: int = 0
+var hallucination_counter: float = 0
 
 signal night_completed
 signal game_over
@@ -162,6 +169,29 @@ func _process(delta: float) -> void:
 				night_completed.emit()
 			elif Input.is_action_just_pressed("Dev Cheat Power Out"):
 				Global.power_left = 0
+
+
+func _physics_process(delta: float) -> void:
+	hallucination_random = randi_range(0, 9)
+	
+	if hallucination_active:
+		hallucination_snd.volume_linear = 1.0
+		
+		hallucination_counter += delta
+
+		if hallucination_counter >= HALLUCINATION_LENGTH:
+			hallucination_active = false
+			hallucination_counter = 0.0
+			hallucination.hide()
+			return
+		
+		if hallucination_random == 1:
+			hallucination.show()
+		else:
+			hallucination.hide()
+	else:
+		hallucination.hide()
+		hallucination_snd.volume_linear = 0.0
 
 
 func init_game() -> void:
@@ -683,3 +713,8 @@ func _on_pirate_song_interval_timeout() -> void:
 	and Global.foxy.current_state == Foxy.State.HIDING \
 	and not pirate_song_snd.playing:
 		pirate_song_snd.play()
+
+
+func _on_hallucination_check_interval_timeout() -> void:
+	if randi_range(1, 1000) == 1:
+		hallucination_active = true
