@@ -169,6 +169,25 @@ func _process(delta: float) -> void:
 				night_completed.emit()
 			elif Input.is_action_just_pressed("Dev Cheat Power Out"):
 				Global.power_left = 0
+			elif Input.is_action_just_pressed("Dev Cheat Bonnie Jumpscare"):
+				_on_jumpscare_delay_timeout(bonnie_jumpscare)
+				bonnie_jumpscare.show()
+				bonnie_jumpscare_shader.show()
+			elif Input.is_action_just_pressed("Dev Cheat Chica Jumpscare"):
+				_on_jumpscare_delay_timeout(chica_jumpscare)
+				chica_jumpscare.show()
+				chica_jumpscare_shader.show()
+			elif Input.is_action_just_pressed("Dev Cheat Foxy Jumpscare"):
+				_on_jumpscare_delay_timeout(foxy_jumpscare)
+				foxy_jumpscare.show()
+				foxy_jumpscare_shader.show()
+			elif Input.is_action_just_pressed("Dev Cheat Freddy Jumpscare"):
+				_on_jumpscare_delay_timeout(freddy_jumpscare)
+				freddy_jumpscare.show()
+				freddy_jumpscare_shader.show()
+			elif Input.is_action_just_pressed("Dev Cheat Freddy Power Out Jumpscare"):
+				freddy_power_out_jumpscare.show()
+				_on_jumpscare_delay_timeout(freddy_power_out_jumpscare)
 
 
 func _physics_process(delta: float) -> void:
