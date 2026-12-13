@@ -1,3 +1,4 @@
+class_name SaveData
 extends Node
 
 const SAVE_PATH: String = "user://freddy.cfg"
@@ -25,10 +26,7 @@ func load_game() -> void:
 	var config := ConfigFile.new()
 	var window := get_window()
 	
-	var error := config.load(SAVE_PATH)
-	
-	if error != OK:
-		return
+	var _error := config.load(SAVE_PATH)
 	
 	Global.night_number = config.get_value("freddy", "night_number", 1)
 	Global.highest_night = config.get_value("freddy", "highest_night", 1)
@@ -45,3 +43,9 @@ func load_game() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), config.get_value("freddy", "volume", 1.0))
 	
 	window.canvas_item_default_texture_filter = config.get_value("freddy", "texture_filter", window.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
+
+
+func delete_data() -> void:
+	var dir_access = DirAccess.open("user://.")
+
+	dir_access.remove("freddy.cfg")

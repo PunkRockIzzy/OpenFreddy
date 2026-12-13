@@ -66,6 +66,8 @@ font_size = 36
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aj5ep"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w48qg"]
+
 [node name="TitleUI" type="Control" unique_id=2085895881]
 layout_mode = 3
 anchors_preset = 15
@@ -142,6 +144,7 @@ text = "1"
 label_settings = SubResource("LabelSettings_wd8mx")
 
 [node name="NightSixButton" type="Button" parent="MenuOptions" unique_id=169927230]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("9_5cejk")
@@ -155,6 +158,7 @@ text = "6th Night"
 alignment = 0
 
 [node name="CustomNightButton" type="Button" parent="MenuOptions" unique_id=767763065]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("9_5cejk")
@@ -302,7 +306,6 @@ toggle_mode = true
 text = "Settings"
 
 [node name="Settings" type="PanelContainer" parent="." unique_id=2133749377]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -461,6 +464,25 @@ popup/item_0/id = 0
 popup/item_1/text = "Linear"
 popup/item_1/id = 1
 
+[node name="DeleteSave" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=1603701973]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/DeleteSave" unique_id=588975186]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w48qg")
+
+[node name="Button" type="Button" parent="Settings/MarginContainer/MenuOptions/DeleteSave" unique_id=1228082881]
+layout_mode = 2
+text = "Delete save data"
+
+[node name="ConfirmDialog" type="ConfirmationDialog" parent="." unique_id=1163644739]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(200, 132)
+dialog_text = "Are you sure you want to delete your save data?"
+dialog_autowrap = true
+
 [connection signal="mouse_entered" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_entered"]
 [connection signal="mouse_exited" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_exited"]
 [connection signal="pressed" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_pressed"]
@@ -479,3 +501,6 @@ popup/item_1/id = 1
 [connection signal="toggled" from="Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton" to="." method="_on_vsync_check_button_toggled"]
 [connection signal="toggled" from="Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton" to="." method="_on_fullscreen_check_button_toggled"]
 [connection signal="item_selected" from="Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Settings/MarginContainer/MenuOptions/DeleteSave/Button" to="." method="_on_delete_save_button_pressed"]
+[connection signal="canceled" from="ConfirmDialog" to="." method="_on_confirm_dialog_canceled"]
+[connection signal="confirmed" from="ConfirmDialog" to="." method="_on_confirm_dialog_confirmed"]

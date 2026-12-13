@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://6pwepahghrp6" path="res://night_outro.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b7867upolyl8v" path="res://custom_night_setup_ui.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://fqcj6xvit1vm" path="res://the_end.tscn" id="9_4c57u"]
-[ext_resource type="Script" uid="uid://d7xmb4qd6kmx" path="res://save_data.gd" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://birx1e41stxwx" path="res://the_end_2.tscn" id="10_efxa6"]
 [ext_resource type="PackedScene" uid="uid://dehfl254g4rpc" path="res://the_end_3.tscn" id="11_dg77c"]
 
@@ -27,9 +26,6 @@ custom_night_setup_scene = ExtResource("8_5vw27")
 the_end_scene = ExtResource("9_4c57u")
 the_end_2_scene = ExtResource("10_efxa6")
 the_end_3_scene = ExtResource("11_dg77c")
-
-[node name="SaveData" type="Node" parent="." unique_id=1477771277]
-script = ExtResource("9_kek77")
 
 [node name="ViewportTexture" type="TextureRect" parent="." unique_id=1371997796]
 visible = false

@@ -21,6 +21,7 @@ signal new_game_pressed
 signal continue_pressed
 signal night_six_pressed
 signal custom_night_pressed
+signal deleted_save
 
 
 func _ready() -> void:
@@ -177,3 +178,21 @@ func _on_option_button_item_selected(index: int) -> void:
 	var window = get_window()
 	
 	window.canvas_item_default_texture_filter = index
+
+
+func _on_delete_save_button_pressed() -> void:
+	$ConfirmDialog.visible = true
+
+
+func _on_confirm_dialog_confirmed() -> void:
+	var save_data = SaveData.new()
+	add_child(save_data)
+	save_data.delete_data()
+	save_data.load_game()
+	save_data.queue_free()
+
+	deleted_save.emit()
+
+
+func _on_confirm_dialog_canceled() -> void:
+	$ConfirmDialog.visible = false

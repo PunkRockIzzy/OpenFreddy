@@ -264,6 +264,7 @@ stream = ExtResource("17_2mtoi")
 
 [connection signal="continue_pressed" from="UIOverlay/TitleUI" to="." method="_on_title_ui_continue_pressed"]
 [connection signal="custom_night_pressed" from="UIOverlay/TitleUI" to="." method="_on_title_ui_custom_night_pressed"]
+[connection signal="deleted_save" from="UIOverlay/TitleUI" to="." method="_on_title_ui_deleted_save"]
 [connection signal="hovered_changed" from="UIOverlay/TitleUI" to="." method="_on_title_ui_hovered_changed"]
 [connection signal="new_game_pressed" from="UIOverlay/TitleUI" to="." method="_on_title_ui_new_game_pressed"]
 [connection signal="night_six_pressed" from="UIOverlay/TitleUI" to="." method="_on_title_ui_night_six_pressed"]

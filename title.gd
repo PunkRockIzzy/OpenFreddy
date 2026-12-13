@@ -13,6 +13,7 @@ signal new_game_pressed
 signal continue_pressed
 signal night_six_pressed
 signal custom_night_pressed
+signal deleted_save
 
 
 func _ready() -> void:
@@ -90,3 +91,7 @@ func _on_title_ui_hovered_changed() -> void:
 		await ready
 	
 	select_sound.play()
+
+
+func _on_title_ui_deleted_save() -> void:
+	deleted_save.emit()

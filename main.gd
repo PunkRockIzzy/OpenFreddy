@@ -12,16 +12,19 @@ extends Node
 @export var the_end_2_scene: PackedScene
 @export var the_end_3_scene: PackedScene
 
-@onready var save_data: Node = $SaveData
-
 @onready var viewport_texture: TextureRect = $ViewportTexture
+
+var save_data: SaveData
 
 var active_scene: Node = null
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	save_data = SaveData.new()
+	add_child(save_data)
 	save_data.load_game()
+	
 	init_warning_scene()
 
 
@@ -77,6 +80,7 @@ func init_title_scene() -> void:
 	active_scene.continue_pressed.connect(_on_title_continue_pressed)
 	active_scene.night_six_pressed.connect(_on_title_night_six_pressed)
 	active_scene.custom_night_pressed.connect(_on_title_custom_night_pressed)
+	active_scene.deleted_save.connect(init_title_scene)
 	add_child(active_scene)
 
 
