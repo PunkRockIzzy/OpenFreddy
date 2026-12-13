@@ -237,17 +237,17 @@ func _on_night_outro_faded_in() -> void:
 
 
 func _on_night_outro_finished() -> void:
-	match Global.night_number:
-		1, 2, 3, 4:
-			init_night_intro_scene()
-		5:
-			init_the_end_scene()
-		6:
-			init_the_end_2_scene()
-		7:
-			init_the_end_3_scene()
-	
 	Global.night_number += 1
+	
+	match Global.night_number:
+		1, 2, 3, 4, 5:
+			init_night_intro_scene()
+		6:
+			init_the_end_scene()
+		7:
+			init_the_end_2_scene()
+		8:
+			init_the_end_3_scene()
 
 
 func _on_game_over() -> void:
