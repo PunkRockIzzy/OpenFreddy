@@ -16,6 +16,35 @@ func _ready() -> void:
 	update_night_number()
 
 
+func _process(_delta: float) -> void:
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $MonitorFlipper/Glyph.visible:
+			$MonitorFlipper/Glyph.show()
+		
+		if not $ShutUpScott/Glyph.visible:
+			$ShutUpScott/Glyph.show()
+		
+		if not $ControllerCameraHint.visible:
+			$ControllerCameraHint.show()
+	else:
+		if $MonitorFlipper/Glyph.visible:
+			$MonitorFlipper/Glyph.hide()
+		
+		if $ShutUpScott/Glyph.visible:
+			$ShutUpScott/Glyph.hide()
+		
+		if $ControllerCameraHint.visible:
+			$ControllerCameraHint.hide()
+	
+	if Input.is_action_just_pressed("Toggle Camera View"):
+		_on_monitor_flipper_mouse_entered()
+		_on_reenable_monitor_flipper_mouse_entered()
+	
+	if Input.is_action_just_pressed("Mute Call"):
+		shut_up_scott.emit()
+
+
 func update_usage_meter(power_usage: int) -> void:
 	if not usage_meter.visible:
 		return

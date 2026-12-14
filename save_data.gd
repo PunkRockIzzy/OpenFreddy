@@ -15,6 +15,7 @@ func save_game() -> void:
 	config.set_value("freddy", "vsync", DisplayServer.window_get_vsync_mode())
 	config.set_value("freddy", "volume", AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master")))
 	config.set_value("freddy", "texture_filter", window.canvas_item_default_texture_filter)
+	config.set_value("freddy", "show_controller_guides", Global.show_controller_guides)
 	
 	var error := config.save(SAVE_PATH)
 	
@@ -43,6 +44,8 @@ func load_game() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), config.get_value("freddy", "volume", 1.0))
 	
 	window.canvas_item_default_texture_filter = config.get_value("freddy", "texture_filter", window.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
+	
+	Global.show_controller_guides = config.get_value("freddy", "show_controller_guides", true)
 
 
 func delete_data() -> void:

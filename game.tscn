@@ -37,9 +37,13 @@
 [ext_resource type="AudioStream" uid="uid://bw7ab3asinaab" path="res://Sound/circus.wav" id="18_hb5m1"]
 [ext_resource type="AudioStream" uid="uid://dvttivh1moold" path="res://Sound/ColdPresc B.wav" id="18_rvswv"]
 [ext_resource type="PackedScene" uid="uid://dcldwf04kgk1x" path="res://chica_jumpscare.tscn" id="18_vaj68"]
+[ext_resource type="Texture2D" uid="uid://d4c8pv3qxlbiy" path="res://Controller Glyphs/DS4/L1.svg" id="19_ib7ph"]
 [ext_resource type="PackedScene" uid="uid://ckeqaq5s2iosg" path="res://foxy_jumpscare.tscn" id="19_l1i01"]
+[ext_resource type="Texture2D" uid="uid://pw2wa6t8i0ne" path="res://Controller Glyphs/DS4/L2.svg" id="20_vuohh"]
+[ext_resource type="Texture2D" uid="uid://by2ngkrptyrdd" path="res://Controller Glyphs/DS4/R1.svg" id="21_3gvs5"]
 [ext_resource type="PackedScene" uid="uid://bst0gw6p3736k" path="res://perspective_shader.tscn" id="21_87ddb"]
 [ext_resource type="AudioStream" uid="uid://dhpfaf5x13vnb" path="res://Sound/XSCREAM.wav" id="22_f1jbl"]
+[ext_resource type="Texture2D" uid="uid://dbw3ytmhopdpl" path="res://Controller Glyphs/DS4/R2.svg" id="22_mc3al"]
 [ext_resource type="AudioStream" uid="uid://dt86oybutvv3g" path="res://Sound/deep steps.wav" id="22_x5p1p"]
 [ext_resource type="PackedScene" uid="uid://b08yvsn4kjfxr" path="res://freddy_jumpscare.tscn" id="23_kq12w"]
 [ext_resource type="PackedScene" uid="uid://byupn4sbup4iu" path="res://freddy_power_out_jumpscare.tscn" id="24_0de7l"]
@@ -122,6 +126,27 @@ kitchen_sounds = Array[AudioStreamWAV]([ExtResource("11_4v2jo"), ExtResource("12
 freddy_laughs = Array[AudioStreamWAV]([ExtResource("15_edr7y"), ExtResource("16_kq12w"), ExtResource("17_t46w6")])
 
 [node name="Office" parent="." unique_id=1674216743 instance=ExtResource("1_80nbo")]
+
+[node name="ControllerGlyphs" type="Node2D" parent="Office" unique_id=198969733]
+visible = false
+modulate = Color(1, 1, 1, 0.3137255)
+scale = Vector2(0.5, 0.5)
+
+[node name="LeftDoor" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=2013318938]
+position = Vector2(-1388, 160)
+texture = ExtResource("19_ib7ph")
+
+[node name="LeftLight" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=618338358]
+position = Vector2(-1388, 368)
+texture = ExtResource("20_vuohh")
+
+[node name="RightDoor" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=1462976502]
+position = Vector2(1388, 160)
+texture = ExtResource("21_3gvs5")
+
+[node name="RightLight" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=1578776294]
+position = Vector2(1388, 368)
+texture = ExtResource("22_mc3al")
 
 [node name="CameraView" parent="." unique_id=1849743992 instance=ExtResource("3_fc0e3")]
 visible = false
@@ -276,7 +301,6 @@ autoplay = true
 
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
 stream = ExtResource("49_v33yl")
-autoplay = true
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)

@@ -86,6 +86,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.show()
+	else:
+		if $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.hide()
+	
 	update_power_usage()
 	game_hud.update_usage_meter(power_usage)
 	game_hud.update_power_left_counter()
@@ -162,8 +170,6 @@ func _process(delta: float) -> void:
 				chica_whisper_snd.panning_strength = 2.0
 		else:
 			chica_whisper_snd.stop()
-	
-	
 	
 	if Global.foxy.camera_stall_time > 0.0:
 		Global.foxy.camera_stall_time -= delta
@@ -268,6 +274,7 @@ func init_game() -> void:
 	
 	danger_ambience_snd.volume_linear = 0.0
 	hallucination_snd.volume_linear = 0.0
+	hallucination_snd.play()
 
 
 func update_power_usage() -> void:
@@ -287,6 +294,9 @@ func show_camera_view() -> void:
 	camera_view_camera.enabled = true
 	camera_view.show()
 	camera_view_ui.show()
+	if Global.current_input_device != Global.InputDevice.KBM:
+		camera_view_ui.get_location_button(camera_view.current_feed).grab_focus()
+	
 	office.hide()
 
 

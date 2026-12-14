@@ -1,7 +1,5 @@
 extends Control
 
-const CURSOR_Y_OFFSET: float = 0.0
-
 @onready var new_game_button: Button = $MenuOptions/NewGameButton
 @onready var continue_button: Button = $MenuOptions/ContinueButton
 @onready var continue_night_container: HBoxContainer = $MenuOptions/ContinueButton/HBoxContainer
@@ -15,6 +13,8 @@ const CURSOR_Y_OFFSET: float = 0.0
 var master_bus_index: int:
 	get:
 		return AudioServer.get_bus_index("Master")
+
+var grabbed_focus: bool = false
 
 signal hovered_changed
 signal new_game_pressed
@@ -35,10 +35,26 @@ func _ready() -> void:
 	
 	if Global.beat_max_mode:
 		$Stars/MaxMode.show()
+	
+	Global.input_device_changed.connect(_on_input_device_changed)
+	
+	if Global.current_input_device != Global.InputDevice.KBM:
+		if Global.show_controller_guides:
+			$ControllerGuide.show()
 
 
 func _process(_delta: float) -> void:
-	$SettingsToggleButton.button_pressed = settings_panel_container.visible
+	if Global.current_input_device != Global.InputDevice.KBM:
+		if not grabbed_focus:
+			new_game_button.grab_focus()
+			grabbed_focus = true
+	else:
+		grabbed_focus = false
+	
+	if Input.is_action_just_pressed("ui_cancel"):
+		if get_focused_descendant($Settings) != null:
+			$Settings.hide()
+			new_game_button.grab_focus()
 	
 	if Input.is_action_pressed("Dev Cheat Activate 1") \
 	and Input.is_action_pressed("Dev Cheat Activate 2"):
@@ -50,6 +66,8 @@ func _process(_delta: float) -> void:
 			Global.highest_night = 6
 			custom_night_button.show()
 			$Stars/NightSix.show()
+	
+	$SettingsToggleButton.button_pressed = settings_panel_container.visible
 	
 	if not settings_panel_container.visible:
 		return
@@ -76,12 +94,33 @@ func _process(_delta: float) -> void:
 		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = false
 		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "Off"
 	
+	if Global.show_controller_guides:
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = true
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "On"
+	else:
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = false
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "Off"
+	
 	$Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton.selected = window.canvas_item_default_texture_filter
+
+
+func get_focused_descendant(control: Control) -> Control:
+	for child in control.get_children():
+		if child is Control:
+			if child.has_focus():
+				return child
+			
+			var focused := get_focused_descendant(child)
+			if focused != null:
+				return focused
+	
+	return null
 
 
 func _on_new_game_button_mouse_entered() -> void:
 	cursor.show()
-	cursor.global_position.y = new_game_button.global_position.y + CURSOR_Y_OFFSET
+	cursor.global_position.y = new_game_button.global_position.y
+	
 	hovered_changed.emit()
 
 
@@ -95,7 +134,7 @@ func _on_new_game_button_pressed() -> void:
 
 func _on_continue_button_mouse_entered() -> void:
 	cursor.show()
-	cursor.global_position.y = continue_button.global_position.y + CURSOR_Y_OFFSET
+	cursor.global_position.y = continue_button.global_position.y
 	
 	continue_night_container.show()
 	continue_night_number.text = str(mini(Global.night_number, 5))
@@ -114,7 +153,7 @@ func _on_continue_button_pressed() -> void:
 
 func _on_night_six_button_mouse_entered() -> void:
 	cursor.show()
-	cursor.global_position.y = night_six_button.global_position.y + CURSOR_Y_OFFSET
+	cursor.global_position.y = night_six_button.global_position.y
 	hovered_changed.emit()
 
 
@@ -128,7 +167,7 @@ func _on_night_six_button_pressed() -> void:
 
 func _on_custom_night_button_mouse_entered() -> void:
 	cursor.show()
-	cursor.global_position.y = custom_night_button.global_position.y + CURSOR_Y_OFFSET
+	cursor.global_position.y = custom_night_button.global_position.y
 	hovered_changed.emit()
 
 
@@ -195,3 +234,14 @@ func _on_confirm_dialog_confirmed() -> void:
 
 func _on_confirm_dialog_canceled() -> void:
 	$ConfirmDialog.visible = false
+
+
+func _on_input_device_changed() -> void:
+	if Global.current_input_device == Global.InputDevice.KBM:
+		$ControllerGuide.hide()
+	elif Global.show_controller_guides:
+		$ControllerGuide.show()
+
+
+func _on_controller_guides_check_button_toggled(toggled_on: bool) -> void:
+	Global.show_controller_guides = toggled_on

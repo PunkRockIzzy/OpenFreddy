@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dg0kdx1f7ql47" path="res://Art/Custom Night/Bonnie.png" id="3_rb3uv"]
 [ext_resource type="Texture2D" uid="uid://c7xe3h5qyakxg" path="res://Art/Custom Night/Chica.png" id="4_4n2gt"]
 [ext_resource type="Texture2D" uid="uid://bqt4l7qaubrtw" path="res://Art/Custom Night/Foxy.png" id="5_x3xge"]
+[ext_resource type="StyleBox" uid="uid://ckikw6khnlgeq" path="res://style_box_custom_night_ai_button_focused.tres" id="6_m17yb"]
 [ext_resource type="LabelSettings" uid="uid://dn3b75khxw42d" path="res://label_settings_consolas_large.tres" id="12_6iq40"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="12_nu1or"]
+[ext_resource type="StyleBox" uid="uid://dxxdiq53qripi" path="res://style_box_custom_night_ready_button_focused.tres" id="14_i1t3i"]
 [ext_resource type="StyleBox" uid="uid://duugq1yx3ds02" path="res://style_box_custom_night_ai_button.tres" id="15_6iq40"]
 [ext_resource type="LabelSettings" uid="uid://cxcak3t4kf7u0" path="res://label_settings_consolas_medium.tres" id="16_wy30v"]
 [ext_resource type="LabelSettings" uid="uid://bevwue8eay40m" path="res://label_settings_ai_level_counter.tres" id="17_6iq40"]
@@ -17,8 +19,11 @@
 content_margin_left = 8.0
 content_margin_right = 8.0
 bg_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
-border_width_top = 6
-border_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_58vs6"]
 length = 0.001
@@ -149,7 +154,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = "<"
 
 [node name="AILevelCounter" type="Label" parent="HBoxContainer/Freddy/HBoxContainer" unique_id=2027300643]
@@ -171,7 +176,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = ">"
 
 [node name="AILevelText" type="Label" parent="HBoxContainer/Freddy" unique_id=416763457]
@@ -252,7 +257,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = "<"
 
 [node name="AILevelCounter" type="Label" parent="HBoxContainer/Bonnie/HBoxContainer" unique_id=1762689533]
@@ -274,7 +279,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = ">"
 
 [node name="Chica" type="TextureRect" parent="HBoxContainer" unique_id=1467357181]
@@ -339,7 +344,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = "<"
 
 [node name="AILevelCounter" type="Label" parent="HBoxContainer/Chica/HBoxContainer" unique_id=801925115]
@@ -361,7 +366,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = ">"
 
 [node name="Foxy" type="TextureRect" parent="HBoxContainer" unique_id=394318615]
@@ -426,7 +431,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = "<"
 
 [node name="AILevelCounter" type="Label" parent="HBoxContainer/Foxy/HBoxContainer" unique_id=809498290]
@@ -448,7 +453,7 @@ theme_override_styles/normal = ExtResource("15_6iq40")
 theme_override_styles/pressed = ExtResource("15_6iq40")
 theme_override_styles/hover = ExtResource("15_6iq40")
 theme_override_styles/disabled = ExtResource("15_6iq40")
-theme_override_styles/focus = ExtResource("15_6iq40")
+theme_override_styles/focus = ExtResource("6_m17yb")
 text = ">"
 
 [node name="ReadyButton" type="Button" parent="." unique_id=1193242120]
@@ -471,7 +476,7 @@ theme_override_styles/normal = ExtResource("22_wy30v")
 theme_override_styles/pressed = ExtResource("22_wy30v")
 theme_override_styles/hover = ExtResource("22_wy30v")
 theme_override_styles/disabled = ExtResource("22_wy30v")
-theme_override_styles/focus = ExtResource("22_wy30v")
+theme_override_styles/focus = ExtResource("14_i1t3i")
 text = "READY"
 
 [node name="BackButton" type="Button" parent="." unique_id=956645478]
@@ -483,11 +488,11 @@ offset_bottom = 81.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("12_nu1or")
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_bgvwy")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/normal = ExtResource("22_wy30v")
+theme_override_styles/pressed = ExtResource("22_wy30v")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bgvwy")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_bgvwy")
-theme_override_styles/focus = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/disabled = ExtResource("22_wy30v")
+theme_override_styles/focus = ExtResource("14_i1t3i")
 text = "< BACK"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1318058807]

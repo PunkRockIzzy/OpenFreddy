@@ -78,6 +78,21 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not visible:
+		return
+	
+	if Input.is_action_just_pressed("Left Door"):
+		_on_left_buttons_door_pressed()
+	
+	if Input.is_action_just_pressed("Left Light"):
+		_on_left_buttons_light_pressed()
+	
+	if Input.is_action_just_pressed("Right Door"):
+		_on_right_buttons_door_pressed()
+	
+	if Input.is_action_just_pressed("Right Light"):
+		_on_right_buttons_light_pressed()
+	
 	update_camera(delta)
 	
 	light_flicker_timer += delta
@@ -107,19 +122,23 @@ func _process(delta: float) -> void:
 
 
 func update_camera(delta: float) -> void:
-	var viewport_width: float = get_viewport().get_visible_rect().size.x
-	var mouse_x: float = get_viewport().get_mouse_position().x
-	
-	var third: float = viewport_width / 3.0
-	
-	if mouse_x < third:
-		cam_dir = -((third - mouse_x) / third)
-	elif mouse_x > third * 2.0:
-		cam_dir = (mouse_x - third * 2.0) / third
+	if Global.current_input_device == Global.InputDevice.KBM:
+		var viewport_width: float = get_viewport().get_visible_rect().size.x
+		var mouse_x: float = get_viewport().get_mouse_position().x
+		
+		var third: float = viewport_width / 3.0
+		
+		if mouse_x < third:
+			cam_dir = -((third - mouse_x) / third)
+		elif mouse_x > third * 2.0:
+			cam_dir = (mouse_x - third * 2.0) / third
+		else:
+			cam_dir = 0.0
+		
+		cam_dir = clampf(cam_dir, -1.0, 1.0)
 	else:
-		cam_dir = 0.0
-	
-	cam_dir = clampf(cam_dir, -1.0, 1.0)
+		cam_dir = Input.get_axis("Camera Left", "Camera Right")
+		cam_dir = clampf(cam_dir, -1.0, 1.0)
 	
 	camera.position.x += CAM_MAX_SPEED * cam_dir * delta
 	camera.position.x = clampf(camera.position.x, -160.0, 160.0)

@@ -7,6 +7,8 @@ extends Control
 @onready var chica_ai_counter = $HBoxContainer/Chica/HBoxContainer/AILevelCounter
 @onready var foxy_ai_counter = $HBoxContainer/Foxy/HBoxContainer/AILevelCounter
 
+var grabbed_focus: bool = false
+
 signal faded_in(my_node: Node)
 signal start_game
 signal return_to_title
@@ -22,6 +24,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if Global.current_input_device != Global.InputDevice.KBM:
+		if not grabbed_focus:
+			$BackButton.grab_focus()
+			grabbed_focus = true
+	else:
+		grabbed_focus = false
+	
 	update_ai_level_counters()
 
 

@@ -8,7 +8,10 @@
 [ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="5_5cejk"]
 [ext_resource type="StyleBox" uid="uid://bsrjptaw0jgdb" path="res://style_box_slider.tres" id="5_68a2k"]
 [ext_resource type="LabelSettings" uid="uid://bo2mvtfjw8ehf" path="res://label_settings_title_star.tres" id="5_yktg2"]
+[ext_resource type="Texture2D" uid="uid://dlcawkcir88g0" path="res://Controller Glyphs/DS4/DPadNone.svg" id="7_rud4b"]
+[ext_resource type="Texture2D" uid="uid://chamiv2fa2iri" path="res://Controller Glyphs/DS4/Cross.svg" id="8_twxex"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="9_5cejk"]
+[ext_resource type="Texture2D" uid="uid://cqwgd33siyua2" path="res://Controller Glyphs/DS4/LeftStick.svg" id="9_twxex"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_34qc1"]
 
@@ -63,6 +66,10 @@ font_size = 36
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elsqg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g8lrv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twxex"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r6vac"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aj5ep"]
 
@@ -144,7 +151,6 @@ text = "1"
 label_settings = SubResource("LabelSettings_wd8mx")
 
 [node name="NightSixButton" type="Button" parent="MenuOptions" unique_id=169927230]
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("9_5cejk")
@@ -158,7 +164,6 @@ text = "6th Night"
 alignment = 0
 
 [node name="CustomNightButton" type="Button" parent="MenuOptions" unique_id=767763065]
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("9_5cejk")
@@ -305,6 +310,68 @@ theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Settings"
 
+[node name="ControllerGuide" type="HBoxContainer" parent="." unique_id=974933941]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -186.5
+offset_top = -81.0
+offset_right = 186.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+
+[node name="Confirm" type="VBoxContainer" parent="ControllerGuide" unique_id=1402202976]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ControllerGuide/Confirm" unique_id=931086]
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_twxex")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ControllerGuide/Confirm" unique_id=33371510]
+layout_mode = 2
+text = "Confirm Selection"
+label_settings = ExtResource("5_5cejk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Navigate" type="VBoxContainer" parent="ControllerGuide" unique_id=620229707]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ControllerGuide/Navigate" unique_id=1712158233]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="ControllerGuide/Navigate/HBoxContainer" unique_id=1290232109]
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("7_rud4b")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="ControllerGuide/Navigate/HBoxContainer" unique_id=116257562]
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("9_twxex")
+
+[node name="Label" type="Label" parent="ControllerGuide/Navigate" unique_id=1506979494]
+layout_mode = 2
+text = "Navigate Menus"
+label_settings = ExtResource("5_5cejk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Settings" type="PanelContainer" parent="." unique_id=2133749377]
 visible = false
 layout_mode = 1
@@ -442,6 +509,35 @@ text = "Off"
 label_settings = ExtResource("4_admfa")
 horizontal_alignment = 2
 
+[node name="ShowControllerGuides" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=798288144]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MarginContainer/MenuOptions/ShowControllerGuides" unique_id=35812944]
+layout_mode = 2
+text = "Show Controller Guides"
+label_settings = ExtResource("4_admfa")
+
+[node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/ShowControllerGuides" unique_id=90653950]
+custom_maximum_size = Vector2(0, -1)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_twxex")
+
+[node name="CheckButton" type="CheckButton" parent="Settings/MarginContainer/MenuOptions/ShowControllerGuides" unique_id=465528495]
+self_modulate = Color(0.7647059, 1, 1, 1)
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/ShowControllerGuides" unique_id=789813055]
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r6vac")
+
+[node name="State" type="Label" parent="Settings/MarginContainer/MenuOptions/ShowControllerGuides" unique_id=261462870]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("4_admfa")
+horizontal_alignment = 2
+
 [node name="TextureFilter" type="HBoxContainer" parent="Settings/MarginContainer/MenuOptions" unique_id=626211943]
 layout_mode = 2
 
@@ -452,11 +548,12 @@ text = "Texture Filter"
 label_settings = ExtResource("4_admfa")
 
 [node name="VSeparator" type="VSeparator" parent="Settings/MarginContainer/MenuOptions/TextureFilter" unique_id=626092758]
-custom_minimum_size = Vector2(185, 0)
+custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_aj5ep")
 
 [node name="OptionButton" type="OptionButton" parent="Settings/MarginContainer/MenuOptions/TextureFilter" unique_id=239159495]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 selected = 0
 item_count = 2
@@ -484,15 +581,23 @@ size = Vector2i(200, 132)
 dialog_text = "Are you sure you want to delete your save data?"
 dialog_autowrap = true
 
+[connection signal="focus_entered" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_entered"]
+[connection signal="focus_exited" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_exited"]
 [connection signal="mouse_entered" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_entered"]
 [connection signal="mouse_exited" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_mouse_exited"]
 [connection signal="pressed" from="MenuOptions/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="focus_entered" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_entered"]
+[connection signal="focus_exited" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_exited"]
 [connection signal="mouse_entered" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_entered"]
 [connection signal="mouse_exited" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_mouse_exited"]
 [connection signal="pressed" from="MenuOptions/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="focus_entered" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_entered"]
+[connection signal="focus_exited" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_exited"]
 [connection signal="mouse_entered" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_entered"]
 [connection signal="mouse_exited" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_mouse_exited"]
 [connection signal="pressed" from="MenuOptions/NightSixButton" to="." method="_on_night_six_button_pressed"]
+[connection signal="focus_entered" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_entered"]
+[connection signal="focus_exited" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_exited"]
 [connection signal="mouse_entered" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_entered"]
 [connection signal="mouse_exited" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_mouse_exited"]
 [connection signal="pressed" from="MenuOptions/CustomNightButton" to="." method="_on_custom_night_button_pressed"]
@@ -501,6 +606,7 @@ dialog_autowrap = true
 [connection signal="value_changed" from="Settings/MarginContainer/MenuOptions/FPSLimitSlider/Slider" to="." method="_on_max_fps_slider_value_changed"]
 [connection signal="toggled" from="Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton" to="." method="_on_vsync_check_button_toggled"]
 [connection signal="toggled" from="Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton" to="." method="_on_fullscreen_check_button_toggled"]
+[connection signal="toggled" from="Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton" to="." method="_on_controller_guides_check_button_toggled"]
 [connection signal="item_selected" from="Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Settings/MarginContainer/MenuOptions/DeleteSave/Button" to="." method="_on_delete_save_button_pressed"]
 [connection signal="canceled" from="ConfirmDialog" to="." method="_on_confirm_dialog_canceled"]

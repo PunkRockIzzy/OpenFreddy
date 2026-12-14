@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cj4odrfkn5jpo"]
+
+[ext_resource type="FontVariation" uid="uid://cy6d5uqnbi3im" path="res://fnaf_font_bold.tres" id="1_ntr15"]
+
+[resource]
+font = ExtResource("1_ntr15")
+font_size = 56

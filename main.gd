@@ -28,6 +28,10 @@ func _ready() -> void:
 	init_warning_scene()
 
 
+func _process(_delta: float) -> void:
+	pass
+
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Toggle Fullscreen"):
 		var window := get_window()
