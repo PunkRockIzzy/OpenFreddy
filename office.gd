@@ -100,7 +100,7 @@ func _process(delta: float) -> void:
 		light_flicker_timer -= LIGHT_FLICKER_INTERVAL
 		
 		if light_active != LightActive.NONE:
-			if randi_range(1, 20) == 1:
+			if randi_range(1, 10) == 1:
 				sprite.animation = "default"
 			else:
 				update_sprite()
