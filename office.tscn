@@ -317,7 +317,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_34qc1"]
-size = Vector2(47, 88)
+size = Vector2(63, 92.5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4i814"]
 animations = [{
@@ -480,18 +480,19 @@ script = ExtResource("4_hsito")
 metadata/_edit_lock_ = true
 
 [node name="DoorButton" type="Area2D" parent="LeftButtons" unique_id=50119767]
-position = Vector2(5, -23)
+position = Vector2(5, -10)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/DoorButton" unique_id=1534824720]
-position = Vector2(-1.5, 0)
+position = Vector2(1, -9.5)
 shape = SubResource("RectangleShape2D_34qc1")
 
 [node name="LightButton" type="Area2D" parent="LeftButtons" unique_id=1756328979]
-position = Vector2(4, 89)
+position = Vector2(4, 114)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/LightButton" unique_id=1111817928]
+position = Vector2(1.5, -7.25)
 shape = SubResource("RectangleShape2D_34qc1")
 
 [node name="RightButtons" type="AnimatedSprite2D" parent="." unique_id=1260251357]
@@ -501,7 +502,7 @@ script = ExtResource("4_hsito")
 metadata/_edit_lock_ = true
 
 [node name="DoorButton" type="Area2D" parent="RightButtons" unique_id=342142950]
-position = Vector2(-1, -23)
+position = Vector2(-1, -12)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/DoorButton" unique_id=1862114996]
@@ -509,7 +510,7 @@ position = Vector2(-2, -4)
 shape = SubResource("RectangleShape2D_34qc1")
 
 [node name="LightButton" type="Area2D" parent="RightButtons" unique_id=1688713516]
-position = Vector2(-3, 77)
+position = Vector2(-3, 109)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/LightButton" unique_id=1459563147]
