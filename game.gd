@@ -116,12 +116,16 @@ func _process(delta: float) -> void:
 	var bonnie_danger: bool = Global.bonnie.current_location in [
 		Global.Location.WEST_HALL,
 		Global.Location.WEST_HALL_CORNER,
-		Global.Location.SUPPLY_CLOSET
+		Global.Location.SUPPLY_CLOSET,
+		Global.Location.LEFT_DOOR,
+		Global.Location.OFFICE
 	]
 	var chica_danger: bool = Global.chica.current_location in [
 		Global.Location.EAST_HALL,
 		Global.Location.EAST_HALL_CORNER,
-		Global.Location.KITCHEN
+		Global.Location.KITCHEN,
+		Global.Location.RIGHT_DOOR,
+		Global.Location.OFFICE
 	]
 	var foxy_danger: bool = Global.foxy.current_state >= Foxy.State.PEEKING
 	
