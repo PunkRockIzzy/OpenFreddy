@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bsbluqwl2l82o"]
+
+[ext_resource type="Texture2D" uid="uid://vhk2i4sp40aq" path="res://Art/Golden Freddy Jumpscare/Jumpscare.png" id="1_10t6c"]
+[ext_resource type="Script" uid="uid://b0yv7kfh8mg7i" path="res://golden_freddy_jumpscare.gd" id="1_ifaxv"]
+[ext_resource type="AudioStream" uid="uid://dvmcjuvgrple0" path="res://Sound/XSCREAM2.wav" id="2_ifaxv"]
+
+[node name="GoldenFreddyJumpscare" type="Node2D" unique_id=1034014002]
+script = ExtResource("1_ifaxv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=401232729]
+texture = ExtResource("1_10t6c")
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1391943775]
+stream = ExtResource("2_ifaxv")
+autoplay = true
+
+[node name="Timer" type="Timer" parent="." unique_id=2056860176]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

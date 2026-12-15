@@ -133,7 +133,6 @@ var twitch_random: int = 0
 signal foxy_run_finished
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.bonnie.location_changed.connect(_on_animatronic_location_changed)
 	Global.chica.location_changed.connect(_on_animatronic_location_changed)
@@ -144,7 +143,6 @@ func _ready() -> void:
 	cut_feed_snd.volume_linear = 0.0
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	update_camera(delta)
 	
@@ -182,6 +180,14 @@ func _process(delta: float) -> void:
 			feed_sprite.frame = WestHallCornerFrames.BONNIE_2
 		else:
 			feed_sprite.frame = WestHallCornerFrames.BONNIE_3
+	
+	elif current_feed == Global.Location.WEST_HALL_CORNER \
+	and Global.bonnie.current_location != Global.Location.WEST_HALL_CORNER \
+	and Global.golden_freddy_primed \
+	and not Global.golden_freddy_seen:
+		feed_sprite.frame = WestHallCornerFrames.NONE_GOLDEN_FREDDY
+		Global.golden_freddy_seen = true
+		$Sound/GoldenFreddyLaugh.play()
 	
 	elif current_feed == Global.Location.EAST_HALL_CORNER \
 	and Global.chica.current_location == Global.Location.EAST_HALL_CORNER \
@@ -446,8 +452,8 @@ func _on_visibility_changed() -> void:
 		cam_whir_snd.volume_linear = 1.0
 		cut_feed_snd.volume_linear = 1.0
 	else:
-		cam_whir_snd.volume_linear = 0.0
-		cut_feed_snd.volume_linear = 0.0
+		if cam_whir_snd != null: cam_whir_snd.volume_linear = 0.0
+		if cut_feed_snd != null: cut_feed_snd.volume_linear = 0.0
 
 
 func _on_feed_sprite_animation_finished() -> void:

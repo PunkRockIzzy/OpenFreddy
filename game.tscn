@@ -273,6 +273,13 @@ autostart = true
 wait_time = 0.1
 autostart = true
 
+[node name="GoldenFreddyInterval" type="Timer" parent="." unique_id=1309573577]
+autostart = true
+
+[node name="GoldenFreddyDeathTimer" type="Timer" parent="." unique_id=1864259571]
+wait_time = 5.0
+one_shot = true
+
 [node name="Sound" type="Node" parent="." unique_id=1601337921]
 
 [node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
@@ -390,6 +397,8 @@ panning_strength = 2.0
 [connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
 [connection signal="timeout" from="BonnieVoiceInterval" to="." method="_on_bonnie_voice_interval_timeout"]
 [connection signal="timeout" from="ChicaVoiceInterval" to="." method="_on_chica_voice_interval_timeout"]
+[connection signal="timeout" from="GoldenFreddyInterval" to="." method="_on_golden_freddy_interval_timeout"]
+[connection signal="timeout" from="GoldenFreddyDeathTimer" to="." method="_on_golden_freddy_death_timer_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
 
 [editable path="FreddyJumpscare"]

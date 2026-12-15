@@ -79,6 +79,7 @@ signal scott_is_finished
 signal power_ran_out
 signal freddy_power_out_appear
 signal freddy_power_out_musicbox_done
+signal golden_freddy_got_you
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -97,7 +98,8 @@ func _process(delta: float) -> void:
 		power_down = true
 		power_ran_out.emit()
 	
-	#
+	# Looking at the kitchen on cams makes Chica and Freddy's
+	# kitchen sounds louder
 	if camera_view_active and camera_view.current_feed == Global.Location.KITCHEN:
 		kitchen_snd.volume_linear = 1.0
 		kitchen_snd.panning_strength = 0.0
@@ -151,7 +153,7 @@ func _process(delta: float) -> void:
 	
 	if Global.freddy.camera_stall_time > 0.0:
 		Global.freddy.camera_stall_time -= delta
-
+	
 	if Input.is_action_pressed("Dev Cheat Activate 1"):
 		if Input.is_action_pressed("Dev Cheat Activate 2"):
 			if Input.is_action_just_pressed("Dev Cheat Skip Night"):
@@ -222,6 +224,10 @@ func init_game() -> void:
 	Global.chica.current_location = Global.Location.SHOW_STAGE
 	Global.freddy.current_location = Global.Location.SHOW_STAGE
 	Global.foxy.current_state = Foxy.State.HIDING
+	
+	Global.golden_freddy_primed = true
+	Global.golden_freddy_seen = false
+	Global.golden_freddy_appeared = false
 	
 	# Reset Freddy + Foxy camera stall time
 	Global.freddy.camera_stall_time = 0.0
@@ -605,8 +611,22 @@ func _on_foxy_state_changed(state: Foxy.State) -> void:
 func _on_camera_view_visibility_changed() -> void:
 	if camera_view.visible:
 		fan_snd.volume_db -= FAN_VOLUME_OFFSET
+		
+		if Global.golden_freddy_appeared:
+			Global.golden_freddy_primed = false
+			Global.golden_freddy_seen = false
+			Global.golden_freddy_appeared = false
+			
+			$Office/GoldenFreddy.hide()
+			$GoldenFreddyDeathTimer.stop()
 	else:
 		fan_snd.volume_db += FAN_VOLUME_OFFSET
+		
+		if Global.golden_freddy_seen and not Global.golden_freddy_appeared:
+			$Office/GoldenFreddy.show()
+			$GoldenFreddyDeathTimer.start()
+			Global.golden_freddy_appeared = true
+			hallucination_active = true
 
 
 func _on_power_drain_interval_timeout() -> void:
@@ -833,3 +853,12 @@ func _on_chica_voice_interval_timeout() -> void:
 
 func _on_input_device_changed() -> void:
 	update_glyphs()
+
+
+func _on_golden_freddy_interval_timeout() -> void:
+	if randi_range(1, 34464) == 1:
+		Global.golden_freddy_primed = true
+
+
+func _on_golden_freddy_death_timer_timeout() -> void:
+	golden_freddy_got_you.emit()

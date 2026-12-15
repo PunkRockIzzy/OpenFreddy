@@ -110,6 +110,7 @@
 [ext_resource type="Texture2D" uid="uid://cb510wffn0wsj" path="res://Art/Camera View/7 Restrooms/Chica2.png" id="74_nndsh"]
 [ext_resource type="Texture2D" uid="uid://dks4kuvh580xw" path="res://Art/Camera View/7 Restrooms/Freddy.png" id="75_0wpbn"]
 [ext_resource type="AudioStream" uid="uid://bbuci5d4w5rpq" path="res://Sound/run.wav" id="89_djw4p"]
+[ext_resource type="AudioStream" uid="uid://bjfodc8ysuhn7" path="res://Sound/Laugh_Giggle_Girl_1.wav" id="111_2m0jm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
 animations = [{
@@ -572,6 +573,9 @@ stream = ExtResource("47_fbfh1")
 
 [node name="FoxyRun" type="AudioStreamPlayer" parent="Sound" unique_id=1689904615]
 stream = ExtResource("89_djw4p")
+
+[node name="GoldenFreddyLaugh" type="AudioStreamPlayer" parent="Sound" unique_id=1559327824]
+stream = ExtResource("111_2m0jm")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="animation_finished" from="FeedSprite" to="." method="_on_feed_sprite_animation_finished"]

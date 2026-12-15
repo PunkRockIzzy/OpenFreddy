@@ -74,6 +74,10 @@ var chica: Chica = Chica.new()
 var foxy: Foxy = Foxy.new()
 var freddy: Freddy = Freddy.new()
 
+var golden_freddy_primed: bool = false		## True when GF poster can appear in W Hall Corner.
+var golden_freddy_seen: bool = false		## True when player has seen GF poster.
+var golden_freddy_appeared: bool = false	## True when GF sprite was made visible in Office.
+
 signal input_device_changed
 
 
