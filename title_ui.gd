@@ -41,15 +41,11 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Global.show_controller_guides \
-	and Global.current_input_device != Global.InputDevice.KBM:
-		if not $ControllerGuide.visible:
-			$ControllerGuide.show()
-	else:
-		if $ControllerGuide.visible:
-			$ControllerGuide.hide()
-		
-	
+	# This has to run on the first frame and not during _ready.
+	# For some reason if you focus the new game button during
+	# _ready, and the player presses Confirm to skip the warning
+	# screen, the new game button is instantly selected.
+	# Hopefully I can eventually figure out a workaround.
 	if Global.current_input_device != Global.InputDevice.KBM:
 		if not grabbed_focus:
 			new_game_button.grab_focus()
@@ -57,59 +53,15 @@ func _process(_delta: float) -> void:
 	else:
 		grabbed_focus = false
 	
-	if Input.is_action_just_pressed("ui_cancel"):
-		if get_focused_descendant($Settings) != null:
-			$Settings.hide()
-			new_game_button.grab_focus()
+	update_controller_guide_visibility()
 	
-	if Input.is_action_pressed("Dev Cheat Activate 1") \
-	and Input.is_action_pressed("Dev Cheat Activate 2"):
-		if Input.is_action_just_pressed("Dev Cheat Unlock Night Six"):
-			Global.highest_night = 5
-			night_six_button.show()
-			$Stars/NightFive.show()
-		elif Input.is_action_just_pressed("Dev Cheat Unlock Custom Night"):
-			Global.highest_night = 6
-			custom_night_button.show()
-			$Stars/NightSix.show()
+	update_settings()
 	
-	$SettingsToggleButton.button_pressed = settings_panel_container.visible
-	
-	if not settings_panel_container.visible:
-		return
-	
-	$Settings/MarginContainer/MenuOptions/VolumeSlider/Slider.value = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
-	$Settings/MarginContainer/MenuOptions/VolumeSlider/Counter.text = \
-	str(int(roundf(AudioServer.get_bus_volume_linear(master_bus_index) * 100.0)))
-	
-	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Slider.value = float(Engine.max_fps)
-	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Counter.text = str(Engine.max_fps)
-	
-	$Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton.button_pressed = DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
-	if DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED:
-		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "Off"
-	else:
-		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "On"
-	
-	var window = get_window()
-	
-	if window.mode == Window.MODE_FULLSCREEN:
-		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = true
-		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "On"
-	else:
-		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = false
-		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "Off"
-	
-	if Global.show_controller_guides:
-		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = true
-		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "On"
-	else:
-		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = false
-		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "Off"
-	
-	$Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton.selected = window.canvas_item_default_texture_filter
+	update_dev_cheat_input()
 
 
+## Returns the descendant of the provided Control node that has UI focus.
+## If no descendants have UI focus, returns null.
 func get_focused_descendant(control: Control) -> Control:
 	for child in control.get_children():
 		if child is Control:
@@ -122,7 +74,63 @@ func get_focused_descendant(control: Control) -> Control:
 	
 	return null
 
+## Synchronizes the state of the settings widgets with the variables they control.
+func update_settings() -> void:
+	$SettingsToggleButton.button_pressed = settings_panel_container.visible
+	
+	# Close settings and set focus on game menu when cancel button pressed
+	if Input.is_action_just_pressed("ui_cancel"):
+		if get_focused_descendant($Settings) != null:
+			$Settings.hide()
+			new_game_button.grab_focus()
+	
+	if not settings_panel_container.visible:
+		return
+	
+	# Update volume option + text
+	$Settings/MarginContainer/MenuOptions/VolumeSlider/Slider.value = \
+	AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
+	
+	$Settings/MarginContainer/MenuOptions/VolumeSlider/Counter.text = \
+	str(int(roundf(AudioServer.get_bus_volume_linear(master_bus_index) * 100.0)))
+	
+	# Update FPS limit option + text
+	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Slider.value = \
+	float(Engine.max_fps)
+	
+	$Settings/MarginContainer/MenuOptions/FPSLimitSlider/Counter.text = \
+	str(Engine.max_fps)
+	
+	# Update VSync option + text
+	$Settings/MarginContainer/MenuOptions/VSyncToggle/CheckButton.button_pressed = DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED:
+		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "Off"
+	else:
+		$Settings/MarginContainer/MenuOptions/VSyncToggle/State.text = "On"
+	
+	var window = get_window()
+	
+	# Update fullscreen option + text
+	if window.mode == Window.MODE_FULLSCREEN:
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = true
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "On"
+	else:
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/CheckButton.button_pressed = false
+		$Settings/MarginContainer/MenuOptions/FullscreenToggle/State.text = "Off"
+	
+	# Update show controller guides option + text
+	if Global.show_controller_guides:
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = true
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "On"
+	else:
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/CheckButton.button_pressed = false
+		$Settings/MarginContainer/MenuOptions/ShowControllerGuides/State.text = "Off"
+	
+	# Update texture filter option + text
+	$Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton.selected = window.canvas_item_default_texture_filter
 
+
+## Sets the textures of controller guides to match the currently used controller.
 func update_glyphs() -> void:
 	match Global.current_input_device:
 		Global.InputDevice.PAD_DUALSHOCK:
@@ -134,6 +142,31 @@ func update_glyphs() -> void:
 			$ControllerGuide/Confirm/TextureRect.texture = Global.XBOX_GLYPHS["a"]
 			$ControllerGuide/Navigate/HBoxContainer/TextureRect.texture = Global.XBOX_GLYPHS["dpad"]
 			$ControllerGuide/Navigate/HBoxContainer/TextureRect2.texture = Global.XBOX_GLYPHS["left_stick"]
+
+
+## Checks input actions related to dev cheats.
+func update_dev_cheat_input() -> void:
+	if Input.is_action_pressed("Dev Cheat Activate 1") \
+	and Input.is_action_pressed("Dev Cheat Activate 2"):
+		if Input.is_action_just_pressed("Dev Cheat Unlock Night Six"):
+			Global.highest_night = 5
+			night_six_button.show()
+			$Stars/NightFive.show()
+		elif Input.is_action_just_pressed("Dev Cheat Unlock Custom Night"):
+			Global.highest_night = 6
+			custom_night_button.show()
+			$Stars/NightSix.show()
+
+
+## Sets the visibility of controller guides depending on settings and user peripheral.
+func update_controller_guide_visibility() -> void:
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $ControllerGuide.visible:
+			$ControllerGuide.show()
+	else:
+		if $ControllerGuide.visible:
+			$ControllerGuide.hide()
 
 
 func _on_new_game_button_mouse_entered() -> void:
