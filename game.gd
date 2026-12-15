@@ -86,14 +86,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Global.show_controller_guides \
-	and Global.current_input_device != Global.InputDevice.KBM:
-		if not $Office/ControllerGlyphs.visible:
-			$Office/ControllerGlyphs.show()
-	else:
-		if $Office/ControllerGlyphs.visible:
-			$Office/ControllerGlyphs.hide()
-	
 	update_power_usage()
 	game_hud.update_usage_meter(power_usage)
 	game_hud.update_power_left_counter()
@@ -202,6 +194,14 @@ func _process(delta: float) -> void:
 			elif Input.is_action_just_pressed("Dev Cheat Freddy Power Out Jumpscare"):
 				freddy_power_out_jumpscare.show()
 				_on_jumpscare_delay_timeout(freddy_power_out_jumpscare)
+	
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.show()
+	else:
+		if $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.hide()
 
 
 func _physics_process(delta: float) -> void:
