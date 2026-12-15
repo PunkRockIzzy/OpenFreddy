@@ -198,10 +198,14 @@ func change_camera(location: Global.Location) -> void:
 	current_feed = location
 
 
+## Sets camera feed animation and frame to match selected feed and game state
 func update_feed() -> void:
+	# If the feed was just cut, wait for the static to end before updating
 	if not cut_feed_timer.is_stopped():
 		await cut_feed_timer.timeout
 	
+	# If we're not in the kitchen, make the feed sprite visible, hide the
+	# audio only message, and set the animation and frame.
 	if current_feed != Global.Location.KITCHEN:
 		feed_sprite.show()
 		audio_only.hide()
@@ -209,11 +213,13 @@ func update_feed() -> void:
 		
 		feed_sprite.animation = CAM_FEED_ANIMS[current_feed]
 		feed_sprite.frame = get_feed_frame()
+	# Otherwise, hide the feed sprite and show the audio only message.
 	else:
 		feed_sprite.hide()
 		audio_only.show()
 		audio_only_blink_interval.start()
 	
+	# If the feed is updated and Freddy is in the current room, stun him
 	if visible \
 	and current_feed == Global.freddy.current_location \
 	and Global.freddy.current_location != Global.Location.EAST_HALL_CORNER \
@@ -222,6 +228,8 @@ func update_feed() -> void:
 		Freddy.STALL_TIMES[Global.freddy.ai_level]
 
 
+## Returns the correct animation frame index for
+## the current state of the watched room.
 func get_feed_frame() -> int:
 	var bonnie_loc: Global.Location = Global.bonnie.current_location
 	var chica_loc: Global.Location = Global.chica.current_location
@@ -341,6 +349,7 @@ func get_feed_frame() -> int:
 	return 0
 
 
+## Camera's automatic panning logic.
 func update_camera(delta: float) -> void:
 	if cam_dir == 0.0:
 		return
@@ -359,6 +368,8 @@ func update_camera(delta: float) -> void:
 		camera_pan_interval.start()
 
 
+## Called when an animatronic moves to or from the room you're watching.
+## Hides the feed sprite and does some glitch effects.
 func cut_feed() -> void:
 	if not visible:
 		return
@@ -435,8 +446,8 @@ func _on_visibility_changed() -> void:
 		cam_whir_snd.volume_linear = 1.0
 		cut_feed_snd.volume_linear = 1.0
 	else:
-		if cam_whir_snd != null: cam_whir_snd.volume_linear = 0.0
-		if cut_feed_snd != null: cut_feed_snd.volume_linear = 0.0
+		cam_whir_snd.volume_linear = 0.0
+		cut_feed_snd.volume_linear = 0.0
 
 
 func _on_feed_sprite_animation_finished() -> void:
