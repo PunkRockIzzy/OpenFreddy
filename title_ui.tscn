@@ -8,7 +8,7 @@
 [ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="5_5cejk"]
 [ext_resource type="StyleBox" uid="uid://bsrjptaw0jgdb" path="res://style_box_slider.tres" id="5_68a2k"]
 [ext_resource type="LabelSettings" uid="uid://bo2mvtfjw8ehf" path="res://label_settings_title_star.tres" id="5_yktg2"]
-[ext_resource type="Texture2D" uid="uid://dlcawkcir88g0" path="res://Controller Glyphs/DS4/DPadNone.svg" id="7_rud4b"]
+[ext_resource type="Texture2D" uid="uid://dlcawkcir88g0" path="res://Controller Glyphs/DS4/DPad.svg" id="8_r6vac"]
 [ext_resource type="Texture2D" uid="uid://chamiv2fa2iri" path="res://Controller Glyphs/DS4/Cross.svg" id="8_twxex"]
 [ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="9_5cejk"]
 [ext_resource type="Texture2D" uid="uid://cqwgd33siyua2" path="res://Controller Glyphs/DS4/LeftStick.svg" id="9_twxex"]
@@ -352,7 +352,7 @@ texture_filter = 2
 custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("7_rud4b")
+texture = ExtResource("8_r6vac")
 stretch_mode = 5
 
 [node name="TextureRect2" type="TextureRect" parent="ControllerGuide/Navigate/HBoxContainer" unique_id=116257562]

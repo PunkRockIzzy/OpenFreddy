@@ -208,6 +208,9 @@ func init_game() -> void:
 	Global.chica.location_changed.connect(_on_chica_location_changed)
 	Global.freddy.location_changed.connect(_on_freddy_location_changed)
 	Global.foxy.state_changed.connect(_on_foxy_state_changed)
+	
+	update_glyphs()
+	Global.input_device_changed.connect(_on_input_device_changed)
 
 	if Global.night_number < 7:
 		Global.bonnie.ai_level = Bonnie.AI_LEVELS[Global.night_number - 1]
@@ -271,6 +274,25 @@ func update_power_usage() -> void:
 		power_usage += 1
 	if camera_view.visible:
 		power_usage += 1
+
+
+func update_glyphs() -> void:
+	match Global.current_input_device:
+		Global.InputDevice.PAD_DUALSHOCK:
+			var glyphs := Global.DS4_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["l1"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["l2"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["r1"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["r2"]
+		
+		_:
+			var glyphs := Global.XBOX_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["lb"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["lt"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["rb"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["rt"]
 
 
 func show_camera_view() -> void:
@@ -778,3 +800,7 @@ func _on_chica_voice_interval_timeout() -> void:
 	
 	chica_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.2)
 	chica_voice_snd.panning_strength = 0.0
+
+
+func _on_input_device_changed() -> void:
+	update_glyphs()

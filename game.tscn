@@ -265,10 +265,6 @@ wait_time = 2.0
 [node name="HallucinationCheckInterval" type="Timer" parent="." unique_id=2049969031]
 autostart = true
 
-[node name="TwitchInterval" type="Timer" parent="." unique_id=1373867630]
-wait_time = 0.05
-autostart = true
-
 [node name="BonnieVoiceInterval" type="Timer" parent="." unique_id=1756422767]
 wait_time = 0.1
 autostart = true
@@ -392,7 +388,6 @@ panning_strength = 2.0
 [connection signal="timeout" from="FreddyPowerOutMusicBoxTimer" to="." method="_on_freddy_power_out_music_box_timer_timeout"]
 [connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
 [connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
-[connection signal="timeout" from="TwitchInterval" to="." method="_on_twitch_interval_timeout"]
 [connection signal="timeout" from="BonnieVoiceInterval" to="." method="_on_bonnie_voice_interval_timeout"]
 [connection signal="timeout" from="ChicaVoiceInterval" to="." method="_on_chica_voice_interval_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]

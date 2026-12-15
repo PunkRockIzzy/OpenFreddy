@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlcawkcir88g0"
-path="res://.godot/imported/DPadNone.svg-9f808361d1da24f6a732099c00a7ecf8.ctex"
+uid="uid://12sfiqqcri6f"
+path="res://.godot/imported/LT.svg-2786c148ff95a86e7b81c19ad9d63e51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Controller Glyphs/DS4/DPadNone.svg"
-dest_files=["res://.godot/imported/DPadNone.svg-9f808361d1da24f6a732099c00a7ecf8.ctex"]
+source_file="res://Controller Glyphs/Xbox/LT.svg"
+dest_files=["res://.godot/imported/LT.svg-2786c148ff95a86e7b81c19ad9d63e51.ctex"]
 
 [params]
 

@@ -35,6 +35,9 @@ func _ready() -> void:
 	
 	if Global.beat_max_mode:
 		$Stars/MaxMode.show()
+	
+	update_glyphs()
+	Global.input_device_changed.connect(_on_input_device_changed)
 
 
 func _process(_delta: float) -> void:
@@ -118,6 +121,19 @@ func get_focused_descendant(control: Control) -> Control:
 				return focused
 	
 	return null
+
+
+func update_glyphs() -> void:
+	match Global.current_input_device:
+		Global.InputDevice.PAD_DUALSHOCK:
+			$ControllerGuide/Confirm/TextureRect.texture = Global.DS4_GLYPHS["cross"]
+			$ControllerGuide/Navigate/HBoxContainer/TextureRect.texture = Global.DS4_GLYPHS["dpad"]
+			$ControllerGuide/Navigate/HBoxContainer/TextureRect2.texture = Global.DS4_GLYPHS["left_stick"]
+		
+		_:
+			$ControllerGuide/Confirm/TextureRect.texture = Global.XBOX_GLYPHS["a"]
+			$ControllerGuide/Navigate/HBoxContainer/TextureRect.texture = Global.XBOX_GLYPHS["dpad"]
+			$ControllerGuide/Navigate/HBoxContainer/TextureRect2.texture = Global.XBOX_GLYPHS["left_stick"]
 
 
 func _on_new_game_button_mouse_entered() -> void:
@@ -231,8 +247,12 @@ func _on_confirm_dialog_confirmed() -> void:
 	save_data.delete_data()
 	save_data.load_game()
 	save_data.queue_free()
-
+	
 	deleted_save.emit()
+
+
+func _on_input_device_changed() -> void:
+	update_glyphs()
 
 
 func _on_confirm_dialog_canceled() -> void:

@@ -1,5 +1,33 @@
 extends Node
 
+const DS4_GLYPHS: Dictionary[StringName, Texture2D] = {
+	"cross": preload("res://Controller Glyphs/DS4/Cross.svg"),
+	"circle": preload("res://Controller Glyphs/DS4/Circle.svg"),
+	"square": preload("res://Controller Glyphs/DS4/Square.svg"),
+	"triangle": preload("res://Controller Glyphs/DS4/Triangle.svg"),
+	"dpad": preload("res://Controller Glyphs/DS4/DPad.svg"),
+	"left_stick": preload("res://Controller Glyphs/DS4/LeftStick.svg"),
+	"right_stick": preload("res://Controller Glyphs/DS4/RightStick.svg"),
+	"l1": preload("res://Controller Glyphs/DS4/L1.svg"),
+	"l2": preload("res://Controller Glyphs/DS4/L2.svg"),
+	"r1": preload("res://Controller Glyphs/DS4/R1.svg"),
+	"r2": preload("res://Controller Glyphs/DS4/R2.svg")
+}
+
+const XBOX_GLYPHS: Dictionary[StringName, Texture2D] = {
+	"a": preload("res://Controller Glyphs/Xbox/A.svg"),
+	"b": preload("res://Controller Glyphs/Xbox/B.svg"),
+	"x": preload("res://Controller Glyphs/Xbox/X.svg"),
+	"y": preload("res://Controller Glyphs/Xbox/Y.svg"),
+	"dpad": preload("res://Controller Glyphs/Xbox/DPad.svg"),
+	"left_stick": preload("res://Controller Glyphs/Xbox/LeftStick.svg"),
+	"right_stick": preload("res://Controller Glyphs/Xbox/RightStick.svg"),
+	"lb": preload("res://Controller Glyphs/Xbox/LB.svg"),
+	"lt": preload("res://Controller Glyphs/Xbox/LT.svg"),
+	"rb": preload("res://Controller Glyphs/Xbox/RB.svg"),
+	"rt": preload("res://Controller Glyphs/Xbox/RT.svg")
+}
+
 enum Location {
 	SHOW_STAGE,
 	DINING_AREA,
@@ -65,7 +93,7 @@ func _input(event: InputEvent) -> void:
 		
 		if "playstation" in joypad_name or "ps" in joypad_name or "dualshock" in joypad_name or "dualsense" in joypad_name:
 			Global.current_input_device = Global.InputDevice.PAD_DUALSHOCK
-		elif "xbox" in joypad_name:
+		elif "xbox" in joypad_name or "xinput" in joypad_name:
 			Global.current_input_device = Global.InputDevice.PAD_XBOX
 		elif "nintendo" in joypad_name:
 			Global.current_input_device = Global.InputDevice.PAD_NINTENDO
