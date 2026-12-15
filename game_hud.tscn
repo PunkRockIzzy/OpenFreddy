@@ -218,6 +218,7 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Move Camera"
+label_settings = ExtResource("39_ulh0b")
 
 [connection signal="mouse_entered" from="MonitorFlipper" to="." method="_on_monitor_flipper_mouse_entered"]
 [connection signal="mouse_entered" from="ReenableMonitorFlipper" to="." method="_on_reenable_monitor_flipper_mouse_entered"]
