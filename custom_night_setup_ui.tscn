@@ -15,16 +15,6 @@
 [ext_resource type="FontFile" uid="uid://bf58k5fh3uh8g" path="res://Font/consolas_bold.ttf" id="18_wy30v"]
 [ext_resource type="StyleBox" uid="uid://cwa38dbimrak1" path="res://style_box_custom_night_ready_button.tres" id="22_wy30v"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgvwy"]
-content_margin_left = 8.0
-content_margin_right = 8.0
-bg_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(1, 1, 1, 1)
-
 [sub_resource type="Animation" id="Animation_58vs6"]
 length = 0.001
 tracks/0/type = "value"
@@ -490,7 +480,7 @@ theme_override_fonts/font = ExtResource("12_nu1or")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = ExtResource("22_wy30v")
 theme_override_styles/pressed = ExtResource("22_wy30v")
-theme_override_styles/hover = SubResource("StyleBoxFlat_bgvwy")
+theme_override_styles/hover = ExtResource("22_wy30v")
 theme_override_styles/disabled = ExtResource("22_wy30v")
 theme_override_styles/focus = ExtResource("14_i1t3i")
 text = "< BACK"
