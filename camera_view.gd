@@ -53,6 +53,8 @@ enum WestHallFrames {
 enum WestHallCornerFrames {
 	NONE = 0,
 	BONNIE_1,
+	BONNIE_2,
+	BONNIE_3
 }
 
 enum SupplyClosetFrames {
@@ -118,6 +120,8 @@ var randomness: int = 0
 
 var foxy_run_played: bool = false
 
+var twitch_random: int = 0
+
 signal foxy_run_finished
 
 
@@ -160,6 +164,16 @@ func _process(delta: float) -> void:
 			west_hall_flicker_length -= delta
 		else:
 			feed_sprite.frame = get_feed_frame()
+	
+	elif current_feed == Global.Location.WEST_HALL_CORNER \
+	and Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER \
+	and Global.night_number >= 4:
+		if twitch_random < 25:
+			feed_sprite.frame = get_feed_frame()
+		elif twitch_random < 29:
+			feed_sprite.frame = WestHallCornerFrames.BONNIE_2
+		else:
+			feed_sprite.frame = WestHallCornerFrames.BONNIE_3
 
 
 func change_camera(location: Global.Location) -> void:
@@ -401,3 +415,7 @@ func _on_foxy_run_anim_animation_finished() -> void:
 	foxy_run_anim.hide()
 	foxy_run_played = true
 	foxy_run_finished.emit()
+
+
+func _on_twitch_interval_timeout() -> void:
+	twitch_random = randi_range(1, 30)

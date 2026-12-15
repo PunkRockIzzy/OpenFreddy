@@ -49,6 +49,8 @@
 [ext_resource type="Texture2D" uid="uid://ckorhtoxqjam6" path="res://Art/Camera View/4B East Hall Corner/Chica1.png" id="23_77cj8"]
 [ext_resource type="Texture2D" uid="uid://b08eeicxqn128" path="res://Art/Camera View/5 Backstage/BonnieCreepy.png" id="23_kduo4"]
 [ext_resource type="Texture2D" uid="uid://qw7fb0ik6may" path="res://Art/Camera View/2A West Hall/Foxy Run/5.png" id="24_bbo8p"]
+[ext_resource type="Texture2D" uid="uid://dppytndfkhj53" path="res://Art/Camera View/2B West Hall Corner/Bonnie2.png" id="24_mx8sh"]
+[ext_resource type="Texture2D" uid="uid://c58h2abaaujjt" path="res://Art/Camera View/2B West Hall Corner/Bonnie3.png" id="25_1hfog"]
 [ext_resource type="Texture2D" uid="uid://m8060qofiahs" path="res://Art/Camera View/2A West Hall/Foxy Run/6.png" id="25_wqypy"]
 [ext_resource type="Texture2D" uid="uid://du58msqhjf1pv" path="res://Art/Camera View/2A West Hall/Foxy Run/7.png" id="26_caotu"]
 [ext_resource type="Texture2D" uid="uid://ovp45ypit8xn" path="res://Art/Camera View/2A West Hall/Foxy Run/8.png" id="27_0bp6a"]
@@ -189,6 +191,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("16_fbfh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_mx8sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_1hfog")
 }],
 "loop": 0,
 "name": &"2b",
@@ -459,7 +467,7 @@ script = ExtResource("1_5bfdc")
 
 [node name="FeedSprite" type="AnimatedSprite2D" parent="." unique_id=379633754]
 sprite_frames = SubResource("SpriteFrames_34qc1")
-animation = &"1a"
+animation = &"2b"
 autoplay = "1a"
 
 [node name="FoxyRunAnim" type="AnimatedSprite2D" parent="." unique_id=555531654]
@@ -515,6 +523,10 @@ autostart = true
 wait_time = 5.0
 one_shot = true
 
+[node name="TwitchInterval" type="Timer" parent="." unique_id=108238723]
+wait_time = 0.05
+autostart = true
+
 [node name="Sound" type="Node" parent="." unique_id=74076520]
 
 [node name="Blip" type="AudioStreamPlayer" parent="Sound" unique_id=470562018]
@@ -539,3 +551,4 @@ stream = ExtResource("89_djw4p")
 [connection signal="timeout" from="AudioOnlyBlinkInterval" to="." method="_on_audio_only_blink_interval_timeout"]
 [connection signal="timeout" from="StaticAlphaInterval" to="." method="_on_static_alpha_interval_timeout"]
 [connection signal="timeout" from="CutFeedTimer" to="." method="_on_cut_feed_timer_timeout"]
+[connection signal="timeout" from="TwitchInterval" to="." method="_on_twitch_interval_timeout"]

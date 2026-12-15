@@ -54,9 +54,8 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var power_down_snd: AudioStreamPlayer = $Sound/PowerDown
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
-@onready var bonnie_whisper_snd: AudioStreamPlayer2D = $Sound/BonnieWhispers
-@onready var chica_whisper_snd: AudioStreamPlayer2D = $Sound/ChicaWhispers
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
+@onready var animatronic_voice_snd: AudioStreamPlayer = $Sound/AnimatronicVoice
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -141,27 +140,16 @@ func _process(delta: float) -> void:
 	
 	if Global.night_number > 3:
 		if Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER:
-			if not bonnie_whisper_snd.playing:
-				bonnie_whisper_snd.play()
-			
-			if camera_view.current_feed == Global.Location.WEST_HALL_CORNER:
-				bonnie_whisper_snd.panning_strength = 0.0
+			if camera_view_active \
+			and camera_view.current_feed == Global.Location.WEST_HALL_CORNER:
+				if not animatronic_voice_snd.playing:
+					animatronic_voice_snd.play()
 			else:
-				bonnie_whisper_snd.panning_strength = 2.0
-		else:
-			bonnie_whisper_snd.stop()
-		
+				if animatronic_voice_snd.playing:
+					animatronic_voice_snd.stop()
 		
 		if Global.chica.current_location == Global.Location.EAST_HALL_CORNER:
-			if not chica_whisper_snd.playing:
-				chica_whisper_snd.play()
-			
-			if camera_view.current_feed == Global.Location.EAST_HALL_CORNER:
-				chica_whisper_snd.panning_strength = 0.0
-			else:
-				chica_whisper_snd.panning_strength = 2.0
-		else:
-			chica_whisper_snd.stop()
+			pass
 	
 	if Global.foxy.camera_stall_time > 0.0:
 		Global.foxy.camera_stall_time -= delta

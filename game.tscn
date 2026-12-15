@@ -266,6 +266,10 @@ wait_time = 2.0
 [node name="HallucinationCheckInterval" type="Timer" parent="." unique_id=2049969031]
 autostart = true
 
+[node name="TwitchInterval" type="Timer" parent="." unique_id=1373867630]
+wait_time = 0.05
+autostart = true
+
 [node name="Sound" type="Node" parent="." unique_id=1601337921]
 
 [node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
@@ -300,6 +304,9 @@ stream = ExtResource("44_87ddb")
 autoplay = true
 
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
+stream = ExtResource("49_v33yl")
+
+[node name="AnimatronicVoice" type="AudioStreamPlayer" parent="Sound" unique_id=1495630001]
 stream = ExtResource("49_v33yl")
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
@@ -378,6 +385,7 @@ panning_strength = 2.0
 [connection signal="timeout" from="FreddyPowerOutMusicBoxTimer" to="." method="_on_freddy_power_out_music_box_timer_timeout"]
 [connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
 [connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
+[connection signal="timeout" from="TwitchInterval" to="." method="_on_twitch_interval_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
 
 [editable path="FreddyJumpscare"]
