@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://de8gp0k6a6yjc" path="res://Art/Office/Buttons/Right/Door.png" id="9_knsl5"]
 [ext_resource type="Texture2D" uid="uid://clx67qesdb6u0" path="res://Art/Office/Buttons/Right/Light.png" id="10_s0aar"]
 [ext_resource type="Texture2D" uid="uid://dw5os07bolxco" path="res://Art/Office/Buttons/Right/Both.png" id="11_gxl1f"]
+[ext_resource type="Texture2D" uid="uid://btjc1iw044l46" path="res://Art/Office/GoldenFreddy.png" id="12_c3g7g"]
 [ext_resource type="Texture2D" uid="uid://brj88rqst850w" path="res://Art/Office/Door/Left/0.png" id="15_6jtqa"]
 [ext_resource type="Texture2D" uid="uid://8exl4w863ass" path="res://Art/Office/Door/Left/1.png" id="16_nl0r1"]
 [ext_resource type="Texture2D" uid="uid://1y6v2i0tl5ub" path="res://Art/Office/Door/Left/2.png" id="17_26ul0"]
@@ -116,72 +117,10 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_mkmg8")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"default",
-"speed": 30.0
+"speed": 60.0
 }]
-
-[sub_resource type="Animation" id="Animation_f2u8t"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(49, 41)]
-}
-
-[sub_resource type="Animation" id="Animation_0td1f"]
-resource_name = "fan"
-length = 0.0999
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033289906, 0.06666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [0, 1, 2]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033289906),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(49, 41), Vector2(48.5, 41)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6rmj5"]
-_data = {
-&"RESET": SubResource("Animation_f2u8t"),
-&"fan": SubResource("Animation_0td1f")
-}
 
 [sub_resource type="Animation" id="Animation_c3g7g"]
 length = 0.001
@@ -317,7 +256,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_34qc1"]
-size = Vector2(63, 92.5)
+size = Vector2(79.5, 92.5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4i814"]
 animations = [{
@@ -459,15 +398,20 @@ sprite_frames = SubResource("SpriteFrames_34qc1")
 metadata/_edit_lock_ = true
 
 [node name="Fan" type="AnimatedSprite2D" parent="Sprite" unique_id=1064915919]
-position = Vector2(49, 41)
+position = Vector2(-20, -57)
 sprite_frames = SubResource("SpriteFrames_eu2dt")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite/Fan" unique_id=1000346560]
-libraries/ = SubResource("AnimationLibrary_6rmj5")
-autoplay = &"fan"
+autoplay = "default"
+frame = 1
+frame_progress = 0.99999964
+centered = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=2116503455]
 libraries/ = SubResource("AnimationLibrary_c3g7g")
+
+[node name="GoldenFreddy" type="Sprite2D" parent="." unique_id=972134568]
+visible = false
+position = Vector2(-145, 113)
+texture = ExtResource("12_c3g7g")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=439427842]
 
@@ -484,11 +428,11 @@ position = Vector2(5, -10)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/DoorButton" unique_id=1534824720]
-position = Vector2(1, -9.5)
+position = Vector2(-7.25, -9.5)
 shape = SubResource("RectangleShape2D_34qc1")
 
 [node name="LightButton" type="Area2D" parent="LeftButtons" unique_id=1756328979]
-position = Vector2(4, 114)
+position = Vector2(2, 114)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftButtons/LightButton" unique_id=1111817928]
@@ -502,7 +446,7 @@ script = ExtResource("4_hsito")
 metadata/_edit_lock_ = true
 
 [node name="DoorButton" type="Area2D" parent="RightButtons" unique_id=342142950]
-position = Vector2(-1, -12)
+position = Vector2(4, -12)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/DoorButton" unique_id=1862114996]
@@ -510,7 +454,7 @@ position = Vector2(-2, -4)
 shape = SubResource("RectangleShape2D_34qc1")
 
 [node name="LightButton" type="Area2D" parent="RightButtons" unique_id=1688713516]
-position = Vector2(-3, 109)
+position = Vector2(3, 109)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightButtons/LightButton" unique_id=1459563147]
@@ -529,6 +473,7 @@ offset_left = -640.0
 offset_top = -360.0
 offset_right = -640.0
 offset_bottom = -360.0
+metadata/_edit_lock_ = true
 
 [node name="BoopButton" type="TextureButton" parent="." unique_id=214421601]
 offset_left = -131.0

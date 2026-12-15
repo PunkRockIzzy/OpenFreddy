@@ -4,6 +4,8 @@
 
 **OpenFreddy** is an open-source recreation of Scott Cawthon’s “Five Nights at Freddy’s” in the Godot engine. It attempts to keep gameplay and atmosphere as true to the original game as is possible, while adding customization options and reimplementing Clickteam-exclusive features using the equivalent features in Godot.
 
+**OpenFreddy** is **free and open-source software** under GNU GPL v3.0. This does not extend to Five Nights at Freddy’s, its assets, its characters, or its original game code. Under no circumstances will the sharing of copyrighted media be tolerated in any OpenFreddy community spaces. Discussion involving the acquisition of the assets of Five Nights at Freddy’s without having a legally obtained copy from a legitimate distributor will be met with a ban, no exceptions.
+
 # Features
 
 * Fully playable all the way through Night 7  

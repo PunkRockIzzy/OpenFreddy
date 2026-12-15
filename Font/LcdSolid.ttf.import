@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://crnmvc55fgrjy"
-path="res://.godot/imported/five-nights-at-freddys.otf-4f2791432af8ba21cb424d9f5c5fba77.fontdata"
+uid="uid://b3x4bm22ncx7i"
+path="res://.godot/imported/LcdSolid.ttf-57906d35b09688e4d7e82965fbdd6b56.fontdata"
 
 [deps]
 
-source_file="res://Font/five-nights-at-freddys.otf"
-dest_files=["res://.godot/imported/five-nights-at-freddys.otf-4f2791432af8ba21cb424d9f5c5fba77.fontdata"]
+source_file="res://Font/LcdSolid.ttf"
+dest_files=["res://.godot/imported/LcdSolid.ttf-57906d35b09688e4d7e82965fbdd6b56.fontdata"]
 
 [params]
 
@@ -22,15 +22,21 @@ msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=3
-subpixel_positioning=0
+hinting=4
+subpixel_positioning=4
 keep_rounding_remainders=true
-oversampling=0.0
+oversampling=1.0
 Fallbacks=null
 fallbacks=[]
 Compress=null
 compress=true
-preload=[]
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "New Configuration",
+"size": Vector2i(16, 0),
+&"variation_embolden": 0.0
+}]
 language_support={}
 script_support={}
 opentype_features={}

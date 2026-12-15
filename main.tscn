@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://fqcj6xvit1vm" path="res://the_end.tscn" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://birx1e41stxwx" path="res://the_end_2.tscn" id="10_efxa6"]
 [ext_resource type="PackedScene" uid="uid://dehfl254g4rpc" path="res://the_end_3.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://bsbluqwl2l82o" path="res://golden_freddy_jumpscare.tscn" id="13_ycdy4"]
 
 [node name="Main" type="Node" unique_id=1796739439]
 script = ExtResource("1_ig7tw")
@@ -26,6 +27,7 @@ custom_night_setup_scene = ExtResource("8_5vw27")
 the_end_scene = ExtResource("9_4c57u")
 the_end_2_scene = ExtResource("10_efxa6")
 the_end_3_scene = ExtResource("11_dg77c")
+golden_freddy_jumpscare_scene = ExtResource("13_ycdy4")
 
 [node name="ViewportTexture" type="TextureRect" parent="." unique_id=1371997796]
 visible = false

@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://fiqcndjqx8dy"]
 
 [ext_resource type="Script" uid="uid://bynebxj63ufjc" path="res://warning.gd" id="1_jupec"]
-[ext_resource type="FontFile" uid="uid://bhpskypshjakd" path="res://Font/consolas.ttf" id="2_jupec"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_4n2gt"]
-font = ExtResource("2_jupec")
-font_size = 20
+[ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="2_jupec"]
 
 [sub_resource type="Animation" id="Animation_8hufe"]
 length = 0.001
@@ -53,27 +49,38 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jupec")
 
-[node name="Label" type="Label" parent="." unique_id=2133889175]
-custom_minimum_size = Vector2(465, 124)
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2047826361]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -232.5
-offset_top = -62.0
-offset_right = 232.5
-offset_bottom = 62.0
+offset_left = -44.0
+offset_top = -35.0
+offset_right = 44.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "WARNING!
+theme_override_constants/separation = 16
+alignment = 1
 
-This game contains flashing lights, loud noises, and lots of jumpscares!"
-label_settings = SubResource("LabelSettings_4n2gt")
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1643579463]
+layout_mode = 2
+text = "WARNING!"
+label_settings = ExtResource("2_jupec")
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1268014960]
+custom_minimum_size = Vector2(480, 0)
+custom_maximum_size = Vector2(480, -1)
+layout_mode = 2
+text = "This game contains flashing lights, loud noises, and lots of jumpscares!"
+label_settings = ExtResource("2_jupec")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=682789540]
 libraries/ = SubResource("AnimationLibrary_q1tw2")

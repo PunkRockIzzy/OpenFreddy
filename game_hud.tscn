@@ -7,9 +7,13 @@
 [ext_resource type="LabelSettings" uid="uid://cexn6oat0dsrw" path="res://label_settings_night_number.tres" id="6_a2jrw"]
 [ext_resource type="Texture2D" uid="uid://wtj2xa2k5e83" path="res://Art/Game/UI/Usage Meter/3.png" id="7_wh55g"]
 [ext_resource type="Texture2D" uid="uid://dmljtpd6xgdqw" path="res://Art/Game/UI/Usage Meter/4.png" id="8_gcpjs"]
+[ext_resource type="Texture2D" uid="uid://b43rj3ilryvk2" path="res://Controller Glyphs/DS4/Triangle.svg" id="8_x82ca"]
+[ext_resource type="FontFile" uid="uid://b3x4bm22ncx7i" path="res://Font/LcdSolid.ttf" id="9_jfwq6"]
 [ext_resource type="Texture2D" uid="uid://c038faxrfsb1v" path="res://Art/Game/UI/Usage Meter/5.png" id="9_x82ca"]
+[ext_resource type="LabelSettings" uid="uid://d1aud4gn63neg" path="res://label_settings_power_left_percentage.tres" id="10_ce6hl"]
+[ext_resource type="Texture2D" uid="uid://cp8vwtvsil13m" path="res://Controller Glyphs/DS4/Square.svg" id="13_3uot2"]
+[ext_resource type="Texture2D" uid="uid://bvvty44rq84bl" path="res://Controller Glyphs/DS4/RightStick.svg" id="13_x82ca"]
 [ext_resource type="Texture2D" uid="uid://bn1i2v1bycp2k" path="res://Art/Game/UI/ShutUpScott.png" id="18_3soro"]
-[ext_resource type="LabelSettings" uid="uid://by7n8ab40yrj1" path="res://label_settings_power_left.tres" id="39_ulh0b"]
 [ext_resource type="LabelSettings" uid="uid://e2awp27abj12" path="res://label_settings_time_display.tres" id="44_0gbjs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_og655"]
@@ -17,6 +21,10 @@ size = Vector2(608, 61)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_34qc1"]
 size = Vector2(1280, 539)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ies3b"]
+font = ExtResource("9_jfwq6")
+font_size = 18
 
 [node name="GameHUD" type="Control" unique_id=117128308]
 layout_mode = 3
@@ -42,6 +50,20 @@ texture = ExtResource("1_q4g6c")
 position = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_og655")
 
+[node name="Glyph" type="TextureRect" parent="MonitorFlipper" unique_id=508559779]
+self_modulate = Color(1, 1, 1, 0.3137255)
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 304.0
+offset_top = -24.0
+offset_right = 352.0
+offset_bottom = 24.0
+grow_vertical = 2
+texture = ExtResource("8_x82ca")
+
 [node name="ReenableMonitorFlipper" type="Area2D" parent="." unique_id=35496256]
 visible = false
 
@@ -59,37 +81,37 @@ offset_top = -110.0
 offset_right = 253.0
 offset_bottom = -40.0
 grow_vertical = 0
+alignment = 1
 
 [node name="PowerLeftCounter" type="HBoxContainer" parent="PowerDisplay" unique_id=1058276532]
 layout_mode = 2
+size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 2
-metadata/_edit_group_ = true
 
 [node name="Text" type="Label" parent="PowerDisplay/PowerLeftCounter" unique_id=859296486]
 layout_mode = 2
 text = "Power left:"
-label_settings = ExtResource("39_ulh0b")
+label_settings = SubResource("LabelSettings_ies3b")
 
 [node name="Percent" type="Label" parent="PowerDisplay/PowerLeftCounter" unique_id=896514049]
-custom_minimum_size = Vector2(53, 33)
 layout_mode = 2
 text = "100%"
-label_settings = ExtResource("39_ulh0b")
+label_settings = ExtResource("10_ce6hl")
 
 [node name="UsageMeter" type="HBoxContainer" parent="PowerDisplay" unique_id=415727766]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_constants/separation = 16
 
 [node name="Text" type="Label" parent="PowerDisplay/UsageMeter" unique_id=1470775093]
 layout_mode = 2
 text = "Usage:"
-label_settings = ExtResource("39_ulh0b")
+label_settings = SubResource("LabelSettings_ies3b")
 
 [node name="Meter" type="TextureRect" parent="PowerDisplay/UsageMeter" unique_id=1268499093]
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_position = Vector2(0, -4)
 texture = ExtResource("5_gsa5p")
 stretch_mode = 5
@@ -130,12 +152,11 @@ offset_top = 80.0
 offset_right = -56.0
 offset_bottom = 113.0
 grow_horizontal = 0
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 alignment = 2
 metadata/_edit_group_ = true
 
 [node name="Text" type="Label" parent="NightNumber" unique_id=1350309616]
-custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "Night"
 label_settings = ExtResource("6_a2jrw")
@@ -154,6 +175,54 @@ offset_right = 169.0
 offset_bottom = 80.0
 texture_normal = ExtResource("18_3soro")
 stretch_mode = 3
+
+[node name="Glyph" type="TextureRect" parent="ShutUpScott" unique_id=1370811708]
+self_modulate = Color(1, 1, 1, 0.49803922)
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -24.0
+offset_right = 56.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("13_3uot2")
+stretch_mode = 5
+
+[node name="ControllerCameraHint" type="VBoxContainer" parent="." unique_id=150672832]
+modulate = Color(1, 1, 1, 0.49803922)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -108.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="ControllerCameraHint" unique_id=991237158]
+texture_filter = 2
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("13_x82ca")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ControllerCameraHint" unique_id=621124726]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Move Camera"
+label_settings = SubResource("LabelSettings_ies3b")
 
 [connection signal="mouse_entered" from="MonitorFlipper" to="." method="_on_monitor_flipper_mouse_entered"]
 [connection signal="mouse_entered" from="ReenableMonitorFlipper" to="." method="_on_reenable_monitor_flipper_mouse_entered"]

@@ -49,10 +49,14 @@
 [ext_resource type="Texture2D" uid="uid://ckorhtoxqjam6" path="res://Art/Camera View/4B East Hall Corner/Chica1.png" id="23_77cj8"]
 [ext_resource type="Texture2D" uid="uid://b08eeicxqn128" path="res://Art/Camera View/5 Backstage/BonnieCreepy.png" id="23_kduo4"]
 [ext_resource type="Texture2D" uid="uid://qw7fb0ik6may" path="res://Art/Camera View/2A West Hall/Foxy Run/5.png" id="24_bbo8p"]
+[ext_resource type="Texture2D" uid="uid://dppytndfkhj53" path="res://Art/Camera View/2B West Hall Corner/Bonnie2.png" id="24_mx8sh"]
+[ext_resource type="Texture2D" uid="uid://c58h2abaaujjt" path="res://Art/Camera View/2B West Hall Corner/Bonnie3.png" id="25_1hfog"]
 [ext_resource type="Texture2D" uid="uid://m8060qofiahs" path="res://Art/Camera View/2A West Hall/Foxy Run/6.png" id="25_wqypy"]
 [ext_resource type="Texture2D" uid="uid://du58msqhjf1pv" path="res://Art/Camera View/2A West Hall/Foxy Run/7.png" id="26_caotu"]
+[ext_resource type="Texture2D" uid="uid://b177l6d24xfgy" path="res://Art/Camera View/2B West Hall Corner/NoneCreepy.png" id="26_cjiu1"]
 [ext_resource type="Texture2D" uid="uid://ovp45ypit8xn" path="res://Art/Camera View/2A West Hall/Foxy Run/8.png" id="27_0bp6a"]
 [ext_resource type="Texture2D" uid="uid://c32nfvympho7v" path="res://Art/Camera View/7 Restrooms/Chica1.png" id="27_0letf"]
+[ext_resource type="Texture2D" uid="uid://lu04h4hhy6ks" path="res://Art/Camera View/2B West Hall Corner/NoneGoldenFreddy.png" id="27_cvava"]
 [ext_resource type="Texture2D" uid="uid://kd38i2r1cvjf" path="res://Art/Camera View/Blip Flash/0.png" id="28_w4rwp"]
 [ext_resource type="Texture2D" uid="uid://dhmljd5aovbeh" path="res://Art/Camera View/2A West Hall/Foxy Run/9.png" id="28_xscgc"]
 [ext_resource type="Texture2D" uid="uid://fdakw2s4uo5b" path="res://Art/Camera View/2A West Hall/Foxy Run/10.png" id="29_jop7i"]
@@ -66,7 +70,9 @@
 [ext_resource type="Texture2D" uid="uid://c0hye447vca67" path="res://Art/Camera View/Blip Flash/5.png" id="33_afx7l"]
 [ext_resource type="Texture2D" uid="uid://dx0w7fkdw372b" path="res://Art/Camera View/2A West Hall/Foxy Run/14.png" id="33_mx8sh"]
 [ext_resource type="Texture2D" uid="uid://jtlsnfbcdir" path="res://Art/Camera View/2A West Hall/Foxy Run/15.png" id="34_1hfog"]
+[ext_resource type="Texture2D" uid="uid://d0lhw8o78p88b" path="res://Art/Camera View/4A East Hall/NoneCreepy1.png" id="34_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://ungs2v0m044o" path="res://Art/Camera View/Blip Flash/6.png" id="34_h7dip"]
+[ext_resource type="Texture2D" uid="uid://djd1c8uimxpy4" path="res://Art/Camera View/4A East Hall/NoneCreepy2.png" id="35_2m0jm"]
 [ext_resource type="Texture2D" uid="uid://chx22v160usma" path="res://Art/Camera View/2A West Hall/Foxy Run/16.png" id="35_cjiu1"]
 [ext_resource type="Texture2D" uid="uid://c5w28bblc54ox" path="res://Art/Camera View/Blip Flash/7.png" id="35_i8a81"]
 [ext_resource type="Texture2D" uid="uid://8od6i0e42y4u" path="res://Art/Camera View/2A West Hall/Foxy Run/17.png" id="36_cvava"]
@@ -78,9 +84,13 @@
 [ext_resource type="Texture2D" uid="uid://bnygh7nc4nujr" path="res://Art/Camera View/2A West Hall/Foxy Run/19.png" id="38_nndsh"]
 [ext_resource type="Texture2D" uid="uid://bd7c7ov7lltrw" path="res://Art/Camera View/2A West Hall/Foxy Run/20.png" id="39_0wpbn"]
 [ext_resource type="AudioStream" uid="uid://vf27ui2h0nyc" path="res://Sound/MiniDV_Tape_Eject_1.wav" id="39_1u83u"]
+[ext_resource type="Texture2D" uid="uid://52mcyv176pq4" path="res://Art/Camera View/4B East Hall Corner/NoneNews1.png" id="39_wkukf"]
+[ext_resource type="Texture2D" uid="uid://bkoecgm08sb3f" path="res://Art/Camera View/4B East Hall Corner/NoneNews2.png" id="40_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://opa68ovm8w5m" path="res://Art/Camera View/2A West Hall/Foxy Run/21.png" id="40_wkukf"]
+[ext_resource type="Texture2D" uid="uid://b3oe0ay57nly3" path="res://Art/Camera View/4B East Hall Corner/NoneNews3.png" id="41_2m0jm"]
 [ext_resource type="Texture2D" uid="uid://bjs7isiakehwj" path="res://Art/Camera View/2A West Hall/Foxy Run/22.png" id="41_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://cqmqu34en2k6l" path="res://Art/Camera View/2A West Hall/Foxy Run/23.png" id="42_2m0jm"]
+[ext_resource type="Texture2D" uid="uid://dqdci0it73oh5" path="res://Art/Camera View/4B East Hall Corner/NoneNews4.png" id="42_tcjm4"]
 [ext_resource type="Texture2D" uid="uid://dl15vkfopxahk" path="res://Art/Camera View/2A West Hall/Foxy Run/24.png" id="43_tcjm4"]
 [ext_resource type="Texture2D" uid="uid://curinqaufl7cq" path="res://Art/Camera View/2A West Hall/Foxy Run/25.png" id="44_kqqwo"]
 [ext_resource type="Texture2D" uid="uid://cx1r8htd3n2b3" path="res://Art/Camera View/2A West Hall/Foxy Run/26.png" id="45_7ewqy"]
@@ -100,6 +110,7 @@
 [ext_resource type="Texture2D" uid="uid://cb510wffn0wsj" path="res://Art/Camera View/7 Restrooms/Chica2.png" id="74_nndsh"]
 [ext_resource type="Texture2D" uid="uid://dks4kuvh580xw" path="res://Art/Camera View/7 Restrooms/Freddy.png" id="75_0wpbn"]
 [ext_resource type="AudioStream" uid="uid://bbuci5d4w5rpq" path="res://Sound/run.wav" id="89_djw4p"]
+[ext_resource type="AudioStream" uid="uid://bjfodc8ysuhn7" path="res://Sound/Laugh_Giggle_Girl_1.wav" id="111_2m0jm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_34qc1"]
 animations = [{
@@ -189,6 +200,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("16_fbfh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_mx8sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_1hfog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_cjiu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_cvava")
 }],
 "loop": 0,
 "name": &"2b",
@@ -217,6 +240,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("62_1hfog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_gcyhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2m0jm")
 }],
 "loop": 0,
 "name": &"4a",
@@ -237,6 +266,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("67_voehw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_wkukf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_gcyhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_2m0jm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_tcjm4")
 }],
 "loop": 0,
 "name": &"4b",
@@ -459,14 +500,13 @@ script = ExtResource("1_5bfdc")
 
 [node name="FeedSprite" type="AnimatedSprite2D" parent="." unique_id=379633754]
 sprite_frames = SubResource("SpriteFrames_34qc1")
-animation = &"1a"
+animation = &"4a"
 autoplay = "1a"
+frame = 3
 
 [node name="FoxyRunAnim" type="AnimatedSprite2D" parent="." unique_id=555531654]
 visible = false
 sprite_frames = SubResource("SpriteFrames_eu2dt")
-frame = 32
-frame_progress = 1.0
 
 [node name="PerspectiveShader" parent="." unique_id=941239928 instance=ExtResource("18_w4rwp")]
 offset_left = -640.0
@@ -515,6 +555,10 @@ autostart = true
 wait_time = 5.0
 one_shot = true
 
+[node name="TwitchInterval" type="Timer" parent="." unique_id=108238723]
+wait_time = 0.05
+autostart = true
+
 [node name="Sound" type="Node" parent="." unique_id=74076520]
 
 [node name="Blip" type="AudioStreamPlayer" parent="Sound" unique_id=470562018]
@@ -530,6 +574,9 @@ stream = ExtResource("47_fbfh1")
 [node name="FoxyRun" type="AudioStreamPlayer" parent="Sound" unique_id=1689904615]
 stream = ExtResource("89_djw4p")
 
+[node name="GoldenFreddyLaugh" type="AudioStreamPlayer" parent="Sound" unique_id=1559327824]
+stream = ExtResource("111_2m0jm")
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="animation_finished" from="FeedSprite" to="." method="_on_feed_sprite_animation_finished"]
 [connection signal="animation_finished" from="FoxyRunAnim" to="." method="_on_foxy_run_anim_animation_finished"]
@@ -539,3 +586,4 @@ stream = ExtResource("89_djw4p")
 [connection signal="timeout" from="AudioOnlyBlinkInterval" to="." method="_on_audio_only_blink_interval_timeout"]
 [connection signal="timeout" from="StaticAlphaInterval" to="." method="_on_static_alpha_interval_timeout"]
 [connection signal="timeout" from="CutFeedTimer" to="." method="_on_cut_feed_timer_timeout"]
+[connection signal="timeout" from="TwitchInterval" to="." method="_on_twitch_interval_timeout"]

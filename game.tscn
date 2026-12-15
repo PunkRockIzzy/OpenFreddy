@@ -37,9 +37,13 @@
 [ext_resource type="AudioStream" uid="uid://bw7ab3asinaab" path="res://Sound/circus.wav" id="18_hb5m1"]
 [ext_resource type="AudioStream" uid="uid://dvttivh1moold" path="res://Sound/ColdPresc B.wav" id="18_rvswv"]
 [ext_resource type="PackedScene" uid="uid://dcldwf04kgk1x" path="res://chica_jumpscare.tscn" id="18_vaj68"]
+[ext_resource type="Texture2D" uid="uid://d4c8pv3qxlbiy" path="res://Controller Glyphs/DS4/L1.svg" id="19_ib7ph"]
 [ext_resource type="PackedScene" uid="uid://ckeqaq5s2iosg" path="res://foxy_jumpscare.tscn" id="19_l1i01"]
+[ext_resource type="Texture2D" uid="uid://pw2wa6t8i0ne" path="res://Controller Glyphs/DS4/L2.svg" id="20_vuohh"]
+[ext_resource type="Texture2D" uid="uid://by2ngkrptyrdd" path="res://Controller Glyphs/DS4/R1.svg" id="21_3gvs5"]
 [ext_resource type="PackedScene" uid="uid://bst0gw6p3736k" path="res://perspective_shader.tscn" id="21_87ddb"]
 [ext_resource type="AudioStream" uid="uid://dhpfaf5x13vnb" path="res://Sound/XSCREAM.wav" id="22_f1jbl"]
+[ext_resource type="Texture2D" uid="uid://dbw3ytmhopdpl" path="res://Controller Glyphs/DS4/R2.svg" id="22_mc3al"]
 [ext_resource type="AudioStream" uid="uid://dt86oybutvv3g" path="res://Sound/deep steps.wav" id="22_x5p1p"]
 [ext_resource type="PackedScene" uid="uid://b08yvsn4kjfxr" path="res://freddy_jumpscare.tscn" id="23_kq12w"]
 [ext_resource type="PackedScene" uid="uid://byupn4sbup4iu" path="res://freddy_power_out_jumpscare.tscn" id="24_0de7l"]
@@ -54,7 +58,6 @@
 [ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
 [ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
-[ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="50_mljfx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
 animations = [{
@@ -122,6 +125,27 @@ kitchen_sounds = Array[AudioStreamWAV]([ExtResource("11_4v2jo"), ExtResource("12
 freddy_laughs = Array[AudioStreamWAV]([ExtResource("15_edr7y"), ExtResource("16_kq12w"), ExtResource("17_t46w6")])
 
 [node name="Office" parent="." unique_id=1674216743 instance=ExtResource("1_80nbo")]
+
+[node name="ControllerGlyphs" type="Node2D" parent="Office" unique_id=198969733]
+visible = false
+modulate = Color(1, 1, 1, 0.3137255)
+scale = Vector2(0.5, 0.5)
+
+[node name="LeftDoor" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=2013318938]
+position = Vector2(-1388, 160)
+texture = ExtResource("19_ib7ph")
+
+[node name="LeftLight" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=618338358]
+position = Vector2(-1388, 368)
+texture = ExtResource("20_vuohh")
+
+[node name="RightDoor" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=1462976502]
+position = Vector2(1388, 160)
+texture = ExtResource("21_3gvs5")
+
+[node name="RightLight" type="Sprite2D" parent="Office/ControllerGlyphs" unique_id=1578776294]
+position = Vector2(1388, 368)
+texture = ExtResource("22_mc3al")
 
 [node name="CameraView" parent="." unique_id=1849743992 instance=ExtResource("3_fc0e3")]
 visible = false
@@ -241,6 +265,21 @@ wait_time = 2.0
 [node name="HallucinationCheckInterval" type="Timer" parent="." unique_id=2049969031]
 autostart = true
 
+[node name="BonnieVoiceInterval" type="Timer" parent="." unique_id=1756422767]
+wait_time = 0.1
+autostart = true
+
+[node name="ChicaVoiceInterval" type="Timer" parent="." unique_id=1528718146]
+wait_time = 0.1
+autostart = true
+
+[node name="GoldenFreddyInterval" type="Timer" parent="." unique_id=1309573577]
+autostart = true
+
+[node name="GoldenFreddyDeathTimer" type="Timer" parent="." unique_id=1864259571]
+wait_time = 5.0
+one_shot = true
+
 [node name="Sound" type="Node" parent="." unique_id=1601337921]
 
 [node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
@@ -272,11 +311,12 @@ stream = ExtResource("42_lwlx3")
 
 [node name="DangerAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
 stream = ExtResource("44_87ddb")
-autoplay = true
 
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
 stream = ExtResource("49_v33yl")
-autoplay = true
+
+[node name="AnimatronicVoice" type="AudioStreamPlayer" parent="Sound" unique_id=1495630001]
+stream = ExtResource("49_v33yl")
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)
@@ -313,14 +353,15 @@ position = Vector2(-640, 0)
 stream = ExtResource("40_r62pu")
 panning_strength = 2.0
 
-[node name="BonnieWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=84670829]
+[node name="BonnieVoice" type="AudioStreamPlayer2D" parent="Sound" unique_id=265570294]
 position = Vector2(-624, 0)
-stream = ExtResource("50_mljfx")
+stream = ExtResource("49_v33yl")
+attenuation = 0.0
 panning_strength = 2.0
 
-[node name="ChicaWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=1979123561]
-position = Vector2(600, 0)
-stream = ExtResource("50_mljfx")
+[node name="ChicaVoice" type="AudioStreamPlayer2D" parent="Sound" unique_id=1378597714]
+position = Vector2(592, 0)
+stream = ExtResource("49_v33yl")
 attenuation = 0.0
 panning_strength = 2.0
 
@@ -354,6 +395,10 @@ panning_strength = 2.0
 [connection signal="timeout" from="FreddyPowerOutMusicBoxTimer" to="." method="_on_freddy_power_out_music_box_timer_timeout"]
 [connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
 [connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
+[connection signal="timeout" from="BonnieVoiceInterval" to="." method="_on_bonnie_voice_interval_timeout"]
+[connection signal="timeout" from="ChicaVoiceInterval" to="." method="_on_chica_voice_interval_timeout"]
+[connection signal="timeout" from="GoldenFreddyInterval" to="." method="_on_golden_freddy_interval_timeout"]
+[connection signal="timeout" from="GoldenFreddyDeathTimer" to="." method="_on_golden_freddy_death_timer_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
 
 [editable path="FreddyJumpscare"]

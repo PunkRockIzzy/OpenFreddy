@@ -11,6 +11,7 @@ extends Node
 @export var the_end_scene: PackedScene
 @export var the_end_2_scene: PackedScene
 @export var the_end_3_scene: PackedScene
+@export var golden_freddy_jumpscare_scene: PackedScene
 
 @onready var viewport_texture: TextureRect = $ViewportTexture
 
@@ -26,6 +27,10 @@ func _ready() -> void:
 	save_data.load_game()
 	
 	init_warning_scene()
+
+
+func _process(_delta: float) -> void:
+	pass
 
 
 func _input(event: InputEvent) -> void:
@@ -67,7 +72,7 @@ func capture_screen() -> void:
 
 func init_warning_scene() -> void:
 	set_active_scene_from_packed(warning_scene)
-
+	
 	active_scene.finished.connect(_on_warning_scene_finished)
 	
 	add_child(active_scene)
@@ -75,7 +80,7 @@ func init_warning_scene() -> void:
 
 func init_title_scene() -> void:
 	set_active_scene_from_packed(title_scene)
-
+	
 	active_scene.new_game_pressed.connect(_on_title_new_game_pressed)
 	active_scene.continue_pressed.connect(_on_title_continue_pressed)
 	active_scene.night_six_pressed.connect(_on_title_night_six_pressed)
@@ -96,22 +101,23 @@ func init_new_game_intro_scene() -> void:
 	new_scene.finished.connect(_on_new_game_intro_finished)
 	
 	set_active_scene_from_node(new_scene)
-
+	
 	add_child(active_scene)
 
 func init_night_intro_scene() -> void:
 	set_active_scene_from_packed(night_intro_scene)
-
+	
 	active_scene.finished.connect(_on_night_intro_finished)
-
+	
 	add_child(active_scene)
 
 
 func init_game_scene() -> void:
 	set_active_scene_from_packed(game_scene)
-
+	
 	active_scene.night_completed.connect(_on_game_night_completed)
 	active_scene.game_over.connect(_on_game_over)
+	active_scene.golden_freddy_got_you.connect(_on_golden_freddy_got_you)
 	add_child(active_scene)
 
 
@@ -121,7 +127,7 @@ func init_night_outro_scene() -> void:
 	and Global.bonnie.ai_level == 20 \
 	and Global.chica.ai_level == 20:
 		Global.beat_max_mode = true
-
+	
 	save_data.save_game()
 	
 	capture_screen()
@@ -133,13 +139,13 @@ func init_night_outro_scene() -> void:
 	new_scene.finished.connect(_on_night_outro_finished)
 	
 	set_active_scene_from_node(new_scene)
-
+	
 	add_child(active_scene)
 
 
 func init_game_over_scene() -> void:
 	set_active_scene_from_packed(game_over_scene)
-
+	
 	active_scene.finished.connect(_on_game_over_scene_finished)
 	add_child(active_scene)
 	
@@ -159,34 +165,34 @@ func init_custom_night_setup_scene() -> void:
 	new_scene.return_to_title.connect(_on_custom_night_setup_return_to_title)
 	
 	set_active_scene_from_node(new_scene)
-
+	
 	add_child(active_scene)
 
 
 func init_the_end_scene() -> void:
 	set_active_scene_from_packed(the_end_scene)
-
+	
 	active_scene.faded_in.connect(_on_the_end_faded_in)
 	active_scene.finished.connect(_on_the_end_finished)
-
+	
 	add_child(active_scene)
 
 
 func init_the_end_2_scene() -> void:
 	set_active_scene_from_packed(the_end_2_scene)
-
+	
 	active_scene.faded_in.connect(_on_the_end_2_faded_in)
 	active_scene.finished.connect(_on_the_end_2_finished)
-
+	
 	add_child(active_scene)
 
 
 func init_the_end_3_scene() -> void:
 	set_active_scene_from_packed(the_end_3_scene)
-
+	
 	active_scene.faded_in.connect(_on_the_end_3_faded_in)
 	active_scene.finished.connect(_on_the_end_3_finished)
-
+	
 	add_child(active_scene)
 
 
@@ -293,3 +299,8 @@ func _on_the_end_3_faded_in() -> void:
 
 func _on_the_end_3_finished() -> void:
 	init_title_scene()
+
+
+func _on_golden_freddy_got_you() -> void:
+	set_active_scene_from_packed(golden_freddy_jumpscare_scene)
+	add_child(active_scene)

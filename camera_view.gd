@@ -53,6 +53,10 @@ enum WestHallFrames {
 enum WestHallCornerFrames {
 	NONE = 0,
 	BONNIE_1,
+	BONNIE_2,
+	BONNIE_3,
+	NONE_CREEPY,
+	NONE_GOLDEN_FREDDY
 }
 
 enum SupplyClosetFrames {
@@ -64,7 +68,9 @@ enum EastHallFrames {
 	NONE = 0,
 	CHICA_1,
 	CHICA_2,
-	FREDDY
+	FREDDY,
+	NONE_CREEPY_1,
+	NONE_CREEPY_2
 }
 
 enum EastHallCornerFrames {
@@ -72,7 +78,11 @@ enum EastHallCornerFrames {
 	CHICA_1,
 	CHICA_2,
 	CHICA_3,
-	FREDDY
+	FREDDY,
+	NONE_NEWS_1,
+	NONE_NEWS_2,
+	NONE_NEWS_3,
+	NONE_NEWS_4
 }
 
 enum BackstageFrames {
@@ -118,10 +128,11 @@ var randomness: int = 0
 
 var foxy_run_played: bool = false
 
+var twitch_random: int = 0
+
 signal foxy_run_finished
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.bonnie.location_changed.connect(_on_animatronic_location_changed)
 	Global.chica.location_changed.connect(_on_animatronic_location_changed)
@@ -132,17 +143,18 @@ func _ready() -> void:
 	cut_feed_snd.volume_linear = 0.0
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	update_camera(delta)
 	
-	if current_feed == Global.Location.WEST_HALL \
-	and Global.foxy.current_state == Foxy.State.LEFT \
-	and not foxy_run_anim.is_playing() \
-	and not foxy_run_played:
-		foxy_run_anim.play()
-		foxy_run_anim.show()
-		foxy_run_snd.play()
+	if current_feed == Global.Location.WEST_HALL:
+		if Global.foxy.current_state == Foxy.State.LEFT:
+			if not foxy_run_played:
+				if not foxy_run_anim.is_playing():
+					foxy_run_anim.play("default")
+					foxy_run_anim.show()
+					foxy_run_snd.play()
+	elif foxy_run_anim.visible:
+		foxy_run_anim.hide()
 	
 	west_hall_flicker_timer += delta
 	
@@ -158,16 +170,48 @@ func _process(delta: float) -> void:
 			west_hall_flicker_length -= delta
 		else:
 			feed_sprite.frame = get_feed_frame()
+	
+	elif current_feed == Global.Location.WEST_HALL_CORNER \
+	and Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER \
+	and Global.night_number >= 4:
+		if twitch_random < 25:
+			feed_sprite.frame = get_feed_frame()
+		elif twitch_random < 29:
+			feed_sprite.frame = WestHallCornerFrames.BONNIE_2
+		else:
+			feed_sprite.frame = WestHallCornerFrames.BONNIE_3
+	
+	elif current_feed == Global.Location.WEST_HALL_CORNER \
+	and Global.bonnie.current_location != Global.Location.WEST_HALL_CORNER \
+	and Global.golden_freddy_primed \
+	and not Global.golden_freddy_seen:
+		feed_sprite.frame = WestHallCornerFrames.NONE_GOLDEN_FREDDY
+		Global.golden_freddy_seen = true
+		$Sound/GoldenFreddyLaugh.play()
+	
+	elif current_feed == Global.Location.EAST_HALL_CORNER \
+	and Global.chica.current_location == Global.Location.EAST_HALL_CORNER \
+	and Global.night_number >= 4:
+		if twitch_random < 25:
+			feed_sprite.frame = get_feed_frame()
+		elif twitch_random < 29:
+			feed_sprite.frame = EastHallCornerFrames.CHICA_2
+		else:
+			feed_sprite.frame = EastHallCornerFrames.CHICA_3
 
 
 func change_camera(location: Global.Location) -> void:
 	current_feed = location
 
 
+## Sets camera feed animation and frame to match selected feed and game state
 func update_feed() -> void:
+	# If the feed was just cut, wait for the static to end before updating
 	if not cut_feed_timer.is_stopped():
 		await cut_feed_timer.timeout
 	
+	# If we're not in the kitchen, make the feed sprite visible, hide the
+	# audio only message, and set the animation and frame.
 	if current_feed != Global.Location.KITCHEN:
 		feed_sprite.show()
 		audio_only.hide()
@@ -175,11 +219,13 @@ func update_feed() -> void:
 		
 		feed_sprite.animation = CAM_FEED_ANIMS[current_feed]
 		feed_sprite.frame = get_feed_frame()
+	# Otherwise, hide the feed sprite and show the audio only message.
 	else:
 		feed_sprite.hide()
 		audio_only.show()
 		audio_only_blink_interval.start()
 	
+	# If the feed is updated and Freddy is in the current room, stun him
 	if visible \
 	and current_feed == Global.freddy.current_location \
 	and Global.freddy.current_location != Global.Location.EAST_HALL_CORNER \
@@ -188,15 +234,12 @@ func update_feed() -> void:
 		Freddy.STALL_TIMES[Global.freddy.ai_level]
 
 
+## Returns the correct animation frame index for
+## the current state of the watched room.
 func get_feed_frame() -> int:
 	var bonnie_loc: Global.Location = Global.bonnie.current_location
 	var chica_loc: Global.Location = Global.chica.current_location
 	var freddy_loc: Global.Location = Global.freddy.current_location
-	
-	#########################
-	######### TODO ##########
-	###### randomness #######
-	#########################
 	
 	match current_feed:
 		Global.Location.SHOW_STAGE:
@@ -249,7 +292,10 @@ func get_feed_frame() -> int:
 			if bonnie_loc == Global.Location.WEST_HALL_CORNER:
 				return WestHallCornerFrames.BONNIE_1
 			else:
-				return WestHallCornerFrames.NONE
+				if randomness < 2:
+					return WestHallCornerFrames.NONE_CREEPY
+				else:
+					return WestHallCornerFrames.NONE
 		
 		Global.Location.SUPPLY_CLOSET:
 			if bonnie_loc == Global.Location.SUPPLY_CLOSET:
@@ -262,6 +308,13 @@ func get_feed_frame() -> int:
 				return EastHallFrames.CHICA_1
 			elif freddy_loc == Global.Location.EAST_HALL:
 				return EastHallFrames.FREDDY
+			else:
+				if randomness == 99:
+					return EastHallFrames.NONE_CREEPY_1
+				elif randomness == 100:
+					return EastHallFrames.NONE_CREEPY_2
+				else:
+					return EastHallFrames.NONE
 		
 		Global.Location.EAST_HALL_CORNER:
 			if chica_loc == Global.Location.EAST_HALL_CORNER:
@@ -269,7 +322,16 @@ func get_feed_frame() -> int:
 			elif freddy_loc == Global.Location.EAST_HALL_CORNER:
 				return EastHallCornerFrames.FREDDY
 			else:
-				return EastHallCornerFrames.NONE
+				if randomness == 97:
+					return EastHallCornerFrames.NONE_NEWS_1
+				elif randomness == 98:
+					return EastHallCornerFrames.NONE_NEWS_2
+				elif randomness == 99:
+					return EastHallCornerFrames.NONE_NEWS_3
+				elif randomness == 100:
+					return EastHallCornerFrames.NONE_NEWS_4
+				else:
+					return EastHallCornerFrames.NONE
 		
 		Global.Location.BACKSTAGE:
 			if bonnie_loc == Global.Location.BACKSTAGE:
@@ -293,6 +355,7 @@ func get_feed_frame() -> int:
 	return 0
 
 
+## Camera's automatic panning logic.
 func update_camera(delta: float) -> void:
 	if cam_dir == 0.0:
 		return
@@ -311,6 +374,8 @@ func update_camera(delta: float) -> void:
 		camera_pan_interval.start()
 
 
+## Called when an animatronic moves to or from the room you're watching.
+## Hides the feed sprite and does some glitch effects.
 func cut_feed() -> void:
 	if not visible:
 		return
@@ -399,3 +464,7 @@ func _on_foxy_run_anim_animation_finished() -> void:
 	foxy_run_anim.hide()
 	foxy_run_played = true
 	foxy_run_finished.emit()
+
+
+func _on_twitch_interval_timeout() -> void:
+	twitch_random = randi_range(1, 30)

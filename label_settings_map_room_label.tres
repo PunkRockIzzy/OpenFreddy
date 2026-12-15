@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cj4odrfkn5jpo"]
+
+[ext_resource type="FontFile" uid="uid://b3x4bm22ncx7i" path="res://Font/LcdSolid.ttf" id="1_ntr15"]
+
+[resource]
+font = ExtResource("1_ntr15")
+font_size = 40

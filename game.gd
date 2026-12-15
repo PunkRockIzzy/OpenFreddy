@@ -54,9 +54,9 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var power_down_snd: AudioStreamPlayer = $Sound/PowerDown
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
-@onready var bonnie_whisper_snd: AudioStreamPlayer2D = $Sound/BonnieWhispers
-@onready var chica_whisper_snd: AudioStreamPlayer2D = $Sound/ChicaWhispers
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
+@onready var bonnie_voice_snd: AudioStreamPlayer2D = $Sound/BonnieVoice
+@onready var chica_voice_snd: AudioStreamPlayer2D = $Sound/ChicaVoice
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -79,6 +79,7 @@ signal scott_is_finished
 signal power_ran_out
 signal freddy_power_out_appear
 signal freddy_power_out_musicbox_done
+signal golden_freddy_got_you
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -86,15 +87,19 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# HUD updates
 	update_power_usage()
 	game_hud.update_usage_meter(power_usage)
 	game_hud.update_power_left_counter()
 	game_hud.update_time_display(hour_counter)
 	
+	# Should the blackout sequence begin?
 	if Global.power_left <= 0 and not power_down:
 		power_down = true
 		power_ran_out.emit()
 	
+	# Looking at the kitchen on cams makes Chica and Freddy's
+	# kitchen sounds louder
 	if camera_view_active and camera_view.current_feed == Global.Location.KITCHEN:
 		kitchen_snd.volume_linear = 1.0
 		kitchen_snd.panning_strength = 0.0
@@ -116,12 +121,16 @@ func _process(delta: float) -> void:
 	var bonnie_danger: bool = Global.bonnie.current_location in [
 		Global.Location.WEST_HALL,
 		Global.Location.WEST_HALL_CORNER,
-		Global.Location.SUPPLY_CLOSET
+		Global.Location.SUPPLY_CLOSET,
+		Global.Location.LEFT_DOOR,
+		Global.Location.OFFICE
 	]
 	var chica_danger: bool = Global.chica.current_location in [
 		Global.Location.EAST_HALL,
 		Global.Location.EAST_HALL_CORNER,
-		Global.Location.KITCHEN
+		Global.Location.KITCHEN,
+		Global.Location.RIGHT_DOOR,
+		Global.Location.OFFICE
 	]
 	var foxy_danger: bool = Global.foxy.current_state >= Foxy.State.PEEKING
 	
@@ -139,38 +148,12 @@ func _process(delta: float) -> void:
 	else:
 		danger_ambience_snd.volume_linear = 0.0
 	
-	if Global.night_number > 3:
-		if Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER:
-			if not bonnie_whisper_snd.playing:
-				bonnie_whisper_snd.play()
-			
-			if camera_view.current_feed == Global.Location.WEST_HALL_CORNER:
-				bonnie_whisper_snd.panning_strength = 0.0
-			else:
-				bonnie_whisper_snd.panning_strength = 2.0
-		else:
-			bonnie_whisper_snd.stop()
-		
-		
-		if Global.chica.current_location == Global.Location.EAST_HALL_CORNER:
-			if not chica_whisper_snd.playing:
-				chica_whisper_snd.play()
-			
-			if camera_view.current_feed == Global.Location.EAST_HALL_CORNER:
-				chica_whisper_snd.panning_strength = 0.0
-			else:
-				chica_whisper_snd.panning_strength = 2.0
-		else:
-			chica_whisper_snd.stop()
-	
-	
-	
 	if Global.foxy.camera_stall_time > 0.0:
 		Global.foxy.camera_stall_time -= delta
 	
 	if Global.freddy.camera_stall_time > 0.0:
 		Global.freddy.camera_stall_time -= delta
-
+	
 	if Input.is_action_pressed("Dev Cheat Activate 1"):
 		if Input.is_action_pressed("Dev Cheat Activate 2"):
 			if Input.is_action_just_pressed("Dev Cheat Skip Night"):
@@ -196,9 +179,135 @@ func _process(delta: float) -> void:
 			elif Input.is_action_just_pressed("Dev Cheat Freddy Power Out Jumpscare"):
 				freddy_power_out_jumpscare.show()
 				_on_jumpscare_delay_timeout(freddy_power_out_jumpscare)
+	
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.show()
+	else:
+		if $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.hide()
 
 
 func _physics_process(delta: float) -> void:
+	# Hallucination state updates per frame in the original game (60hz),
+	# so I put it here.
+	update_hallucination_vars(delta)
+
+
+## Sets game variables to their initial state.
+func init_game() -> void:
+	Global.bonnie.location_changed.connect(_on_bonnie_location_changed)
+	Global.chica.location_changed.connect(_on_chica_location_changed)
+	Global.freddy.location_changed.connect(_on_freddy_location_changed)
+	Global.foxy.state_changed.connect(_on_foxy_state_changed)
+	
+	update_glyphs()
+	Global.input_device_changed.connect(_on_input_device_changed)
+
+	# Set animatronic's AI levels depending on the current night, unless it's
+	# night 7, in which case the player has already set the AI levels
+	if Global.night_number < 7:
+		Global.bonnie.ai_level = Bonnie.AI_LEVELS[Global.night_number - 1]
+		Global.chica.ai_level = Chica.AI_LEVELS[Global.night_number - 1]
+		Global.foxy.ai_level = Foxy.AI_LEVELS[Global.night_number - 1]
+		Global.freddy.ai_level = Freddy.AI_LEVELS[Global.night_number - 1]
+		
+		# On Night 3, Freddy's AI level is a coin toss between 1 and 2
+		if Global.night_number == 3:
+			Global.freddy.ai_level += randi_range(0, 1)
+	
+	# Reset animatronic locations/state for Foxy
+	# These are static, global variables so they need to be manually reset,
+	# compared to the variables in this script.
+	Global.bonnie.current_location = Global.Location.SHOW_STAGE
+	Global.chica.current_location = Global.Location.SHOW_STAGE
+	Global.freddy.current_location = Global.Location.SHOW_STAGE
+	Global.foxy.current_state = Foxy.State.HIDING
+	
+	Global.golden_freddy_primed = true
+	Global.golden_freddy_seen = false
+	Global.golden_freddy_appeared = false
+	
+	# Reset Freddy + Foxy camera stall time
+	Global.freddy.camera_stall_time = 0.0
+	Global.foxy.camera_stall_time = 0.0
+	
+	# Reset power left counter
+	Global.power_left = 999
+	
+	# Play phone call for Night 1-5, skip for 6 and 7, they don't have a call
+	if Global.night_number <= 5:
+		phone_call_snd.stream = phone_calls[Global.night_number - 1]
+		phone_call_snd.play()
+	else:
+		scott_is_finished.emit()
+	
+	# Set up extra power drain for Nights 2 and up
+	match Global.night_number:
+		1:
+			pass
+		2:
+			extra_power_drain_interval.wait_time = 6.0
+			extra_power_drain_interval.start()
+		3:
+			extra_power_drain_interval.wait_time = 5.0
+			extra_power_drain_interval.start()
+		4:
+			extra_power_drain_interval.wait_time = 4.0
+			extra_power_drain_interval.start()
+		_:
+			extra_power_drain_interval.wait_time = 3.0
+			extra_power_drain_interval.start()
+	
+	# These sounds are constantly playing on a loop, but have their volume set
+	# to 0 when their conditions are inactive.
+	
+	danger_ambience_snd.volume_linear = 0.0
+	danger_ambience_snd.play()
+	
+	hallucination_snd.volume_linear = 0.0
+	hallucination_snd.play()
+	
+	bonnie_voice_snd.volume_linear = 0.0
+	bonnie_voice_snd.play()
+	
+	chica_voice_snd.volume_linear = 0.0
+	chica_voice_snd.play()
+
+
+func update_power_usage() -> void:
+	power_usage = 1
+	if office.left_door_active:
+		power_usage += 1
+	if office.right_door_active:
+		power_usage += 1
+	if office.light_active != Office.LightActive.NONE:
+		power_usage += 1
+	if camera_view.visible:
+		power_usage += 1
+
+
+func update_glyphs() -> void:
+	match Global.current_input_device:
+		Global.InputDevice.PAD_DUALSHOCK:
+			var glyphs := Global.DS4_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["l1"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["l2"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["r1"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["r2"]
+		
+		_:
+			var glyphs := Global.XBOX_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["lb"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["lt"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["rb"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["rt"]
+
+
+func update_hallucination_vars(delta: float) -> void:
 	hallucination_random = randi_range(0, 9)
 	
 	if hallucination_active:
@@ -221,72 +330,14 @@ func _physics_process(delta: float) -> void:
 		hallucination_snd.volume_linear = 0.0
 
 
-func init_game() -> void:
-	Global.bonnie.location_changed.connect(_on_bonnie_location_changed)
-	Global.chica.location_changed.connect(_on_chica_location_changed)
-	Global.freddy.location_changed.connect(_on_freddy_location_changed)
-	Global.foxy.state_changed.connect(_on_foxy_state_changed)
-
-	if Global.night_number < 7:
-		Global.bonnie.ai_level = Bonnie.AI_LEVELS[Global.night_number - 1]
-		Global.chica.ai_level = Chica.AI_LEVELS[Global.night_number - 1]
-		Global.foxy.ai_level = Foxy.AI_LEVELS[Global.night_number - 1]
-		Global.freddy.ai_level = Freddy.AI_LEVELS[Global.night_number - 1]
-		
-		if Global.night_number == 3:
-			Global.freddy.ai_level += randi_range(0, 1)
-	
-	Global.bonnie.current_location = Global.Location.SHOW_STAGE
-	Global.chica.current_location = Global.Location.SHOW_STAGE
-	Global.freddy.current_location = Global.Location.SHOW_STAGE
-	Global.foxy.current_state = Foxy.State.HIDING
-	
-	Global.freddy.camera_stall_time = 0.0
-	Global.foxy.camera_stall_time = 0.0
-
-	Global.power_left = 999
-	
-	if Global.night_number <= 5:
-		phone_call_snd.stream = phone_calls[Global.night_number - 1]
-		phone_call_snd.play()
-	else:
-		scott_is_finished.emit()
-	
-	match Global.night_number:
-		1:
-			return
-		2:
-			extra_power_drain_interval.wait_time = 6.0
-		3:
-			extra_power_drain_interval.wait_time = 5.0
-		4:
-			extra_power_drain_interval.wait_time = 4.0
-		_:
-			extra_power_drain_interval.wait_time = 3.0
-	
-	extra_power_drain_interval.start()
-	
-	danger_ambience_snd.volume_linear = 0.0
-	hallucination_snd.volume_linear = 0.0
-
-
-func update_power_usage() -> void:
-	power_usage = 1
-	if office.left_door_active:
-		power_usage += 1
-	if office.right_door_active:
-		power_usage += 1
-	if office.light_active != Office.LightActive.NONE:
-		power_usage += 1
-	if camera_view.visible:
-		power_usage += 1
-
-
 func show_camera_view() -> void:
 	office_camera.enabled = false
 	camera_view_camera.enabled = true
 	camera_view.show()
 	camera_view_ui.show()
+	if Global.current_input_device != Global.InputDevice.KBM:
+		camera_view_ui.get_location_button(camera_view.current_feed).grab_focus()
+	
 	office.hide()
 
 
@@ -560,8 +611,22 @@ func _on_foxy_state_changed(state: Foxy.State) -> void:
 func _on_camera_view_visibility_changed() -> void:
 	if camera_view.visible:
 		fan_snd.volume_db -= FAN_VOLUME_OFFSET
+		
+		if Global.golden_freddy_appeared:
+			Global.golden_freddy_primed = false
+			Global.golden_freddy_seen = false
+			Global.golden_freddy_appeared = false
+			
+			$Office/GoldenFreddy.hide()
+			$GoldenFreddyDeathTimer.stop()
 	else:
 		fan_snd.volume_db += FAN_VOLUME_OFFSET
+		
+		if Global.golden_freddy_seen and not Global.golden_freddy_appeared:
+			$Office/GoldenFreddy.show()
+			$GoldenFreddyDeathTimer.start()
+			Global.golden_freddy_appeared = true
+			hallucination_active = true
 
 
 func _on_power_drain_interval_timeout() -> void:
@@ -746,3 +811,54 @@ func _on_pirate_song_interval_timeout() -> void:
 func _on_hallucination_check_interval_timeout() -> void:
 	if randi_range(1, 1000) == 1:
 		hallucination_active = true
+
+
+func _on_bonnie_voice_interval_timeout() -> void:
+	bonnie_voice_snd.volume_linear = 0.0
+	bonnie_voice_snd.panning_strength = 2.0
+	
+	if Global.night_number < 4:
+		return
+	
+	if Global.bonnie.current_location != Global.Location.WEST_HALL_CORNER:
+		return
+	
+	if not camera_view_active \
+	or camera_view.current_feed != Global.Location.WEST_HALL_CORNER:
+		bonnie_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.05)
+		return
+	
+	bonnie_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.2)
+	bonnie_voice_snd.panning_strength = 0.0
+
+
+func _on_chica_voice_interval_timeout() -> void:
+	chica_voice_snd.volume_linear = 0.0
+	chica_voice_snd.panning_strength = 2.0
+	
+	if Global.night_number < 4:
+		return
+	
+	if Global.chica.current_location != Global.Location.EAST_HALL_CORNER:
+		return
+	
+	if not camera_view_active \
+	or camera_view.current_feed != Global.Location.EAST_HALL_CORNER:
+		chica_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.05)
+		return
+	
+	chica_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.2)
+	chica_voice_snd.panning_strength = 0.0
+
+
+func _on_input_device_changed() -> void:
+	update_glyphs()
+
+
+func _on_golden_freddy_interval_timeout() -> void:
+	if randi_range(1, 34464) == 1:
+		Global.golden_freddy_primed = true
+
+
+func _on_golden_freddy_death_timer_timeout() -> void:
+	golden_freddy_got_you.emit()
