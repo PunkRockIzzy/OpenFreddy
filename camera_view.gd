@@ -136,13 +136,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	update_camera(delta)
 	
-	if current_feed == Global.Location.WEST_HALL \
-	and Global.foxy.current_state == Foxy.State.LEFT \
-	and not foxy_run_anim.is_playing() \
-	and not foxy_run_played:
-		foxy_run_anim.play()
-		foxy_run_anim.show()
-		foxy_run_snd.play()
+	if current_feed == Global.Location.WEST_HALL:
+		if Global.foxy.current_state == Foxy.State.LEFT:
+			if not foxy_run_played:
+				if not foxy_run_anim.is_playing():
+					foxy_run_anim.play("default")
+					foxy_run_anim.show()
+					foxy_run_snd.play()
+	elif foxy_run_anim.visible:
+		foxy_run_anim.hide()
 	
 	west_hall_flicker_timer += delta
 	
