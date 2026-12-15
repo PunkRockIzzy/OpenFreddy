@@ -68,7 +68,9 @@ enum EastHallFrames {
 	NONE = 0,
 	CHICA_1,
 	CHICA_2,
-	FREDDY
+	FREDDY,
+	NONE_CREEPY_1,
+	NONE_CREEPY_2
 }
 
 enum EastHallCornerFrames {
@@ -76,7 +78,11 @@ enum EastHallCornerFrames {
 	CHICA_1,
 	CHICA_2,
 	CHICA_3,
-	FREDDY
+	FREDDY,
+	NONE_NEWS_1,
+	NONE_NEWS_2,
+	NONE_NEWS_3,
+	NONE_NEWS_4
 }
 
 enum BackstageFrames {
@@ -221,11 +227,6 @@ func get_feed_frame() -> int:
 	var chica_loc: Global.Location = Global.chica.current_location
 	var freddy_loc: Global.Location = Global.freddy.current_location
 	
-	#########################
-	######### TODO ##########
-	###### randomness #######
-	#########################
-	
 	match current_feed:
 		Global.Location.SHOW_STAGE:
 			if bonnie_loc == Global.Location.SHOW_STAGE \
@@ -277,7 +278,10 @@ func get_feed_frame() -> int:
 			if bonnie_loc == Global.Location.WEST_HALL_CORNER:
 				return WestHallCornerFrames.BONNIE_1
 			else:
-				return WestHallCornerFrames.NONE
+				if randomness < 2:
+					return WestHallCornerFrames.NONE_CREEPY
+				else:
+					return WestHallCornerFrames.NONE
 		
 		Global.Location.SUPPLY_CLOSET:
 			if bonnie_loc == Global.Location.SUPPLY_CLOSET:
@@ -290,6 +294,13 @@ func get_feed_frame() -> int:
 				return EastHallFrames.CHICA_1
 			elif freddy_loc == Global.Location.EAST_HALL:
 				return EastHallFrames.FREDDY
+			else:
+				if randomness == 99:
+					return EastHallFrames.NONE_CREEPY_1
+				elif randomness == 100:
+					return EastHallFrames.NONE_CREEPY_2
+				else:
+					return EastHallFrames.NONE
 		
 		Global.Location.EAST_HALL_CORNER:
 			if chica_loc == Global.Location.EAST_HALL_CORNER:
@@ -297,7 +308,16 @@ func get_feed_frame() -> int:
 			elif freddy_loc == Global.Location.EAST_HALL_CORNER:
 				return EastHallCornerFrames.FREDDY
 			else:
-				return EastHallCornerFrames.NONE
+				if randomness == 97:
+					return EastHallCornerFrames.NONE_NEWS_1
+				elif randomness == 98:
+					return EastHallCornerFrames.NONE_NEWS_2
+				elif randomness == 99:
+					return EastHallCornerFrames.NONE_NEWS_3
+				elif randomness == 100:
+					return EastHallCornerFrames.NONE_NEWS_4
+				else:
+					return EastHallCornerFrames.NONE
 		
 		Global.Location.BACKSTAGE:
 			if bonnie_loc == Global.Location.BACKSTAGE:

@@ -70,7 +70,9 @@
 [ext_resource type="Texture2D" uid="uid://c0hye447vca67" path="res://Art/Camera View/Blip Flash/5.png" id="33_afx7l"]
 [ext_resource type="Texture2D" uid="uid://dx0w7fkdw372b" path="res://Art/Camera View/2A West Hall/Foxy Run/14.png" id="33_mx8sh"]
 [ext_resource type="Texture2D" uid="uid://jtlsnfbcdir" path="res://Art/Camera View/2A West Hall/Foxy Run/15.png" id="34_1hfog"]
+[ext_resource type="Texture2D" uid="uid://d0lhw8o78p88b" path="res://Art/Camera View/4A East Hall/NoneCreepy1.png" id="34_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://ungs2v0m044o" path="res://Art/Camera View/Blip Flash/6.png" id="34_h7dip"]
+[ext_resource type="Texture2D" uid="uid://djd1c8uimxpy4" path="res://Art/Camera View/4A East Hall/NoneCreepy2.png" id="35_2m0jm"]
 [ext_resource type="Texture2D" uid="uid://chx22v160usma" path="res://Art/Camera View/2A West Hall/Foxy Run/16.png" id="35_cjiu1"]
 [ext_resource type="Texture2D" uid="uid://c5w28bblc54ox" path="res://Art/Camera View/Blip Flash/7.png" id="35_i8a81"]
 [ext_resource type="Texture2D" uid="uid://8od6i0e42y4u" path="res://Art/Camera View/2A West Hall/Foxy Run/17.png" id="36_cvava"]
@@ -82,9 +84,13 @@
 [ext_resource type="Texture2D" uid="uid://bnygh7nc4nujr" path="res://Art/Camera View/2A West Hall/Foxy Run/19.png" id="38_nndsh"]
 [ext_resource type="Texture2D" uid="uid://bd7c7ov7lltrw" path="res://Art/Camera View/2A West Hall/Foxy Run/20.png" id="39_0wpbn"]
 [ext_resource type="AudioStream" uid="uid://vf27ui2h0nyc" path="res://Sound/MiniDV_Tape_Eject_1.wav" id="39_1u83u"]
+[ext_resource type="Texture2D" uid="uid://52mcyv176pq4" path="res://Art/Camera View/4B East Hall Corner/NoneNews1.png" id="39_wkukf"]
+[ext_resource type="Texture2D" uid="uid://bkoecgm08sb3f" path="res://Art/Camera View/4B East Hall Corner/NoneNews2.png" id="40_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://opa68ovm8w5m" path="res://Art/Camera View/2A West Hall/Foxy Run/21.png" id="40_wkukf"]
+[ext_resource type="Texture2D" uid="uid://b3oe0ay57nly3" path="res://Art/Camera View/4B East Hall Corner/NoneNews3.png" id="41_2m0jm"]
 [ext_resource type="Texture2D" uid="uid://bjs7isiakehwj" path="res://Art/Camera View/2A West Hall/Foxy Run/22.png" id="41_gcyhm"]
 [ext_resource type="Texture2D" uid="uid://cqmqu34en2k6l" path="res://Art/Camera View/2A West Hall/Foxy Run/23.png" id="42_2m0jm"]
+[ext_resource type="Texture2D" uid="uid://dqdci0it73oh5" path="res://Art/Camera View/4B East Hall Corner/NoneNews4.png" id="42_tcjm4"]
 [ext_resource type="Texture2D" uid="uid://dl15vkfopxahk" path="res://Art/Camera View/2A West Hall/Foxy Run/24.png" id="43_tcjm4"]
 [ext_resource type="Texture2D" uid="uid://curinqaufl7cq" path="res://Art/Camera View/2A West Hall/Foxy Run/25.png" id="44_kqqwo"]
 [ext_resource type="Texture2D" uid="uid://cx1r8htd3n2b3" path="res://Art/Camera View/2A West Hall/Foxy Run/26.png" id="45_7ewqy"]
@@ -233,6 +239,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("62_1hfog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_gcyhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2m0jm")
 }],
 "loop": 0,
 "name": &"4a",
@@ -253,6 +265,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("67_voehw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_wkukf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_gcyhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_2m0jm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_tcjm4")
 }],
 "loop": 0,
 "name": &"4b",
@@ -475,8 +499,9 @@ script = ExtResource("1_5bfdc")
 
 [node name="FeedSprite" type="AnimatedSprite2D" parent="." unique_id=379633754]
 sprite_frames = SubResource("SpriteFrames_34qc1")
-animation = &"1a"
+animation = &"4a"
 autoplay = "1a"
+frame = 3
 
 [node name="FoxyRunAnim" type="AnimatedSprite2D" parent="." unique_id=555531654]
 visible = false
