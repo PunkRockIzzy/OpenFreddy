@@ -1,12 +1,7 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://caw3m5gkkgjvh"]
 
-[ext_resource type="FontFile" uid="uid://crnmvc55fgrjy" path="res://Font/five-nights-at-freddys.otf" id="1_k2fxm"]
-
-[sub_resource type="FontVariation" id="FontVariation_i51xn"]
-base_font = ExtResource("1_k2fxm")
-variation_embolden = 0.25
-spacing_glyph = 1
+[ext_resource type="FontFile" uid="uid://b3x4bm22ncx7i" path="res://Font/LcdSolid.ttf" id="1_k2fxm"]
 
 [resource]
-font = SubResource("FontVariation_i51xn")
-font_size = 86
+font = ExtResource("1_k2fxm")
+font_size = 40

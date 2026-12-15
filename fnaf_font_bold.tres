@@ -1,8 +1,0 @@
-[gd_resource type="FontVariation" format=3 uid="uid://cy6d5uqnbi3im"]
-
-[ext_resource type="FontFile" uid="uid://crnmvc55fgrjy" path="res://Font/five-nights-at-freddys.otf" id="1_ao4de"]
-
-[resource]
-base_font = ExtResource("1_ao4de")
-variation_embolden = 0.2
-spacing_glyph = 1
