@@ -86,15 +86,18 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# HUD updates
 	update_power_usage()
 	game_hud.update_usage_meter(power_usage)
 	game_hud.update_power_left_counter()
 	game_hud.update_time_display(hour_counter)
 	
+	# Should the blackout sequence begin?
 	if Global.power_left <= 0 and not power_down:
 		power_down = true
 		power_ran_out.emit()
 	
+	#
 	if camera_view_active and camera_view.current_feed == Global.Location.KITCHEN:
 		kitchen_snd.volume_linear = 1.0
 		kitchen_snd.panning_strength = 0.0
@@ -185,28 +188,12 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	hallucination_random = randi_range(0, 9)
-	
-	if hallucination_active:
-		hallucination_snd.volume_linear = 1.0
-		
-		hallucination_counter += delta
-
-		if hallucination_counter >= HALLUCINATION_LENGTH:
-			hallucination_active = false
-			hallucination_counter = 0.0
-			hallucination.hide()
-			return
-		
-		if hallucination_random == 1:
-			hallucination.show()
-		else:
-			hallucination.hide()
-	else:
-		hallucination.hide()
-		hallucination_snd.volume_linear = 0.0
+	# Hallucination state updates per frame in the original game (60hz),
+	# so I put it here.
+	update_hallucination_vars(delta)
 
 
+## Sets game variables to their initial state.
 func init_game() -> void:
 	Global.bonnie.location_changed.connect(_on_bonnie_location_changed)
 	Global.chica.location_changed.connect(_on_chica_location_changed)
@@ -216,44 +203,59 @@ func init_game() -> void:
 	update_glyphs()
 	Global.input_device_changed.connect(_on_input_device_changed)
 
+	# Set animatronic's AI levels depending on the current night, unless it's
+	# night 7, in which case the player has already set the AI levels
 	if Global.night_number < 7:
 		Global.bonnie.ai_level = Bonnie.AI_LEVELS[Global.night_number - 1]
 		Global.chica.ai_level = Chica.AI_LEVELS[Global.night_number - 1]
 		Global.foxy.ai_level = Foxy.AI_LEVELS[Global.night_number - 1]
 		Global.freddy.ai_level = Freddy.AI_LEVELS[Global.night_number - 1]
 		
+		# On Night 3, Freddy's AI level is a coin toss between 1 and 2
 		if Global.night_number == 3:
 			Global.freddy.ai_level += randi_range(0, 1)
 	
+	# Reset animatronic locations/state for Foxy
+	# These are static, global variables so they need to be manually reset,
+	# compared to the variables in this script.
 	Global.bonnie.current_location = Global.Location.SHOW_STAGE
 	Global.chica.current_location = Global.Location.SHOW_STAGE
 	Global.freddy.current_location = Global.Location.SHOW_STAGE
 	Global.foxy.current_state = Foxy.State.HIDING
 	
+	# Reset Freddy + Foxy camera stall time
 	Global.freddy.camera_stall_time = 0.0
 	Global.foxy.camera_stall_time = 0.0
-
+	
+	# Reset power left counter
 	Global.power_left = 999
 	
+	# Play phone call for Night 1-5, skip for 6 and 7, they don't have a call
 	if Global.night_number <= 5:
 		phone_call_snd.stream = phone_calls[Global.night_number - 1]
 		phone_call_snd.play()
 	else:
 		scott_is_finished.emit()
 	
+	# Set up extra power drain for Nights 2 and up
 	match Global.night_number:
 		1:
-			return
+			pass
 		2:
 			extra_power_drain_interval.wait_time = 6.0
+			extra_power_drain_interval.start()
 		3:
 			extra_power_drain_interval.wait_time = 5.0
+			extra_power_drain_interval.start()
 		4:
 			extra_power_drain_interval.wait_time = 4.0
+			extra_power_drain_interval.start()
 		_:
 			extra_power_drain_interval.wait_time = 3.0
+			extra_power_drain_interval.start()
 	
-	extra_power_drain_interval.start()
+	# These sounds are constantly playing on a loop, but have their volume set
+	# to 0 when their conditions are inactive.
 	
 	danger_ambience_snd.volume_linear = 0.0
 	danger_ambience_snd.play()
@@ -297,6 +299,29 @@ func update_glyphs() -> void:
 			$Office/ControllerGlyphs/LeftLight.texture = glyphs["lt"]
 			$Office/ControllerGlyphs/RightDoor.texture = glyphs["rb"]
 			$Office/ControllerGlyphs/RightLight.texture = glyphs["rt"]
+
+
+func update_hallucination_vars(delta: float) -> void:
+	hallucination_random = randi_range(0, 9)
+	
+	if hallucination_active:
+		hallucination_snd.volume_linear = 1.0
+		
+		hallucination_counter += delta
+
+		if hallucination_counter >= HALLUCINATION_LENGTH:
+			hallucination_active = false
+			hallucination_counter = 0.0
+			hallucination.hide()
+			return
+		
+		if hallucination_random == 1:
+			hallucination.show()
+		else:
+			hallucination.hide()
+	else:
+		hallucination.hide()
+		hallucination_snd.volume_linear = 0.0
 
 
 func show_camera_view() -> void:
