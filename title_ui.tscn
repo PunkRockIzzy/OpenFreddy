@@ -120,6 +120,7 @@ text = "Continue"
 alignment = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MenuOptions/ContinueButton" unique_id=1495060547]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

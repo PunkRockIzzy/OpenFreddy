@@ -35,15 +35,18 @@ func _ready() -> void:
 	
 	if Global.beat_max_mode:
 		$Stars/MaxMode.show()
-	
-	Global.input_device_changed.connect(_on_input_device_changed)
-	
-	if Global.current_input_device != Global.InputDevice.KBM:
-		if Global.show_controller_guides:
-			$ControllerGuide.show()
 
 
 func _process(_delta: float) -> void:
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $ControllerGuide.visible:
+			$ControllerGuide.show()
+	else:
+		if $ControllerGuide.visible:
+			$ControllerGuide.hide()
+		
+	
 	if Global.current_input_device != Global.InputDevice.KBM:
 		if not grabbed_focus:
 			new_game_button.grab_focus()
@@ -234,13 +237,6 @@ func _on_confirm_dialog_confirmed() -> void:
 
 func _on_confirm_dialog_canceled() -> void:
 	$ConfirmDialog.visible = false
-
-
-func _on_input_device_changed() -> void:
-	if Global.current_input_device == Global.InputDevice.KBM:
-		$ControllerGuide.hide()
-	elif Global.show_controller_guides:
-		$ControllerGuide.show()
 
 
 func _on_controller_guides_check_button_toggled(toggled_on: bool) -> void:

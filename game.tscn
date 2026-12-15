@@ -58,7 +58,6 @@
 [ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
 [ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
-[ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="50_mljfx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
 animations = [{
@@ -270,6 +269,14 @@ autostart = true
 wait_time = 0.05
 autostart = true
 
+[node name="BonnieVoiceInterval" type="Timer" parent="." unique_id=1756422767]
+wait_time = 0.1
+autostart = true
+
+[node name="ChicaVoiceInterval" type="Timer" parent="." unique_id=1528718146]
+wait_time = 0.1
+autostart = true
+
 [node name="Sound" type="Node" parent="." unique_id=1601337921]
 
 [node name="ColdPresence" type="AudioStreamPlayer" parent="Sound" unique_id=675583533]
@@ -301,7 +308,6 @@ stream = ExtResource("42_lwlx3")
 
 [node name="DangerAmbience" type="AudioStreamPlayer" parent="Sound" unique_id=112390874]
 stream = ExtResource("44_87ddb")
-autoplay = true
 
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
 stream = ExtResource("49_v33yl")
@@ -344,14 +350,15 @@ position = Vector2(-640, 0)
 stream = ExtResource("40_r62pu")
 panning_strength = 2.0
 
-[node name="BonnieWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=84670829]
+[node name="BonnieVoice" type="AudioStreamPlayer2D" parent="Sound" unique_id=265570294]
 position = Vector2(-624, 0)
-stream = ExtResource("50_mljfx")
+stream = ExtResource("49_v33yl")
+attenuation = 0.0
 panning_strength = 2.0
 
-[node name="ChicaWhispers" type="AudioStreamPlayer2D" parent="Sound" unique_id=1979123561]
-position = Vector2(600, 0)
-stream = ExtResource("50_mljfx")
+[node name="ChicaVoice" type="AudioStreamPlayer2D" parent="Sound" unique_id=1378597714]
+position = Vector2(592, 0)
+stream = ExtResource("49_v33yl")
 attenuation = 0.0
 panning_strength = 2.0
 
@@ -386,6 +393,8 @@ panning_strength = 2.0
 [connection signal="timeout" from="FreddyPowerOutJumpscareInterval" to="." method="_on_freddy_power_out_jumpscare_interval_timeout"]
 [connection signal="timeout" from="HallucinationCheckInterval" to="." method="_on_hallucination_check_interval_timeout"]
 [connection signal="timeout" from="TwitchInterval" to="." method="_on_twitch_interval_timeout"]
+[connection signal="timeout" from="BonnieVoiceInterval" to="." method="_on_bonnie_voice_interval_timeout"]
+[connection signal="timeout" from="ChicaVoiceInterval" to="." method="_on_chica_voice_interval_timeout"]
 [connection signal="finished" from="Sound/PhoneCall" to="." method="_on_phone_call_finished"]
 
 [editable path="FreddyJumpscare"]

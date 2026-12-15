@@ -55,7 +55,8 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
-@onready var animatronic_voice_snd: AudioStreamPlayer = $Sound/AnimatronicVoice
+@onready var bonnie_voice_snd: AudioStreamPlayer2D = $Sound/BonnieVoice
+@onready var chica_voice_snd: AudioStreamPlayer2D = $Sound/ChicaVoice
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -137,19 +138,6 @@ func _process(delta: float) -> void:
 		danger_ambience_snd.volume_linear = 0.3
 	else:
 		danger_ambience_snd.volume_linear = 0.0
-	
-	if Global.night_number > 3:
-		if Global.bonnie.current_location == Global.Location.WEST_HALL_CORNER:
-			if camera_view_active \
-			and camera_view.current_feed == Global.Location.WEST_HALL_CORNER:
-				if not animatronic_voice_snd.playing:
-					animatronic_voice_snd.play()
-			else:
-				if animatronic_voice_snd.playing:
-					animatronic_voice_snd.stop()
-		
-		if Global.chica.current_location == Global.Location.EAST_HALL_CORNER:
-			pass
 	
 	if Global.foxy.camera_stall_time > 0.0:
 		Global.foxy.camera_stall_time -= delta
@@ -261,8 +249,16 @@ func init_game() -> void:
 	extra_power_drain_interval.start()
 	
 	danger_ambience_snd.volume_linear = 0.0
+	danger_ambience_snd.play()
+	
 	hallucination_snd.volume_linear = 0.0
 	hallucination_snd.play()
+	
+	bonnie_voice_snd.volume_linear = 0.0
+	bonnie_voice_snd.play()
+	
+	chica_voice_snd.volume_linear = 0.0
+	chica_voice_snd.play()
 
 
 func update_power_usage() -> void:
@@ -744,3 +740,41 @@ func _on_pirate_song_interval_timeout() -> void:
 func _on_hallucination_check_interval_timeout() -> void:
 	if randi_range(1, 1000) == 1:
 		hallucination_active = true
+
+
+func _on_bonnie_voice_interval_timeout() -> void:
+	bonnie_voice_snd.volume_linear = 0.0
+	bonnie_voice_snd.panning_strength = 2.0
+	
+	if Global.night_number < 4:
+		return
+	
+	if Global.bonnie.current_location != Global.Location.WEST_HALL_CORNER:
+		return
+	
+	if not camera_view_active \
+	or camera_view.current_feed != Global.Location.WEST_HALL_CORNER:
+		bonnie_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.05)
+		return
+	
+	bonnie_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.2)
+	bonnie_voice_snd.panning_strength = 0.0
+
+
+func _on_chica_voice_interval_timeout() -> void:
+	chica_voice_snd.volume_linear = 0.0
+	chica_voice_snd.panning_strength = 2.0
+	
+	if Global.night_number < 4:
+		return
+	
+	if Global.chica.current_location != Global.Location.EAST_HALL_CORNER:
+		return
+	
+	if not camera_view_active \
+	or camera_view.current_feed != Global.Location.EAST_HALL_CORNER:
+		chica_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.05)
+		return
+	
+	chica_voice_snd.volume_linear = 0.01 + (float(randi_range(0, 4)) * 0.2)
+	chica_voice_snd.panning_strength = 0.0

@@ -54,7 +54,9 @@ enum WestHallCornerFrames {
 	NONE = 0,
 	BONNIE_1,
 	BONNIE_2,
-	BONNIE_3
+	BONNIE_3,
+	NONE_CREEPY,
+	NONE_GOLDEN_FREDDY
 }
 
 enum SupplyClosetFrames {
@@ -174,6 +176,16 @@ func _process(delta: float) -> void:
 			feed_sprite.frame = WestHallCornerFrames.BONNIE_2
 		else:
 			feed_sprite.frame = WestHallCornerFrames.BONNIE_3
+	
+	elif current_feed == Global.Location.EAST_HALL_CORNER \
+	and Global.chica.current_location == Global.Location.EAST_HALL_CORNER \
+	and Global.night_number >= 4:
+		if twitch_random < 25:
+			feed_sprite.frame = get_feed_frame()
+		elif twitch_random < 29:
+			feed_sprite.frame = EastHallCornerFrames.CHICA_2
+		else:
+			feed_sprite.frame = EastHallCornerFrames.CHICA_3
 
 
 func change_camera(location: Global.Location) -> void:
