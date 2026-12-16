@@ -6,6 +6,11 @@
 
 **OpenFreddy** is **free and open-source software** under GNU GPL v3.0. This does not extend to Five Nights at Freddy’s, its assets, its characters, or its original game code. Under no circumstances will the sharing of copyrighted media be tolerated in any OpenFreddy community spaces. Discussion involving the acquisition of the assets of Five Nights at Freddy’s without having a legally obtained copy from a legitimate distributor will be met with a ban, no exceptions.
 
+# Discord
+
+Join our community for announcements and discussion about OpenFreddy\!  
+[https\://discord.gg/7sHCBSTZX9](https://discord.gg/7sHCBSTZX9)
+
 # Features
 
 * Fully playable all the way through Night 7  
@@ -15,13 +20,15 @@
   * FPS limit  
   * VSync  
   * Fullscreen  
+  * Controller hints  
   * Texture filtering  
 * Improved UI  
   * Godot Control-based UI used whenever applicable, simplifying UI extension and customization  
   * Fixed-resolution UI text sprites replaced with scalable labels  
 * Improved controls  
-  * Office camera speed now linearly increases based on distance to edge of window  
-  * Buttons now react to individual clicks instead of a double-click being ignored
+  * Office camera speed linearly increases based on distance to edge of window  
+  * Buttons register a double-click as two separate clicks  
+  * Full gamepad support with Xbox and Playstation glyphs
 
 # Starter Guide
 
@@ -69,3 +76,7 @@ NOTE: Linux (Ubuntu/Debian) support is currently being worked on. In order to pl
 3. Once installed, press the “Export Project…” button located at the bottom of the “Export” window.  
 4. Save the program to a convenient location.  
 5. Once the exportation process completes, you’re done\! The OpenFreddy executable is located in the path you specified and is ready to play.
+
+# Contact
+
+If you need to reach me to discuss OpenFreddy, please send an email to [izzypunkrock@gmail.com](mailto:izzypunkrock@gmail.com).
