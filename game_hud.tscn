@@ -87,23 +87,26 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 2
-theme_override_constants/separation = 12
 alignment = 2
 
 [node name="Text" type="Label" parent="PowerDisplay/PowerLeftCounter" unique_id=859296486]
 layout_mode = 2
 text = "Power left:"
 label_settings = SubResource("LabelSettings_ies3b")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Percent" type="Label" parent="PowerDisplay/PowerLeftCounter" unique_id=896514049]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
 text = "100%"
 label_settings = ExtResource("10_ce6hl")
 
 [node name="UsageMeter" type="HBoxContainer" parent="PowerDisplay" unique_id=415727766]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 
 [node name="Text" type="Label" parent="PowerDisplay/UsageMeter" unique_id=1470775093]
 layout_mode = 2
