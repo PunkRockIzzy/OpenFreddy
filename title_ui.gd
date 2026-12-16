@@ -130,7 +130,7 @@ func update_settings() -> void:
 	$Settings/MarginContainer/MenuOptions/TextureFilter/OptionButton.selected = window.canvas_item_default_texture_filter
 
 
-## Sets the textures of controller guides to match the currently used controller.
+## Sets the textures of controller guides to match the currently used gamepad.
 func update_glyphs() -> void:
 	match Global.current_input_device:
 		Global.InputDevice.PAD_DUALSHOCK:

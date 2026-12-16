@@ -93,100 +93,19 @@ func _process(delta: float) -> void:
 	game_hud.update_power_left_counter()
 	game_hud.update_time_display(hour_counter)
 	
-	# Should the blackout sequence begin?
-	if Global.power_left <= 0 and not power_down:
+	if Global.power_left <= 0 and not power_down:	# Begin blackout sequence
 		power_down = true
 		power_ran_out.emit()
 	
-	# Looking at the kitchen on cams makes Chica and Freddy's
-	# kitchen sounds louder
-	if camera_view_active and camera_view.current_feed == Global.Location.KITCHEN:
-		kitchen_snd.volume_linear = 1.0
-		kitchen_snd.panning_strength = 0.0
-		freddy_music_box_snd.volume_linear = 1.0
-		freddy_music_box_snd.panning_strength = 0.0
-	else:
-		if camera_view_active and camera_view.current_feed == Global.Location.PIRATE_COVE:
-			$Sound/PirateSong.volume_linear = 1.0
-			$Sound/PirateSong.panning_strength = 0.0
-		else:
-			$Sound/PirateSong.volume_linear = 0.15
-			$Sound/PirateSong.panning_strength = 2.0
-		
-		kitchen_snd.volume_linear = 0.2
-		kitchen_snd.panning_strength = 2.0
-		freddy_music_box_snd.volume_linear = 0.2
-		freddy_music_box_snd.panning_strength = 2.0
+	update_location_sounds()
 	
-	var bonnie_danger: bool = Global.bonnie.current_location in [
-		Global.Location.WEST_HALL,
-		Global.Location.WEST_HALL_CORNER,
-		Global.Location.SUPPLY_CLOSET,
-		Global.Location.LEFT_DOOR,
-		Global.Location.OFFICE
-	]
-	var chica_danger: bool = Global.chica.current_location in [
-		Global.Location.EAST_HALL,
-		Global.Location.EAST_HALL_CORNER,
-		Global.Location.KITCHEN,
-		Global.Location.RIGHT_DOOR,
-		Global.Location.OFFICE
-	]
-	var foxy_danger: bool = Global.foxy.current_state >= Foxy.State.PEEKING
+	update_danger_ambience()
 	
-	if office.freddy_inside:
-		danger_ambience_snd.volume_linear = 1.0
-	elif foxy_danger:
-		if bonnie_danger and chica_danger:
-			danger_ambience_snd.volume_linear = 0.75
-		elif bonnie_danger or chica_danger:
-			danger_ambience_snd.volume_linear = 0.5
-		else:
-			danger_ambience_snd.volume_linear = 0.3
-	elif bonnie_danger or chica_danger:
-		danger_ambience_snd.volume_linear = 0.3
-	else:
-		danger_ambience_snd.volume_linear = 0.0
+	update_stall_timers(delta)
 	
-	if Global.foxy.camera_stall_time > 0.0:
-		Global.foxy.camera_stall_time -= delta
+	update_controller_guides_visibility()
 	
-	if Global.freddy.camera_stall_time > 0.0:
-		Global.freddy.camera_stall_time -= delta
-	
-	if Input.is_action_pressed("Dev Cheat Activate 1"):
-		if Input.is_action_pressed("Dev Cheat Activate 2"):
-			if Input.is_action_just_pressed("Dev Cheat Skip Night"):
-				night_completed.emit()
-			elif Input.is_action_just_pressed("Dev Cheat Power Out"):
-				Global.power_left = 0
-			elif Input.is_action_just_pressed("Dev Cheat Bonnie Jumpscare"):
-				_on_jumpscare_delay_timeout(bonnie_jumpscare)
-				bonnie_jumpscare.show()
-				bonnie_jumpscare_shader.show()
-			elif Input.is_action_just_pressed("Dev Cheat Chica Jumpscare"):
-				_on_jumpscare_delay_timeout(chica_jumpscare)
-				chica_jumpscare.show()
-				chica_jumpscare_shader.show()
-			elif Input.is_action_just_pressed("Dev Cheat Foxy Jumpscare"):
-				_on_jumpscare_delay_timeout(foxy_jumpscare)
-				foxy_jumpscare.show()
-				foxy_jumpscare_shader.show()
-			elif Input.is_action_just_pressed("Dev Cheat Freddy Jumpscare"):
-				_on_jumpscare_delay_timeout(freddy_jumpscare)
-				freddy_jumpscare.show()
-				freddy_jumpscare_shader.show()
-			elif Input.is_action_just_pressed("Dev Cheat Freddy Power Out Jumpscare"):
-				freddy_power_out_jumpscare.show()
-				_on_jumpscare_delay_timeout(freddy_power_out_jumpscare)
-	
-	if Global.show_controller_guides \
-	and Global.current_input_device != Global.InputDevice.KBM:
-		if not $Office/ControllerGlyphs.visible:
-			$Office/ControllerGlyphs.show()
-	else:
-		if $Office/ControllerGlyphs.visible:
-			$Office/ControllerGlyphs.hide()
+	update_dev_cheat_input()
 
 
 func _physics_process(delta: float) -> void:
@@ -276,6 +195,29 @@ func init_game() -> void:
 	chica_voice_snd.play()
 
 
+## Sets textures of controller guides to match currently used gamepad.
+func update_glyphs() -> void:
+	match Global.current_input_device:
+		# Playstation gamepad
+		Global.InputDevice.PAD_DUALSHOCK:
+			var glyphs := Global.DS4_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["l1"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["l2"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["r1"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["r2"]
+		
+		# All other gamepads use Xbox glyphs for now
+		_:
+			var glyphs := Global.XBOX_GLYPHS
+			
+			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["lb"]
+			$Office/ControllerGlyphs/LeftLight.texture = glyphs["lt"]
+			$Office/ControllerGlyphs/RightDoor.texture = glyphs["rb"]
+			$Office/ControllerGlyphs/RightLight.texture = glyphs["rt"]
+
+
+## Synchronizes power_usage with current game state.
 func update_power_usage() -> void:
 	power_usage = 1
 	if office.left_door_active:
@@ -288,25 +230,122 @@ func update_power_usage() -> void:
 		power_usage += 1
 
 
-func update_glyphs() -> void:
-	match Global.current_input_device:
-		Global.InputDevice.PAD_DUALSHOCK:
-			var glyphs := Global.DS4_GLYPHS
-			
-			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["l1"]
-			$Office/ControllerGlyphs/LeftLight.texture = glyphs["l2"]
-			$Office/ControllerGlyphs/RightDoor.texture = glyphs["r1"]
-			$Office/ControllerGlyphs/RightLight.texture = glyphs["r2"]
+## Set volume of room specific sounds based on camera view location.
+func update_location_sounds() -> void:
+	# Looking at the kitchen on cams makes Chica and Freddy's kitchen sounds
+	# louder
+	if camera_view_active and camera_view.current_feed == Global.Location.KITCHEN:
+		kitchen_snd.volume_linear = 1.0
+		kitchen_snd.panning_strength = 0.0
+		freddy_music_box_snd.volume_linear = 1.0
+		freddy_music_box_snd.panning_strength = 0.0
+	else:
+		# Looking at Pirate Cove make Foxy's pirate song louder
+		if camera_view_active and camera_view.current_feed == Global.Location.PIRATE_COVE:
+			pirate_song_snd.volume_linear = 1.0
+			pirate_song_snd.panning_strength = 0.0
+		else:
+			pirate_song_snd.volume_linear = 0.15
+			pirate_song_snd.panning_strength = 2.0
 		
-		_:
-			var glyphs := Global.XBOX_GLYPHS
+		kitchen_snd.volume_linear = 0.2
+		kitchen_snd.panning_strength = 2.0
+		freddy_music_box_snd.volume_linear = 0.2
+		freddy_music_box_snd.panning_strength = 2.0
+
+
+## Set danger ambience volume based on animatronic locations.
+func update_danger_ambience() -> void:
+	# True when Bonnie is in West Hall or closer
+	var bonnie_danger: bool = Global.bonnie.current_location in [
+		Global.Location.WEST_HALL,
+		Global.Location.WEST_HALL_CORNER,
+		Global.Location.SUPPLY_CLOSET,
+		Global.Location.LEFT_DOOR,
+		Global.Location.OFFICE
+	]
+	# True when Chica is in East Hall or closer
+	var chica_danger: bool = Global.chica.current_location in [
+		Global.Location.EAST_HALL,
+		Global.Location.EAST_HALL_CORNER,
+		Global.Location.KITCHEN,
+		Global.Location.RIGHT_DOOR,
+		Global.Location.OFFICE
+	]
+	# True when Foxy is peeking, ready to run, or on his way
+	var foxy_danger: bool = Global.foxy.current_state >= Foxy.State.PEEKING
+	
+	if office.freddy_inside:
+		danger_ambience_snd.volume_linear = 1.0			# Danger ambience plays at max volume when Freddy is in the office
+	elif foxy_danger:
+		if bonnie_danger and chica_danger:
+			danger_ambience_snd.volume_linear = 0.75	# All 3 danger conditions
+		elif bonnie_danger or chica_danger:
+			danger_ambience_snd.volume_linear = 0.5		# 2 danger conditions
+		else:
+			danger_ambience_snd.volume_linear = 0.3		# 1 danger condition
+	elif bonnie_danger or chica_danger:
+		danger_ambience_snd.volume_linear = 0.3			# 1-2 danger conditions
+	else:
+		danger_ambience_snd.volume_linear = 0.0			# 0 danger conditions
+
+
+## Checks dev cheat inputs and handles relevant behavior.
+func update_dev_cheat_input() -> void:
+	if Input.is_action_pressed("Dev Cheat Activate 1"):
+		if Input.is_action_pressed("Dev Cheat Activate 2"):
+			if Input.is_action_just_pressed("Dev Cheat Skip Night"):
+				night_completed.emit()
 			
-			$Office/ControllerGlyphs/LeftDoor.texture = glyphs["lb"]
-			$Office/ControllerGlyphs/LeftLight.texture = glyphs["lt"]
-			$Office/ControllerGlyphs/RightDoor.texture = glyphs["rb"]
-			$Office/ControllerGlyphs/RightLight.texture = glyphs["rt"]
+			elif Input.is_action_just_pressed("Dev Cheat Power Out"):
+				Global.power_left = 0
+			
+			elif Input.is_action_just_pressed("Dev Cheat Bonnie Jumpscare"):
+				_on_jumpscare_delay_timeout(bonnie_jumpscare)
+				bonnie_jumpscare.show()
+				bonnie_jumpscare_shader.show()
+			
+			elif Input.is_action_just_pressed("Dev Cheat Chica Jumpscare"):
+				_on_jumpscare_delay_timeout(chica_jumpscare)
+				chica_jumpscare.show()
+				chica_jumpscare_shader.show()
+			
+			elif Input.is_action_just_pressed("Dev Cheat Foxy Jumpscare"):
+				_on_jumpscare_delay_timeout(foxy_jumpscare)
+				foxy_jumpscare.show()
+				foxy_jumpscare_shader.show()
+			
+			elif Input.is_action_just_pressed("Dev Cheat Freddy Jumpscare"):
+				_on_jumpscare_delay_timeout(freddy_jumpscare)
+				freddy_jumpscare.show()
+				freddy_jumpscare_shader.show()
+			
+			elif Input.is_action_just_pressed("Dev Cheat Freddy Power Out Jumpscare"):
+				freddy_power_out_jumpscare.show()
+				_on_jumpscare_delay_timeout(freddy_power_out_jumpscare)
 
 
+## Decrement Foxy and Freddy's camera stall timers.
+func update_stall_timers(delta: float) -> void:
+	if Global.foxy.camera_stall_time > 0.0:
+		Global.foxy.camera_stall_time -= delta
+	
+	if Global.freddy.camera_stall_time > 0.0:
+		Global.freddy.camera_stall_time -= delta
+
+
+## Set controller guide visibility based on current input device.
+func update_controller_guides_visibility() -> void:
+	if Global.show_controller_guides \
+	and Global.current_input_device != Global.InputDevice.KBM:
+		if not $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.show()
+	else:
+		if $Office/ControllerGlyphs.visible:
+			$Office/ControllerGlyphs.hide()
+
+
+## Update variables related to hallucination event.
 func update_hallucination_vars(delta: float) -> void:
 	hallucination_random = randi_range(0, 9)
 	
@@ -330,6 +369,7 @@ func update_hallucination_vars(delta: float) -> void:
 		hallucination_snd.volume_linear = 0.0
 
 
+## Change game state from "office mode" to "camera view mode".
 func show_camera_view() -> void:
 	office_camera.enabled = false
 	camera_view_camera.enabled = true
@@ -341,6 +381,7 @@ func show_camera_view() -> void:
 	office.hide()
 
 
+## Change game state from "camera view mode" to "office mode".
 func hide_camera_view() -> void:
 	camera_view_camera.enabled = false
 	office_camera.enabled = true
@@ -348,9 +389,10 @@ func hide_camera_view() -> void:
 	camera_view.hide()
 	camera_view_ui.hide()
 	
-	Global.foxy.camera_stall_time = randf_range(0.83, 17.48)  # frame counts in original game
+	Global.foxy.camera_stall_time = randf_range(0.83, 17.48)	# frame counts in original game
 
 
+## Play animation for flipping monitor up, update related jumpscare variables
 func monitor_flip_up() -> void:
 	monitor_flip_anim.show()
 	monitor_flip_anim.play("default")
@@ -360,6 +402,7 @@ func monitor_flip_up() -> void:
 		freddy_jumpscare_interval.stop()
 
 
+## Play animation for flipping monitor down, update related jumpscare variables
 func monitor_flip_down() -> void:
 	monitor_flip_anim.show()
 	monitor_flip_anim.play("default", -1.0, true)
