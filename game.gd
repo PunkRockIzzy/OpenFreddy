@@ -41,22 +41,22 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var fan_snd: AudioStreamPlayer = $Sound/Fan
 @onready var monitor_flip_snd: AudioStreamPlayer = $Sound/MonitorFlip
 @onready var jumpscare_snd: AudioStreamPlayer = $Sound/Jumpscare
-@onready var organ_snd: AudioStreamPlayer2D = $Sound/Organ
-@onready var bonnie_footsteps_snd: AudioStreamPlayer2D = $Sound/BonnieFootsteps
-@onready var chica_footsteps_snd: AudioStreamPlayer2D = $Sound/ChicaFootsteps
 @onready var phone_call_snd: AudioStreamPlayer = $Sound/PhoneCall
 @onready var breath_snd: AudioStreamPlayer = $Sound/Breath
-@onready var kitchen_snd: AudioStreamPlayer2D = $Sound/Kitchen
-@onready var pirate_song_snd: AudioStreamPlayer2D = $Sound/PirateSong
-@onready var foxy_knock_snd: AudioStreamPlayer2D = $Sound/FoxyKnock
-@onready var freddy_laugh_snd: AudioStreamPlayer2D = $Sound/FreddyLaugh
-@onready var freddy_music_box_snd: AudioStreamPlayer2D = $Sound/FreddyMusicBox
 @onready var power_down_snd: AudioStreamPlayer = $Sound/PowerDown
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
 @onready var bonnie_voice_snd: AudioStreamPlayer2D = $Sound/BonnieVoice
 @onready var chica_voice_snd: AudioStreamPlayer2D = $Sound/ChicaVoice
+@onready var organ_snd: AudioStreamPlayer2D = $Sound/Organ
+@onready var bonnie_footsteps_snd: AudioStreamPlayer2D = $Sound/BonnieFootsteps
+@onready var chica_footsteps_snd: AudioStreamPlayer2D = $Sound/ChicaFootsteps
+@onready var kitchen_snd: AudioStreamPlayer2D = $Sound/Kitchen
+@onready var pirate_song_snd: AudioStreamPlayer2D = $Sound/PirateSong
+@onready var foxy_knock_snd: AudioStreamPlayer2D = $Sound/FoxyKnock
+@onready var freddy_laugh_snd: AudioStreamPlayer2D = $Sound/FreddyLaugh
+@onready var freddy_music_box_snd: AudioStreamPlayer2D = $Sound/FreddyMusicBox
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -144,7 +144,7 @@ func init_game() -> void:
 	Global.freddy.current_location = Global.Location.SHOW_STAGE
 	Global.foxy.current_state = Foxy.State.HIDING
 	
-	Global.golden_freddy_primed = true
+	Global.golden_freddy_primed = false
 	Global.golden_freddy_seen = false
 	Global.golden_freddy_appeared = false
 	

@@ -315,9 +315,6 @@ stream = ExtResource("44_87ddb")
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
 stream = ExtResource("49_v33yl")
 
-[node name="AnimatronicVoice" type="AudioStreamPlayer" parent="Sound" unique_id=1495630001]
-stream = ExtResource("49_v33yl")
-
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)
 
