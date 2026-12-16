@@ -261,7 +261,7 @@ grow_vertical = 0
 
 [node name="Label" type="Label" parent="CopyrightText" unique_id=1149732109]
 layout_mode = 2
-text = "Original game, art: ©︎2014 Scott Cawthon"
+text = "Original game, art: ©︎2014-2026 Scott Cawthon"
 label_settings = ExtResource("5_5cejk")
 horizontal_alignment = 2
 
