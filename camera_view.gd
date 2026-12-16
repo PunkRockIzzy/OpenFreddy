@@ -1,6 +1,8 @@
 class_name CameraView
 extends Node2D
 
+@export var cut_feed_sounds: Array[AudioStreamWAV]
+
 const CAM_SPEED: float = 100.0
 const WEST_HALL_FLICKER_INTERVAL: float = 0.04
 
@@ -383,6 +385,7 @@ func cut_feed() -> void:
 	feed_sprite.hide()
 	static_alpha_interval.stop()
 	static_sprite.self_modulate.a8 = 255
+	cut_feed_snd.stream = cut_feed_sounds.pick_random()
 	cut_feed_snd.play()
 	cut_feed_timer.start()
 	blip_flash.show()

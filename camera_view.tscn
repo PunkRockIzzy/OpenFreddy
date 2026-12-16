@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://d56wh2iee308" path="res://Art/Camera View/1A Show Stage/AllRegular.png" id="1_5axfo"]
 [ext_resource type="Script" uid="uid://cym8r5oi52q4t" path="res://camera_view.gd" id="1_5bfdc"]
+[ext_resource type="AudioStream" uid="uid://c340oevgf3ynf" path="res://Sound/garble1.wav" id="3_7ewqy"]
 [ext_resource type="Texture2D" uid="uid://msxqjaji7v0d" path="res://Art/Camera View/1A Show Stage/FreddyAndChica.png" id="3_tnisv"]
+[ext_resource type="AudioStream" uid="uid://tih4j20c7mq5" path="res://Sound/garble2.wav" id="4_c0mpk"]
 [ext_resource type="Texture2D" uid="uid://1nhydlgqpl1v" path="res://Art/Camera View/1A Show Stage/FreddyAndBonnie.png" id="4_mp8vd"]
 [ext_resource type="Texture2D" uid="uid://bnln68j0vx23t" path="res://Art/Camera View/1A Show Stage/FreddyOnlyRegular.png" id="5_6wch8"]
+[ext_resource type="AudioStream" uid="uid://w4o27yysybyw" path="res://Sound/garble3.wav" id="5_wgcrd"]
 [ext_resource type="Texture2D" uid="uid://ch3qewj0t24l8" path="res://Art/Camera View/1A Show Stage/FreddyOnlyLooking.png" id="6_wuihr"]
 [ext_resource type="Texture2D" uid="uid://b6vvvy56tq2yg" path="res://Art/Camera View/1A Show Stage/None.png" id="7_rlods"]
 [ext_resource type="Texture2D" uid="uid://cqlgk5rqqabe6" path="res://Art/Camera View/1B Dining Area/None.png" id="8_tgwxq"]
@@ -497,6 +500,7 @@ animations = [{
 
 [node name="CameraView" type="Node2D" unique_id=1849743992]
 script = ExtResource("1_5bfdc")
+cut_feed_sounds = Array[AudioStreamWAV]([ExtResource("47_fbfh1"), ExtResource("3_7ewqy"), ExtResource("4_c0mpk"), ExtResource("5_wgcrd")])
 
 [node name="FeedSprite" type="AnimatedSprite2D" parent="." unique_id=379633754]
 sprite_frames = SubResource("SpriteFrames_34qc1")
@@ -569,7 +573,6 @@ stream = ExtResource("39_1u83u")
 autoplay = true
 
 [node name="CutFeed" type="AudioStreamPlayer" parent="Sound" unique_id=1779355063]
-stream = ExtResource("47_fbfh1")
 
 [node name="FoxyRun" type="AudioStreamPlayer" parent="Sound" unique_id=1689904615]
 stream = ExtResource("89_djw4p")
