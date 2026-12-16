@@ -59,6 +59,7 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var foxy_knock_snd: AudioStreamPlayer2D = $Sound/FoxyKnock
 @onready var freddy_laugh_snd: AudioStreamPlayer2D = $Sound/FreddyLaugh
 @onready var freddy_music_box_snd: AudioStreamPlayer2D = $Sound/FreddyMusicBox
+@onready var freddy_footsteps_snd: AudioStreamPlayer2D = $Sound/FreddyFootsteps
 
 var camera_view_active: bool = false
 var power_usage: int = 1
@@ -609,24 +610,37 @@ func _on_freddy_location_changed(new_location: Global.Location, old_location: Gl
 		Global.Location.SHOW_STAGE:
 			freddy_laugh_snd.volume_linear = 0.25
 			freddy_laugh_snd.panning_strength = 0.0
+			freddy_footsteps_snd.volume_linear = 0.25
+			freddy_footsteps_snd.panning_strength = 0.0
 		Global.Location.DINING_AREA:
 			freddy_laugh_snd.volume_linear = 0.35
 			freddy_laugh_snd.panning_strength = 0.75
+			freddy_footsteps_snd.volume_linear = 0.35
+			freddy_footsteps_snd.panning_strength = 0.75
 		Global.Location.RESTROOMS:
 			freddy_laugh_snd.volume_linear = 0.35
 			freddy_laugh_snd.panning_strength = 1.0
+			freddy_footsteps_snd.volume_linear = 0.35
+			freddy_footsteps_snd.panning_strength = 1.0
 		Global.Location.EAST_HALL:
 			freddy_laugh_snd.volume_linear = 0.6
 			freddy_laugh_snd.panning_strength = 2.0
+			freddy_footsteps_snd.volume_linear = 0.6
+			freddy_footsteps_snd.panning_strength = 2.0
 		Global.Location.KITCHEN:
 			freddy_laugh_snd.volume_linear = 0.6
 			freddy_laugh_snd.panning_strength = 2.0
+			freddy_footsteps_snd.volume_linear = 0.6
+			freddy_footsteps_snd.panning_strength = 2.0
 		Global.Location.EAST_HALL_CORNER:
 			freddy_laugh_snd.volume_linear = 0.8
 			freddy_laugh_snd.panning_strength = 2.5
+			freddy_footsteps_snd.volume_linear = 0.8
+			freddy_footsteps_snd.panning_strength = 2.5
 	
 	freddy_laugh_snd.stream = freddy_laughs.pick_random()
 	freddy_laugh_snd.play()
+	freddy_footsteps_snd.play()
 	
 	if new_location == Global.Location.KITCHEN:
 		if not freddy_music_box_snd.playing:

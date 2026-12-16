@@ -60,6 +60,7 @@
 [ext_resource type="AudioStream" uid="uid://bsra23gadqykt" path="res://Sound/CAMERA_VIDEO_LOA_60105303.wav" id="48_mc3al"]
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
 [ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="54_3gvs5"]
+[ext_resource type="AudioStream" uid="uid://ce3xsq8t3s31v" path="res://Sound/running fast3.wav" id="56_bqa6y"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
 animations = [{
@@ -325,6 +326,10 @@ stream = ExtResource("54_3gvs5")
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)
+
+[node name="FreddyFootsteps" type="AudioStreamPlayer2D" parent="Sound" unique_id=1717436448]
+position = Vector2(608, 0)
+stream = ExtResource("56_bqa6y")
 
 [node name="FreddyMusicBox" type="AudioStreamPlayer2D" parent="Sound" unique_id=302252949]
 position = Vector2(624, 0)
