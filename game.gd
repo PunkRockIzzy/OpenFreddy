@@ -49,6 +49,7 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
 @onready var freddy_whisper_snd: AudioStreamPlayer = $Sound/FreddyWhisper
+@onready var knocking_snd: AudioStreamPlayer = $Sound/Knocking
 @onready var bonnie_voice_snd: AudioStreamPlayer2D = $Sound/BonnieVoice
 @onready var chica_voice_snd: AudioStreamPlayer2D = $Sound/ChicaVoice
 @onready var organ_snd: AudioStreamPlayer2D = $Sound/Organ
@@ -926,3 +927,14 @@ func _on_golden_freddy_interval_timeout() -> void:
 
 func _on_golden_freddy_death_timer_timeout() -> void:
 	golden_freddy_got_you.emit()
+
+
+func _on_knocking_interval_timeout() -> void:
+	if knocking_snd.playing:
+		return
+	
+	if randi_range(1, 50) != 1:
+		return
+	
+	knocking_snd.volume_linear = float(randi_range(10, 50)) * 0.01
+	knocking_snd.play()

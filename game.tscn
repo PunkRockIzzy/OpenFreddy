@@ -61,6 +61,7 @@
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
 [ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="54_3gvs5"]
 [ext_resource type="AudioStream" uid="uid://ce3xsq8t3s31v" path="res://Sound/running fast3.wav" id="56_bqa6y"]
+[ext_resource type="AudioStream" uid="uid://ds4co3grgxg6w" path="res://Sound/DOOR_POUNDING_ME_D0291401.wav" id="56_du4n2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
 animations = [{
@@ -246,6 +247,10 @@ wait_time = 5.0
 
 [node name="KitchenSoundInterval" type="Timer" parent="." unique_id=1106179278]
 
+[node name="KnockingInterval" type="Timer" parent="." unique_id=226508954]
+wait_time = 10.0
+autostart = true
+
 [node name="FoxyArrivalDelay" type="Timer" parent="." unique_id=1281764954]
 wait_time = 0.5
 one_shot = true
@@ -324,6 +329,9 @@ stream = ExtResource("49_v33yl")
 [node name="FreddyWhisper" type="AudioStreamPlayer" parent="Sound" unique_id=65950405]
 stream = ExtResource("54_3gvs5")
 
+[node name="Knocking" type="AudioStreamPlayer" parent="Sound" unique_id=18484204]
+stream = ExtResource("56_du4n2")
+
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)
 
@@ -398,6 +406,7 @@ panning_strength = 2.0
 [connection signal="timeout" from="JumpscareLength" to="." method="_on_jumpscare_length_timeout"]
 [connection signal="timeout" from="BreathSoundInterval" to="." method="_on_breath_sound_interval_timeout"]
 [connection signal="timeout" from="KitchenSoundInterval" to="." method="_on_kitchen_sound_interval_timeout"]
+[connection signal="timeout" from="KnockingInterval" to="." method="_on_knocking_interval_timeout"]
 [connection signal="timeout" from="FoxyArrivalDelay" to="." method="_on_foxy_arrival_delay_timeout"]
 [connection signal="timeout" from="PirateSongInterval" to="." method="_on_pirate_song_interval_timeout"]
 [connection signal="timeout" from="FreddyJumpscareInterval" to="." method="_on_freddy_jumpscare_interval_timeout"]
