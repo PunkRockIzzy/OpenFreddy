@@ -39,7 +39,8 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 
 @onready var cold_presence_snd: AudioStreamPlayer = $Sound/ColdPresence
 @onready var fan_snd: AudioStreamPlayer = $Sound/Fan
-@onready var monitor_flip_snd: AudioStreamPlayer = $Sound/MonitorFlip
+@onready var monitor_flip_up_snd: AudioStreamPlayer = $Sound/MonitorFlipUp
+@onready var monitor_flip_down_snd: AudioStreamPlayer = $Sound/MonitorFlipDown
 @onready var jumpscare_snd: AudioStreamPlayer = $Sound/Jumpscare
 @onready var phone_call_snd: AudioStreamPlayer = $Sound/PhoneCall
 @onready var breath_snd: AudioStreamPlayer = $Sound/Breath
@@ -397,7 +398,8 @@ func hide_camera_view() -> void:
 func monitor_flip_up() -> void:
 	monitor_flip_anim.show()
 	monitor_flip_anim.play("default")
-	monitor_flip_snd.play()
+	monitor_flip_down_snd.stop()
+	monitor_flip_up_snd.play()
 	
 	if office.freddy_inside:
 		freddy_jumpscare_interval.stop()
@@ -407,7 +409,8 @@ func monitor_flip_up() -> void:
 func monitor_flip_down() -> void:
 	monitor_flip_anim.show()
 	monitor_flip_anim.play("default", -1.0, true)
-	monitor_flip_snd.play()
+	monitor_flip_up_snd.stop()
+	monitor_flip_down_snd.play()
 	
 	if office.bonnie_inside:
 		bonnie_jumpscare.frame = 0

@@ -57,6 +57,7 @@
 [ext_resource type="AudioStream" uid="uid://bhdndyqlmqe5p" path="res://Sound/ambience2.wav" id="42_lwlx3"]
 [ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
 [ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
+[ext_resource type="AudioStream" uid="uid://bsra23gadqykt" path="res://Sound/CAMERA_VIDEO_LOA_60105303.wav" id="48_mc3al"]
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
 [ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="54_3gvs5"]
 
@@ -293,7 +294,10 @@ stream = ExtResource("17_e36ub")
 volume_db = -9.244
 autoplay = true
 
-[node name="MonitorFlip" type="AudioStreamPlayer" parent="Sound" unique_id=220166808]
+[node name="MonitorFlipUp" type="AudioStreamPlayer" parent="Sound" unique_id=1490140172]
+stream = ExtResource("48_mc3al")
+
+[node name="MonitorFlipDown" type="AudioStreamPlayer" parent="Sound" unique_id=220166808]
 stream = ExtResource("17_e8heu")
 
 [node name="Jumpscare" type="AudioStreamPlayer" parent="Sound" unique_id=1003300835]
