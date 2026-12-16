@@ -163,6 +163,7 @@ func init_custom_night_setup_scene() -> void:
 	new_scene.faded_in.connect(_on_custom_night_setup_faded_in)
 	new_scene.start_game.connect(_on_custom_night_setup_start_game)
 	new_scene.return_to_title.connect(_on_custom_night_setup_return_to_title)
+	new_scene.easter_egg.connect(_on_golden_freddy_got_you)
 	
 	set_active_scene_from_node(new_scene)
 	

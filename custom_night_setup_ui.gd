@@ -12,6 +12,7 @@ var grabbed_focus: bool = false
 signal faded_in(my_node: Node)
 signal start_game
 signal return_to_title
+signal easter_egg
 
 
 # Called when the node enters the scene tree for the first time.
@@ -83,7 +84,13 @@ func _on_foxy_increase_button_pressed() -> void:
 
 
 func _on_ready_button_pressed() -> void:
-	start_game.emit()
+	if Global.freddy.ai_level == 1 \
+	and Global.bonnie.ai_level == 9 \
+	and Global.chica.ai_level == 8 \
+	and Global.foxy.ai_level == 7:
+		easter_egg.emit()
+	else:
+		start_game.emit()
 
 
 func _on_back_button_pressed() -> void:
