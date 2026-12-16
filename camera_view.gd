@@ -451,6 +451,10 @@ func _on_visibility_changed() -> void:
 		update_feed()
 		cam_whir_snd.volume_linear = 1.0
 		cut_feed_snd.volume_linear = 1.0
+		
+		blip_flash.show()
+		blip_flash.play()
+		blip_snd.play()
 	else:
 		if cam_whir_snd != null: cam_whir_snd.volume_linear = 0.0
 		if cut_feed_snd != null: cut_feed_snd.volume_linear = 0.0
