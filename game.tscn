@@ -58,6 +58,7 @@
 [ext_resource type="AudioStream" uid="uid://c5y2tawworqss" path="res://Sound/EerieAmbienceLargeSca_MV005.wav" id="44_87ddb"]
 [ext_resource type="AudioStream" uid="uid://ck47i6b2gq32q" path="res://Sound/pirate song2.wav" id="44_t46w6"]
 [ext_resource type="AudioStream" uid="uid://dr02xh43x6wyo" path="res://Sound/robotvoice.wav" id="49_v33yl"]
+[ext_resource type="AudioStream" uid="uid://d4fn4qdj2ojxw" path="res://Sound/whispering2.wav" id="54_3gvs5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jktm"]
 animations = [{
@@ -314,6 +315,9 @@ stream = ExtResource("44_87ddb")
 
 [node name="Hallucination" type="AudioStreamPlayer" parent="Sound" unique_id=852758419]
 stream = ExtResource("49_v33yl")
+
+[node name="FreddyWhisper" type="AudioStreamPlayer" parent="Sound" unique_id=65950405]
+stream = ExtResource("54_3gvs5")
 
 [node name="FreddyLaugh" type="AudioStreamPlayer2D" parent="Sound" unique_id=44529416]
 position = Vector2(648, 0)

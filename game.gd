@@ -47,6 +47,7 @@ const HALLUCINATION_LENGTH: float = 0.016666666667 * 100.0	# 100 frames at 60 FP
 @onready var power_out_ambience_snd: AudioStreamPlayer = $Sound/PowerOutAmbience
 @onready var danger_ambience_snd: AudioStreamPlayer = $Sound/DangerAmbience
 @onready var hallucination_snd: AudioStreamPlayer = $Sound/Hallucination
+@onready var freddy_whisper_snd: AudioStreamPlayer = $Sound/FreddyWhisper
 @onready var bonnie_voice_snd: AudioStreamPlayer2D = $Sound/BonnieVoice
 @onready var chica_voice_snd: AudioStreamPlayer2D = $Sound/ChicaVoice
 @onready var organ_snd: AudioStreamPlayer2D = $Sound/Organ
@@ -633,6 +634,8 @@ func _on_freddy_location_changed(new_location: Global.Location, old_location: Gl
 	if new_location == Global.Location.OFFICE:
 		if not camera_view_active:
 			freddy_jumpscare_interval.start()
+		
+		freddy_whisper_snd.play()
 		print("Freddy got in")
 	else:
 		print("Freddy moved to ", camera_view.CAM_FEED_ANIMS[Global.freddy.current_location])
@@ -803,6 +806,7 @@ func _on_power_ran_out() -> void:
 	organ_snd.stop()
 	
 	power_down_snd.play()
+	power_out_ambience_snd.volume_linear = 0.5
 	power_out_ambience_snd.play()
 	
 	freddy_power_out_appear_timer.start()
