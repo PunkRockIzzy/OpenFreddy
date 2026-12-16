@@ -15,6 +15,7 @@ signal shut_up_scott
 func _ready() -> void:
 	update_night_number()
 	update_glyphs()
+	Global.input_device_changed.connect(_on_input_device_changed)
 
 
 func _process(_delta: float) -> void:
