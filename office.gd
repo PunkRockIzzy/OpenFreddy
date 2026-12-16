@@ -74,6 +74,12 @@ func _ready() -> void:
 	sprite.animation = "default"
 	left_door.frame = 0
 	right_door.frame = 0
+	
+	left_light_snd.volume_linear = 0.0
+	left_light_snd.play()
+	
+	right_light_snd.volume_linear = 0.0
+	right_light_snd.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -146,16 +152,14 @@ func update_camera(delta: float) -> void:
 
 func update_sound() -> void:
 	if sprite.animation == "left_light":
-		if not left_light_snd.playing:
-			left_light_snd.play()
+		left_light_snd.volume_linear = 1.0
 	else:
-		left_light_snd.stop()
+		left_light_snd.volume_linear = 0.0
 	
 	if sprite.animation == "right_light":
-		if not right_light_snd.playing:
-			right_light_snd.play()
+		right_light_snd.volume_linear = 1.0
 	else:
-		right_light_snd.stop()
+		right_light_snd.volume_linear = 0.0
 
 
 func update_sprite() -> void:
