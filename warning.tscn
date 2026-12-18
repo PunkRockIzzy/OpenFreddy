@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://fiqcndjqx8dy"]
 
 [ext_resource type="Script" uid="uid://bynebxj63ufjc" path="res://warning.gd" id="1_jupec"]
+[ext_resource type="FontFile" uid="uid://bf58k5fh3uh8g" path="res://Font/consolas_bold.ttf" id="2_8hufe"]
 [ext_resource type="LabelSettings" uid="uid://bjwsuikp2pedq" path="res://label_settings_title_small.tres" id="2_jupec"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygdq2"]
+font = ExtResource("2_8hufe")
+font_size = 20
 
 [sub_resource type="Animation" id="Animation_8hufe"]
 length = 0.001
@@ -68,7 +73,7 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1643579463]
 layout_mode = 2
 text = "WARNING!"
-label_settings = ExtResource("2_jupec")
+label_settings = SubResource("LabelSettings_ygdq2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
