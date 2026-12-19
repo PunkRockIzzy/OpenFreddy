@@ -36,7 +36,13 @@ const AI_LEVELS: Array[int] = [0, 1, 5, 4, 7, 12]
 
 @export_range(0, 20) var ai_level: int = 0
 
-var current_location: Global.Location = Global.Location.SHOW_STAGE
+var current_location: Global.Location = Global.Location.SHOW_STAGE:
+	get:
+		return current_location
+	set(new_location):
+		var old_location = current_location
+		current_location = new_location
+		location_changed.emit(new_location, old_location)
 
 signal location_changed(new_location: Global.Location, old_location: Global.Location)
 
@@ -58,6 +64,4 @@ func attempt_movement() -> void:
 
 
 func change_location(new_location: Global.Location) -> void:
-	var old_location: Global.Location = current_location
 	current_location = new_location
-	location_changed.emit(current_location, old_location)

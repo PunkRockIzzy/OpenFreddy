@@ -27,7 +27,13 @@ const STALL_TIMES: Array[float] = [
 
 @export_range(0, 20) var ai_level = 0
 
-var current_location: Global.Location = Global.Location.SHOW_STAGE
+var current_location: Global.Location = Global.Location.SHOW_STAGE:
+	get:
+		return current_location
+	set(new_location):
+		var old_location = current_location
+		current_location = new_location
+		location_changed.emit(new_location, old_location)
 
 var camera_stall_time: float = 0.0
 

@@ -12,7 +12,13 @@ enum State {
 
 @export_range(0, 20) var ai_level: int = 0
 
-var current_state: State = State.HIDING
+var current_state: State = State.HIDING:
+	get:
+		return current_state
+	set(state):
+		current_state = state
+		state_changed.emit(state)
+
 var camera_stall_time: float = 0.0
 
 signal state_changed(state: State)
@@ -29,4 +35,3 @@ func attempt_movement() -> void:
 
 func set_state(state: State) -> void:
 	current_state = state
-	state_changed.emit(state)
