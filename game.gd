@@ -532,6 +532,10 @@ func _on_freddy_movement_interval_timeout() -> void:
 
 
 func _on_bonnie_location_changed(new_location: Global.Location, old_location: Global.Location):
+	# Don't play movement sounds for night initialization.
+	if new_location == Global.Location.SHOW_STAGE:
+		return
+	
 	match old_location:
 		Global.Location.SHOW_STAGE:
 			bonnie_footsteps_snd.volume_linear = 0.1
@@ -567,6 +571,10 @@ func _on_bonnie_location_changed(new_location: Global.Location, old_location: Gl
 
 
 func _on_chica_location_changed(new_location: Global.Location, old_location: Global.Location) -> void:
+	# Don't play movement sounds for night initialization.
+	if new_location == Global.Location.SHOW_STAGE:
+		return
+	
 	match old_location:
 		Global.Location.SHOW_STAGE:
 			chica_footsteps_snd.volume_linear = 0.1
@@ -607,6 +615,10 @@ func _on_chica_location_changed(new_location: Global.Location, old_location: Glo
 
 
 func _on_freddy_location_changed(new_location: Global.Location, old_location: Global.Location) -> void:
+	# Don't play movement sounds for night initialization.
+	if new_location == Global.Location.SHOW_STAGE:
+		return
+	
 	match old_location:
 		Global.Location.SHOW_STAGE:
 			freddy_laugh_snd.volume_linear = 0.25

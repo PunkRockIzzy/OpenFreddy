@@ -15,7 +15,7 @@ extends Node
 
 @onready var viewport_texture: TextureRect = $ViewportTexture
 
-var save_data: SaveData
+var save_data: SaveData = null
 
 var active_scene: Node = null
 
@@ -85,7 +85,7 @@ func init_title_scene() -> void:
 	active_scene.continue_pressed.connect(_on_title_continue_pressed)
 	active_scene.night_six_pressed.connect(_on_title_night_six_pressed)
 	active_scene.custom_night_pressed.connect(_on_title_custom_night_pressed)
-	active_scene.deleted_save.connect(init_title_scene)
+	active_scene.deleted_save.connect(_on_title_deleted_save)
 	add_child(active_scene)
 
 
@@ -218,6 +218,10 @@ func _on_title_night_six_pressed() -> void:
 
 func _on_title_custom_night_pressed() -> void:
 	init_custom_night_setup_scene()
+
+
+func _on_title_deleted_save() -> void:
+	init_warning_scene()
 
 
 func _on_new_game_intro_faded_in() -> void:

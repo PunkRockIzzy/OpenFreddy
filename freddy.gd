@@ -31,6 +31,9 @@ var current_location: Global.Location = Global.Location.SHOW_STAGE:
 	get:
 		return current_location
 	set(new_location):
+		if current_location == new_location:
+			return
+		
 		var old_location = current_location
 		current_location = new_location
 		location_changed.emit(new_location, old_location)

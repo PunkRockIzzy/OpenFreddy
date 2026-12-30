@@ -16,6 +16,9 @@ var current_state: State = State.HIDING:
 	get:
 		return current_state
 	set(state):
+		if current_state == state:
+			return
+		
 		current_state = state
 		state_changed.emit(state)
 
@@ -30,8 +33,4 @@ func movement_check() -> bool:
 	return randi_range(1, 20) <= ai_level
 
 func attempt_movement() -> void:
-	set_state((current_state + 1) as State)
-
-
-func set_state(state: State) -> void:
-	current_state = state
+	current_state = (current_state + 1) as State
